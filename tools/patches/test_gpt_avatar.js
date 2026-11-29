@@ -102,6 +102,8 @@ async function loadGolfer(){
   if(P.walk!=null){anim='Walk';T=.042+(((P.walk/(4*Math.PI))%1)+1)%1*.999;yaw=-P.A;style='BH';ex.br=0}
   else if(aiming){const p=cl(Math.hypot(drag.sx-drag.x,drag.sy-drag.y)/110,0,1);T=P.putt?.042+p*.6:.042+p*.96}
   else if(!P.idle){if(!thr0)thr0=now;const e=(now-thr0)/1000;if(e<1.4){T=P.putt?(e<.3?lerp(.64,1.15,e/.3):lerp(1.15,1.6,cl((e-.3)/.6,0,1))):(e<.15?lerp(1.0,1.25,e/.15):lerp(1.25,1.70,cl((e-.15)/.8,0,1)));ex.br=0}}
+  {const pa=window.__pa?(now-window.__pa)/1000:9;if(pa<1.3&&P.walk==null){style='PUTT';anim='Backhand';T=pa<.3?lerp(.64,1.15,pa/.3):lerp(1.15,1.6,cl((pa-.3)/.6,0,1));ex.br=0;yaw=Math.PI*.49-P.A}}
+  if(window.__pst&&P.idle&&P.walk==null&&!(window.__pa&&now-window.__pa<1300)){style='PUTT';T=.042}
   if(P.cel){ex.up=P.cel=='up'?1:P.cel=='fist'?.55:0;T=.042;yaw=Math.PI}
   if(window.__avlog){(window.__avl=window.__avl||[]).push([+P.A.toFixed(2),P.walk==null?null:+P.walk.toFixed(1),P.cel||null,P.idle,anim,+T.toFixed(2),+yaw.toFixed(2),ex.up]);if(window.__avl.length>20000)window.__avl.shift()}
   const S=56,k=anim+style+T.toFixed(3)+yaw.toFixed(2)+ex.up+(ex.br?Math.round(ex.br*4):'');
