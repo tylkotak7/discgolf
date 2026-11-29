@@ -47,7 +47,9 @@
   setTimeout(()=>{busy=0},900)}
  $$('ptb').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!can())return;const d=dist();if(!(d>MIN&&d<=MAX))return;
   if(!armed){arm();try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}return}if(performance.now()-armT<350)return;
-  let v=val(performance.now());try{const n=$$('ptn'),m=new DOMMatrix(getComputedStyle(n).transform),tw=n.parentNode.clientWidth;if(tw)v=cl(m.m41/tw,0,1)}catch(x){}
+  let v=val(performance.now());try{const n=$$('ptn'),an=n.getAnimations&&n.getAnimations()[0],lag=Math.max(0,Math.min(250,performance.now()-(e.timeStamp||performance.now())));
+   if(an&&an.currentTime!=null){const ct=(an.currentTime-lag)/1000/per,c=((ct%2)+2)%2;v=cl(1-Math.abs(1-c),0,1)}
+   else{const m=new DOMMatrix(getComputedStyle(n).transform),tw=n.parentNode.clientWidth;if(tw)v=cl(m.m41/tw,0,1)}window.__puttLag=lag}catch(x){}
   const err=Math.abs(v-zc)/(zw/2),made=err<=1;try{navigator.vibrate&&navigator.vibrate(made?[20,40,20]:30)}catch(x){}
   const n=$$('ptn');n.style.animation='none';setN(v);launch(d,made,err,v)},true);
  el.addEventListener('pointerdown',e=>e.stopPropagation());btn.addEventListener('click',e=>e.stopPropagation());
