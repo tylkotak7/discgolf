@@ -193,6 +193,7 @@ function crownOf(h,t){let c=CRC.get(t);if(c)return c;const src=h._imgc;if(!src)r
  x.drawImage(src,(cx-rw)*src.width/W,(cy-rh)*src.height/H,rw*2*src.width/W,rh*2*src.height/H,0,0,96,96);x.globalCompositeOperation='destination-in';
  const gr=x.createRadialGradient(48,48,18,48,48,48);gr.addColorStop(0,'#fff');gr.addColorStop(.6,'#fff');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,96,96);
  c={P,cx,cy,rw,rh,ty};CRC.set(t,c);return c}
+const DSC=.8,_da0=discAt3;discAt3=function(x,y,al,col,fly){g.save();g.translate(x,y);g.scale(DSC,DSC);g.translate(-x,-y);try{return _da0.call(this,x,y,al/DSC,col,fly)}finally{g.restore()}};
 const _da3=discAt3;discAt3=function(x,y,al,col,fly){const r=_da3.apply(this,arguments);try{const h=holes[hi];if(!fly||!h||!h.g3||!h._imgc)return r;
  const rk=(typeof RK!='undefined'?RK:.42),yv=y-al*(1+rk),zm=al*ZK;
  for(const t of h.g3trees){if(zm>t.hi)continue;const c=crownOf(h,t);if(!c||y>=c.ty-1)continue;const ex=(x-c.cx)/c.rw,ey=(yv-c.cy)/c.rh;if(ex*ex+ey*ey>1.05)continue;
