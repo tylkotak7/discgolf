@@ -7859,7 +7859,8 @@ const streamTrees=[
  [323,427,.19,2.7,1.65,2.5,10,.13],[265,467,.14,1.92,1.25,1.9,5.9,-.13],
  [390,88,.22,2.55,1.8,2.3,10,.1],[447,330,.23,3.8,2.6,2.1,9.8,.1],
  [448,479,.28,3.7,2.4,2.1,8.4,-.25],[418,684,.22,3.3,2.1,2.1,9.9,.22],
- [20,497,.20,2.55,1.6,2.1,7.5,-.17]
+ [20,497,.20,2.55,1.6,2.1,7.5,-.17],
+ /* dosadzone 29.11 */ [344,293,.17,1.9,1.4,.9,10,0],[291,141,0.14,1.92,1.25,1.9,5.9,-.13],[231,240,0.16,2.21,1.44,2.2,6.8,-.13],[105,420,0.11,1.54,1.00,1.5,4.7,-.13],[302,540,0.14,1.92,1.25,1.9,5.9,-.13]
 ].map(([x,y,r,rx,ry,lo,hi,lean])=>({x:x*MW/500,y:y*MH/750,r,rx,ry,lo,hi,lean}));
 
 const channel=[
@@ -7958,7 +7959,7 @@ const DEF=[
  {name:'Na miedzy',tee:{x:22,y:61.6},cup:{x:24.3,y:8.85},par:3,img:'gpt/miedza.webp',trees:firstHoleTrees},
  {name:'Przy drodze',tee:{x:19.8,y:63.1},cup:{x:15.6,y:7.65},par:3,distance:108,img:'gpt/droga.webp',trees:secondHoleTrees,outLeft:8.4},
  {name:'Leśny korytarz',tee:{x:18.98,y:67.3},cup:{x:21.14,y:7.75},par:4,distance:121,img:'gpt/las.webp',trees:forestTrees},
- {name:'Nad potokiem',tee:{x:20,y:64.1},cup:{x:19.6,y:9.45},par:4,distance:132,img:'gpt/potok.webp',trees:streamTrees,stream:true}
+ {name:'Nad potokiem',tee:{x:20,y:64.1},cup:{x:19.6,y:9.45},par:4,distance:132,img:'gpt/potok.webp?v=2',trees:streamTrees,stream:true}
 ];
 function inBridge(x,y){for(const b of bridges){const dx=x-b.x,dy=y-b.y,c=Math.cos(b.angle),s=Math.sin(b.angle);if(Math.abs(dx*c+dy*s)<=b.halfLength&&Math.abs(-dx*s+dy*c)<=b.halfWidth)return true}return false}
 function mk(d){
