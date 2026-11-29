@@ -93,7 +93,7 @@ async function loadGolfer(){
  const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,f)=>a+(b-a)*f;
  const toHex=c=>{try{if(/^#[0-9a-f]{6}$/i.test(c))return c;const m=String(c).match(/\d+/g);if(m&&m.length>=3)return '#'+m.slice(0,3).map(v=>(+v).toString(16).padStart(2,'0')).join('')}catch(e){}return null};
  loadGolfer().then(r=>{RUN=r;window.__g3ok=1}).catch(e=>{console.warn('golfer',e);window.__g3err=String(e)});
- const old=window.__draw2v;
+ const old=window.__draw2v;window.__draw2vOld=old;
  window.__draw2v=function(x,c,P,hold,t,sn,cs,front){
   if(!RUN||window.__old3d)return old.apply(this,arguments);
   try{const PAL=(typeof SHIRT!='undefined'&&SHIRT)||['#2f7be5','#e0392e','#39b54a','#f2b01e','#8e44ad','#222b36'],sc=toHex(PAL[c.shirt|0]||PAL[0]);if(sc&&sc!==tint&&window.__gTint){tint=sc;window.__gTint(sc);lastK=''}}catch(e){}

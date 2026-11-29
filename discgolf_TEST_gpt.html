@@ -7948,6 +7948,9 @@ function firstTreeHit(a,b){
 const forestTrees=[
  [159,14,0.22,2.40,1.68,2.4,7.3,0],[229,42,0.22,2.20,1.54,2.3,6.9,0],[328,42,0.22,2.40,1.68,2.4,7.3,0],[371,42,0.13,1.36,0.95,2.6,8.2,0],[90,98,0.13,1.53,1.07,2.6,8.2,0],[136,168,0.17,1.76,1.32,0.9,9.8,0],[61,156,0.30,3.20,2.24,2.7,9.0,0],[20,83,0.22,2.40,1.68,2.4,7.3,0],[100,234,0.30,3.00,2.10,2.6,8.6,0],[37,259,0.13,1.53,1.07,2.6,8.2,0],[277,193,0.22,2.20,1.54,2.3,6.9,0],[364,190,0.22,2.60,1.82,2.5,7.8,0],[421,125,0.22,2.80,1.96,2.5,8.2,0],[458,134,0.13,1.70,1.19,2.6,8.2,0],[483,195,0.22,2.20,1.54,2.3,6.9,0],[299,273,0.22,2.40,1.68,2.4,7.3,0],[266,312,0.13,1.36,0.95,2.6,8.2,0],[374,322,0.22,2.60,1.82,2.5,7.8,0],[425,325,0.13,1.53,1.07,2.6,8.2,0],[488,293,0.17,1.76,1.32,0.9,9.8,0],[202,344,0.22,2.20,1.54,2.3,6.9,0],[231,366,0.17,1.44,1.08,0.9,8.5,0],[182,391,0.17,1.44,1.08,0.9,8.5,0],[202,449,0.17,1.60,1.20,0.9,9.1,0],[276,413,0.22,2.20,1.54,2.3,6.9,0],[371,396,0.22,1.80,1.26,2.1,6.1,0],[342,447,0.17,1.44,1.08,0.9,8.5,0],[295,486,0.13,1.36,0.95,2.6,8.2,0],[378,498,0.17,1.76,1.32,0.9,9.8,0],[46,352,0.30,3.60,2.52,2.9,9.8,0],[49,442,0.30,3.20,2.24,2.7,9.0,0],[12,400,0.22,2.20,1.54,2.3,6.9,0],[442,420,0.22,2.80,1.96,2.5,8.2,0],[481,400,0.22,2.40,1.68,2.4,7.3,0],[264,525,0.17,1.60,1.20,0.9,9.1,0],[310,559,0.17,1.76,1.32,0.9,9.8,0],[342,593,0.17,1.60,1.20,0.9,9.1,0],[285,613,0.17,1.28,0.96,0.9,7.9,0],[331,635,0.13,1.36,0.95,2.6,8.2,0],[258,654,0.22,1.55,1.10,2.6,6.8,0],[422,657,0.17,1.60,1.20,0.9,9.1,0],[383,730,0.13,1.87,1.31,2.6,8.2,0],[435,703,0.22,2.40,1.68,2.4,7.3,0],[447,574,0.30,3.20,2.24,2.7,9.0,0],[488,605,0.17,1.60,1.20,0.9,9.1,0],[479,654,0.22,2.20,1.54,2.3,6.9,0],[442,488,0.17,1.76,1.32,0.9,9.8,0],[103,571,0.22,2.80,1.96,2.5,8.2,0],[34,618,0.30,3.40,2.38,2.8,9.4,0],[98,649,0.22,2.60,1.82,2.5,7.8,0],[171,657,0.22,2.60,1.82,2.5,7.8,0],[38,698,0.13,1.36,0.95,2.6,8.2,0],[7,659,0.22,2.00,1.40,2.2,6.5,0],[59,522,0.30,3.00,2.10,2.6,8.6,0],[471,78,0.22,2.80,1.96,2.5,8.2,0],[20,20,0.22,2.40,1.68,2.4,7.3,0],[7,151,0.22,2.00,1.40,2.2,6.5,0]
 ].map(([x,y,r,rx,ry,lo,hi,lean])=>({x:x/500,y:y/750,r,rx,ry,lo,hi,lean}));
+const pondTrees=[
+ [195,225,0.22,2.60,1.82,2.5,7.8,0],[107,281,0.17,1.92,1.44,0.9,10.4,0],[42,142,0.22,2.80,1.96,2.5,8.2,0],[88,226,0.30,3.60,2.52,2.9,9.8,0],[40,337,0.13,1.53,1.07,2.6,8.2,0],[103,364,0.30,3.60,2.52,2.9,9.8,0],[200,355,0.17,1.44,1.08,0.9,8.5,0],[213,420,0.22,2.32,1.62,2.5,8.2,0],[195,455,0.22,1.92,1.34,2.3,6.9,0],[178,520,0.22,2.80,1.96,2.5,8.2,0],[68,442,0.17,1.76,1.32,0.9,9.8,0],[40,498,0.13,1.53,1.07,2.6,8.2,0],[87,532,0.17,1.92,1.44,0.9,10.4,0],[44,601,0.30,3.20,2.24,2.7,9.0,0],[81,718,0.30,4.00,2.80,3.0,10.7,0],[143,679,0.17,1.28,0.96,0.9,7.9,0],[316,244,0.22,2.80,1.96,2.5,8.2,0],[351,188,0.22,2.20,1.54,2.3,6.9,0],[391,195,0.13,1.70,1.19,2.6,8.2,0],[442,249,0.17,1.76,1.32,0.9,9.8,0],[481,200,0.17,1.60,1.20,0.9,9.1,0],[293,308,0.17,1.60,1.20,0.9,9.1,0],[388,273,0.13,1.53,1.07,2.6,8.2,0],[374,278,0.22,2.00,1.40,2.2,6.5,0],[289,378,0.22,1.92,1.34,2.3,6.9,0],[283,428,0.22,1.92,1.34,2.3,6.9,0],[321,464,0.22,2.00,1.40,2.2,6.5,0],[305,542,0.22,2.40,1.68,2.4,7.3,0],[417,410,0.17,1.76,1.32,0.9,9.8,0],[458,430,0.13,1.70,1.19,2.6,8.2,0],[420,471,0.22,2.80,1.96,2.5,8.2,0],[469,488,0.22,2.80,1.96,2.5,8.2,0],[371,542,0.22,2.40,1.68,2.4,7.3,0],[337,630,0.17,1.44,1.08,0.9,8.5,0],[400,693,0.30,3.00,2.10,2.6,8.6,0],[359,728,0.17,1.60,1.20,0.9,9.1,0],[457,635,0.13,1.70,1.19,2.6,8.2,0],[425,586,0.22,2.80,1.96,2.5,8.2,0],[449,732,0.13,1.53,1.07,2.6,8.2,0],[483,674,0.22,2.40,1.68,2.4,7.3,0]
+].map(([x,y,r,rx,ry,lo,hi,lean])=>({x:x/500,y:y/750,r,rx,ry,lo,hi,lean}));
 let courseTrees=[],G3IN=false;
 /* --- przeliczenia: jednostki GPT (41 x 70) <-> nasz swiat (W x H) --- */
 const GU=41,GV=70,toU=(x,y,z)=>({x:x*GU/W,y:y*GV/H,z}),fromU=p=>[p.x*W/GU,p.y*H/GV];
@@ -7959,6 +7962,7 @@ const DEF=[
  {name:'Na miedzy',tee:{x:22,y:61.6},cup:{x:24.3,y:8.85},par:3,img:'gpt/miedza.webp',trees:firstHoleTrees},
  {name:'Przy drodze',tee:{x:19.8,y:63.1},cup:{x:15.6,y:7.65},par:3,distance:108,img:'gpt/droga.webp',trees:secondHoleTrees,outLeft:8.4},
  {name:'Leśny korytarz',tee:{x:18.98,y:67.3},cup:{x:21.14,y:7.75},par:4,distance:121,img:'gpt/las.webp',trees:forestTrees},
+ {name:'Przy stawie',tee:{x:20.42,y:64.03},cup:{x:20.22,y:12.30},par:3,distance:58,img:'gpt/staw.webp',trees:pondTrees,pond:[655,98,225,62]},
  {name:'Nad potokiem',tee:{x:20,y:64.1},cup:{x:19.6,y:9.45},par:4,distance:132,img:'gpt/potok.webp?v=3',trees:streamTrees,stream:true}
 ];
 function inBridge(x,y){for(const b of bridges){const dx=x-b.x,dy=y-b.y,c=Math.cos(b.angle),s=Math.sin(b.angle);if(Math.abs(dx*c+dy*s)<=b.halfLength&&Math.abs(-dx*s+dy*c)<=b.halfWidth)return true}return false}
@@ -7973,6 +7977,7 @@ function mk(d){
   along:p=>(p[0]-tee[0])*ux+(p[1]-tee[1])*uy,
   g3trees:toGU(d.trees)};
  if(d.outLeft){const xo=d.outLeft*W/GU;h.obF=(x,y)=>x<xo;h.obX=xo}
+ if(d.pond){const[px,py,rx,ry]=d.pond,wx=px*W/1024,wy=py*H/1536,wr=rx*W/1024,wh=ry*H/1536;h.water.push([wx-wr,wy-wh,2*wr,2*wh])}
  if(d.stream){
   for(let i=1;i<channel.length;i++){const[x0,y0,r0]=channel[i-1],[x1,y1,r1]=channel[i],n=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)/7));
    for(let k=0;k<n;k++){const f=k/n,x=x0+(x1-x0)*f,y=y0+(y1-y0)*f,r=(r0+(r1-r0)*f)*.95;if(inBridge(x,y))continue;
@@ -8054,7 +8059,7 @@ const _fg=finish;finish=function(){if(layout!='gpt')return _fg.apply(this,argume
 try{const _so=sendOnline;sendOnline=function(){if(layout=='gpt')return;return _so.apply(this,arguments)}}catch(e){}
 
 /* --- kafelek pola --- */
-CARDS.push({k:'gpt',n:'Na miedzy · TEST',d:'4 dołki · grafika GPT · drzewa 3D',hl:()=>GPTH,bp:'50% 55%'});
+CARDS.push({k:'gpt',n:'Na miedzy · TEST',d:'5 dołków · grafika GPT · drzewa 3D',hl:()=>GPTH,bp:'50% 55%'});
 try{renderCards()}catch(e){console.warn('GPT cards',e)}
 window.__GPTok=1;
 }catch(e){console.warn('TEST GPT',e)}})();
@@ -8156,7 +8161,7 @@ async function loadGolfer(){
  const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,f)=>a+(b-a)*f;
  const toHex=c=>{try{if(/^#[0-9a-f]{6}$/i.test(c))return c;const m=String(c).match(/\d+/g);if(m&&m.length>=3)return '#'+m.slice(0,3).map(v=>(+v).toString(16).padStart(2,'0')).join('')}catch(e){}return null};
  loadGolfer().then(r=>{RUN=r;window.__g3ok=1}).catch(e=>{console.warn('golfer',e);window.__g3err=String(e)});
- const old=window.__draw2v;
+ const old=window.__draw2v;window.__draw2vOld=old;
  window.__draw2v=function(x,c,P,hold,t,sn,cs,front){
   if(!RUN||window.__old3d)return old.apply(this,arguments);
   try{const PAL=(typeof SHIRT!='undefined'&&SHIRT)||['#2f7be5','#e0392e','#39b54a','#f2b01e','#8e44ad','#222b36'],sc=toHex(PAL[c.shirt|0]||PAL[0]);if(sc&&sc!==tint&&window.__gTint){tint=sc;window.__gTint(sc);lastK=''}}catch(e){}
@@ -8236,6 +8241,78 @@ async function loadGolfer(){
   return _sp.apply(this,arguments)};
  window.__puttTest={vis:()=>{const n=$$('ptn'),m=new DOMMatrix(getComputedStyle(n).transform);return m.m41/n.parentNode.clientWidth},val,get zc(){return zc},get zw(){return zw},get per(){return per},launch,can};
 }catch(e){console.warn('PUTT test',e)}})();
+
+</script>
+<script>
+/* TEST: życie na polu – auta na drogach (Przy drodze, Nad potokiem) i NPC Zbychu na drodze przy dołku Na miedzy */
+(function(){try{
+ const SX=x=>x*W/1024,SY=y=>y*H/1536;
+ const ROAD={
+  'Przy drodze':{pts:[[176,-90],[176,1630]],lane:15,len:58,wid:23,kmh:[45,70]},
+  'Nad potokiem':{pts:[[85,-90],[86,0],[88,600],[110,800],[160,960],[225,1120],[270,1280],[315,1440],[338,1560],[350,1640]],lane:14,len:46,wid:19,kmh:[35,55]}
+ };
+ const COLS=['#c8322b','#f2f2ee','#1f2a36','#2f6fd0','#9aa3ab','#e0b020','#2e7d4f','#6b2a2a'];
+ const hn=()=>{try{return holes&&holes[hi]&&holes[hi].g3?holes[hi].name:null}catch(e){return null}};
+ /* --- geometria drogi --- */
+ function prep(R){if(R.L)return R;R.P=R.pts.map(([x,y])=>[SX(x),SY(y)]);R.cum=[0];for(let i=1;i<R.P.length;i++)R.cum.push(R.cum[i-1]+Math.hypot(R.P[i][0]-R.P[i-1][0],R.P[i][1]-R.P[i-1][1]));R.L=R.cum[R.cum.length-1];return R}
+ function at(R,s,side){s=Math.max(0,Math.min(R.L,s));let i=1;while(i<R.cum.length-1&&R.cum[i]<s)i++;const a=R.P[i-1],b=R.P[i],f=(s-R.cum[i-1])/((R.cum[i]-R.cum[i-1])||1),dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1,ux=dx/n,uy=dy/n,o=SX(R.lane)*side;
+  return {x:a[0]+dx*f-uy*o,y:a[1]+dy*f+ux*o,ang:Math.atan2(uy,ux)}}
+ let CARS=[],nextCar=0,carHole=null;
+ function spawn(R,now){const dir=Math.random()<.5?1:-1,k=R.kmh[0]+Math.random()*(R.kmh[1]-R.kmh[0]),M0=holes[hi].M;
+  CARS.push({R,dir,s:dir>0?0:R.L,v:k/3.6/M0,col:COLS[(Math.random()*COLS.length)|0],t:now,van:Math.random()<.2})}
+ function honk(){try{if(typeof SND!='undefined'&&!SND.on)return;const c=aud();if(!c)return;const t=c.currentTime,out=(typeof SND!='undefined'&&SND.m)||c.destination;
+  for(const [f,d] of [[420,0],[530,0]]){const o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.02);g.gain.setValueAtTime(.12,t+.32);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(g);g.connect(out);o.start(t+d);o.stop(t+.42)}}catch(e){}}
+ function drawCar(c,now){const R=c.R,p=at(R,c.s,c.dir),L=SX(R.len)*(c.van?1.15:1),Wd=SX(R.wid),a=p.ang+(c.dir<0?Math.PI:0);
+  g.save();g.translate(p.x,p.y);
+  g.save();g.translate(L*.12,Wd*.32);g.rotate(a);g.fillStyle='rgba(8,18,10,.35)';g.beginPath();g.roundRect(-L/2,-Wd/2,L,Wd,Wd*.35);g.fill();g.restore();
+  g.rotate(a);
+  g.fillStyle=c.col;g.beginPath();g.roundRect(-L/2,-Wd/2,L,Wd,Wd*.32);g.fill();
+  g.fillStyle='rgba(0,0,0,.25)';g.fillRect(-L/2+1,-Wd/2,L-2,Wd*.12);g.fillRect(-L/2+1,Wd/2-Wd*.12,L-2,Wd*.12);
+  if(c.van){g.fillStyle='rgba(255,255,255,.18)';g.fillRect(-L*.42,-Wd*.38,L*.62,Wd*.76)}
+  else{g.fillStyle='rgba(20,30,40,.85)';g.beginPath();g.roundRect(-L*.2,-Wd*.38,L*.42,Wd*.76,Wd*.2);g.fill();g.fillStyle=c.col;g.fillRect(-L*.1,-Wd*.32,L*.22,Wd*.64)}
+  g.fillStyle='rgba(150,200,230,.9)';g.beginPath();g.roundRect(L*.2,-Wd*.36,L*.1,Wd*.72,2);g.fill();g.fillStyle='rgba(150,200,230,.7)';g.fillRect(-L*.36,-Wd*.32,L*.07,Wd*.64);
+  g.fillStyle='#fff6c8';g.fillRect(L/2-1.6,-Wd*.4,1.6,Wd*.18);g.fillRect(L/2-1.6,Wd*.22,1.6,Wd*.18);
+  g.fillStyle='#d42020';g.fillRect(-L/2,-Wd*.4,1.4,Wd*.16);g.fillRect(-L/2,Wd*.24,1.4,Wd*.16);
+  g.restore()}
+ /* --- NPC Zbychu --- */
+ const NPC={name:'Zbychu',px:[242,1150],c:{skin:1,g:'m',shirt:2,pants:1,cap:2,hc:2,hair:1},say:null,until:0,next:0,i:0,swing:0};
+ const LINES=['Forhend to nie wstyd, młody. Forhend to styl życia.','Nadgarstek luźny, łokieć przy ciele… i fruuu!','Ja tylko forhendem. Bekhend jest dla ludzi z czasem.','Raz forhendem przerzuciłem kombajn. Serio.',
+  'Uważaj na kukurydzę. Ona dysków nie oddaje.','Ten dąb pośrodku zjadł mi trzy drivery.','Idę do sklepu. Od 2019.','Wiatr od pola. Rzucaj nisko, jak ceny w promocji.','Prosto, prosto… no, prawie prosto.','Flick to jak strzał z bicza. Tylko bez bata.'];
+ const R_FH=['O! Forhend! Widzę, że czytasz moje książki.','Ładny flick! Teraz jeszcze celowanie.','Czysty forhend. Łezka mi się kręci.'];
+ const R_BH=['Bekhend? No dobra, też działa…','Następnym razem forhendem, zobaczysz różnicę!','Hmm, a mówiłem: forhend.'];
+ function bubble(t){NPC.say=t;NPC.until=performance.now()+4800;NPC.next=NPC.until+3500}
+ function drawNPC(now){const old=window.__draw2vOld;const[x,y]=[SX(NPC.px[0]),SY(NPC.px[1])],t=now/1000;
+  if(now>NPC.next&&now>NPC.until){const l=LINES[NPC.i++%LINES.length];bubble(l);if(/forhend|flick|nadgarstek/i.test(l))NPC.swing=now}
+  g.save();g.translate(x,y);g.fillStyle='rgba(6,20,8,.3)';g.beginPath();g.ellipse(5,1,9,3,.32,0,7);g.fill();
+  try{if(old){const A=Math.PI/2+Math.sin(t*.4)*.25,e=(now-NPC.swing)/1000;
+   const P={sw:0,cr:0,lean:0,hd:-1,step:0,heel:0,idle:1,putt:false,run:0,showDisc:true,A,cel:null,jump:0,walk:null};
+   if(e<1.4){P.idle=0;P.cr=Math.min(1,e*2);P.sw=e<.5?-e*2:e<.62?-1+(e-.5)/.12*2:Math.max(0,1-(e-.62)*1.3)}
+   old(g,NPC.c,P,true,t,Math.sin(A),Math.cos(A),Math.cos(A)<-.35)}}catch(e){}
+  g.restore();
+  if(NPC.say&&now<NPC.until){const fs=7.2;g.save();g.font='700 '+fs+'px system-ui,sans-serif';const words=NPC.say.split(' '),lines=[];let cur='';
+   for(const w of words){const tt=cur?cur+' '+w:w;if(g.measureText(tt).width>104&&cur){lines.push(cur);cur=w}else cur=tt}lines.push(cur);
+   const bw=Math.max(...lines.map(l=>g.measureText(l).width))+12,bh=lines.length*(fs+2.5)+14,bx=x-3,by=y-52-bh+14,al=Math.min(1,(NPC.until-now)/300,(now-(NPC.until-4800))/200);
+   g.globalAlpha=Math.max(0,al);g.fillStyle='rgba(255,252,240,.96)';g.strokeStyle='rgba(40,30,10,.5)';g.lineWidth=.8;g.beginPath();g.roundRect(bx,by,bw,bh,6);g.fill();g.stroke();
+   g.beginPath();g.moveTo(x-2,by+bh);g.lineTo(x+4,by+bh);g.lineTo(x+1,by+bh+6);g.closePath();g.fill();
+   g.fillStyle='#7a4a12';g.font='800 '+(fs-1.2)+'px system-ui';g.fillText(NPC.name,bx+6,by+8.5);g.fillStyle='#1d2a17';g.font='700 '+fs+'px system-ui';
+   lines.forEach((l,i)=>g.fillText(l,bx+6,by+9+(i+1)*(fs+2.5)));g.restore()}}
+ /* --- rysowanie (pod dyskiem) --- */
+ const _dp=drawParts;drawParts=function(){try{const n=hn(),now=performance.now();
+  if(n!==carHole){CARS=[];carHole=n;nextCar=now+800}
+  const R=n&&ROAD[n]?prep(ROAD[n]):null;
+  if(R){if(now>nextCar){spawn(R,now);nextCar=now+5000+Math.random()*7000}
+   for(let i=CARS.length-1;i>=0;i--){const c=CARS[i],dt=Math.min(.1,(now-c.t)/1000);c.t=now;if(!c.stop||now>c.stop)c.s+=c.v*dt*c.dir;if(c.s<-30||c.s>c.R.L+30){CARS.splice(i,1);continue}drawCar(c,now)}}
+  if(n==='Na miedzy')drawNPC(now)}catch(e){}return _dp.apply(this,arguments)};
+ /* --- dysk vs auto + reakcje NPC --- */
+ let lastDisc=null;
+ const _st=step;step=function(){const d=disc;
+  if(d&&d!==lastDisc){lastDisc=d;if(hn()==='Na miedzy'&&!d.pm&&!d.pt){setTimeout(()=>{bubble((typeof hand!='undefined'&&hand<0?R_FH:R_BH)[(Math.random()*3)|0])},700)}}
+  const r=_st.apply(this,arguments);
+  try{if(disc&&disc===d&&CARS.length&&!d.carHit){const zm=altNow(d)*.19;if(zm<1.6){for(const c of CARS){const p=at(c.R,c.s,c.dir),L=SX(c.R.len),Wd=SX(c.R.wid),a=p.ang,dx=d.x-p.x,dy=d.y-p.y,u=dx*Math.cos(a)+dy*Math.sin(a),v=-dx*Math.sin(a)+dy*Math.cos(a);
+   if(Math.abs(u)<L/2+1.5&&Math.abs(v)<Wd/2+1.5){d.carHit=1;d.a+=Math.PI*(.6+Math.random()*.5);d.v*=.35;c.stop=performance.now()+1600;honk();pill('🚗 Trafiłeś w auto! Kierowca trąbi…');break}}}}}catch(e){}
+  return r};
+ window.__life={get CARS(){return CARS},NPC,bubble};
+}catch(e){console.warn('LIFE test',e)}})();
 
 </script>
 </body>
