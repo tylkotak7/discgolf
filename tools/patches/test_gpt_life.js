@@ -3,6 +3,7 @@
  const SX=x=>x*W/1024,SY=y=>y*H/1536;
  const ROAD={
   'Przy drodze':{pts:[[176,-90],[176,1630]],lane:15,len:58,wid:23,kmh:[45,70]},
+  'Pod szosą':{pts:[[400,-60],[430,-12],[1024,240],[1120,282]],lane:13,len:46,wid:19,kmh:[50,80]},
   'Przy szosie':{pts:[[118,-90],[118,0],[172,300],[225,500],[265,650],[325,900],[365,1000],[400,1250],[410,1536],[412,1640]],lane:14,len:46,wid:19,kmh:[45,75]},
   'Nad potokiem':{pts:[[85,-90],[86,0],[88,600],[110,800],[160,960],[225,1120],[270,1280],[315,1440],[338,1560],[350,1640]],lane:14,len:46,wid:19,kmh:[35,55]}
  };
@@ -54,13 +55,13 @@
  /* --- chorągiewka wiatru przy koszu --- */
  function drawFlag(now){if(typeof playing!='undefined'&&!playing)return;const h=holes&&holes[hi];if(!h||!h.b)return;
   const vx=typeof wx!='undefined'?wx:0,vy=typeof wy!='undefined'?wy:0,sp=Math.hypot(vx,vy),t=now/1000;
-  const px=h.b[0]+9,py=h.b[1]+1,top=py-52,k=Math.min(1,sp/6),L=8+9*k,dx=sp>.05?vx/sp:0,dy=sp>.05?vy/sp:1;
-  g.save();g.strokeStyle='rgba(0,0,0,.25)';g.lineWidth=1.4;g.beginPath();g.moveTo(px+1,py+1);g.lineTo(px+10,py+3);g.stroke();
-  g.strokeStyle='#e9e4d6';g.lineWidth=1.1;g.beginPath();g.moveTo(px,py);g.lineTo(px,top);g.stroke();
-  const fx=dx*L,fy=(dy*.55-(1-k)*.9)*L,fl=Math.sin(t*(4+8*k))*(1.2+1.6*k),nx=-fy/(Math.hypot(fx,fy)||1),ny=fx/(Math.hypot(fx,fy)||1);
+  const px=h.b[0]+5,py=h.b[1]-24,top=py-13,k=Math.min(1,sp/6),L=4+4*k,dx=sp>.05?vx/sp:0,dy=sp>.05?vy/sp:1;
+  g.save();
+  g.strokeStyle='#e9e4d6';g.lineWidth=.7;g.beginPath();g.moveTo(px,py);g.lineTo(px,top);g.stroke();
+  const fx=dx*L,fy=(dy*.55-(1-k)*.9)*L,fl=Math.sin(t*(4+8*k))*(.6+.8*k),nx=-fy/(Math.hypot(fx,fy)||1),ny=fx/(Math.hypot(fx,fy)||1);
   g.fillStyle='#ff6a1a';g.beginPath();g.moveTo(px,top);g.quadraticCurveTo(px+fx*.5+nx*fl,top+fy*.5+ny*fl+1.6,px+fx,top+fy+2.2);g.lineTo(px,top+4.5);g.closePath();g.fill();
-  g.fillStyle='rgba(255,255,255,.75)';g.beginPath();g.moveTo(px+fx*.35,top+fy*.35+.8);g.lineTo(px+fx*.5,top+fy*.5+1.1);g.lineTo(px+fx*.45,top+fy*.45+4.6);g.lineTo(px+fx*.3,top+fy*.3+5);g.closePath();g.fill();
-  g.fillStyle='#e9e4d6';g.beginPath();g.arc(px,top,1,0,7);g.fill();g.restore()}
+  
+  g.fillStyle='#e9e4d6';g.beginPath();g.arc(px,top,.6,0,7);g.fill();g.restore()}
 
  /* --- czytelny wynik rzutu: przyczyna + jasny komunikat przy wodzie --- */
  try{const _pl=pill;pill=function(t){try{if(typeof t=='string'&&t.indexOf('Rzut:')>=0&&window.__cause){t=t+' · '+window.__cause}}catch(e){}const A=[].slice.call(arguments);A[0]=t;return _pl.apply(this,A)}}catch(e){}
