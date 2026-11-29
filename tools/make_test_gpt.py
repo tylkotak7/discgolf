@@ -2,7 +2,7 @@
 import os
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 s=open(os.path.join(R,'index.html'),encoding='utf-8').read()
-p=open(os.path.join(R,'tools/patches/test_gpt.js'),encoding='utf-8').read()
+p=open(os.path.join(R,'tools/patches/test_gpt.js'),encoding='utf-8').read()+'\n</script>\n<script>\n'+open(os.path.join(R,'tools/patches/test_gpt_avatar.js'),encoding='utf-8').read()
 i=s.rfind('</body>')
 if i<0: i=len(s)
 s=s[:i]+'<script>\n'+p+'\n</script>\n'+s[i:]
