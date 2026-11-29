@@ -32,7 +32,7 @@ Ta sekcja jest aktualna; niżej są starsze notatki (część opisów, np. „je
 
 ### TEST grafiki GPT (29.11) – `discgolf_TEST_gpt.html`
 - Osobny plik (index.html bez zmian). Budowa: `python3 tools/make_test_gpt.py` = index.html + `tools/patches/test_gpt.js`. Obrazki w `gpt/` (1024×1536, rozciągnięte na W×H).
-- Pole `layout='gpt'` „Na miedzy · TEST” (3 dołki z gry od GPT, użytkownik robił je w ChatGPT na bazie zrzutów naszych dołków Międzybłocia; kolejne mapki dosyła).
+- Pole `layout='gpt'` „Na miedzy · TEST” (4 dołki: MZ 1, 2, 3 „Leśny korytarz” – drzewa `forestTrees` spisane ręcznie z obrazka 29.11, oraz 5; wcześniej 3 dołki z gry od GPT, użytkownik robił je w ChatGPT na bazie zrzutów naszych dołków Międzybłocia; kolejne mapki dosyła).
 - Tło: hook `build3` (h.img), bez water3/prebuild. Drzewa 3D z GPT (`firstTreeHit`: pień + korony z wysokością lo/hi) w jednostkach GPT 41×70; wysokość dysku = `altNow(d)*0.19` m. Pień: odbicie, korona: dysk spada. `h._col=[]` (bez kół 2D). Woda potoku: getter `h.water` aktywny tylko w step (nie rysuje się). Dołek 2: OB `obF` x<8.4/41·W.
 - Model 3D zawodnika (29.11): `tools/patches/test_gpt_avatar.js` = avatar.js z GPT (WebGL2, `gpt/golfer.glb` 3 MB, animacje Backhand/Walk) + hook `window.__draw2v` (gra wszędzie, menu dalej 2D). Mapowanie: celowanie T=.042+.96·siła, rzut 1.0→1.25→1.70, putt/FH przez style, chód yaw=-P.A (GPT ma tu odwrócony znak), rzut yaw=π·.49−A (FH .64). Dodatki: oddech (Chest), cieszynka ręce w górę (P.cel 'up'/'fist'), kolor koszulki = SHIRT[c.shirt] (przebarwienie tekstury). `window.__old3d=1` wyłącza.
 - Bez Top 5 (przywraca dg_topz) i bez sendOnline. Docelowo: tryb obrazka dla dołków + model drzew 3D w grze.
