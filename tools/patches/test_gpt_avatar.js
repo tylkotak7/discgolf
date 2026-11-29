@@ -109,8 +109,9 @@ async function loadGolfer(URL='gpt/golfer.glb'){
   if(P.cel){ex.up=P.cel=='up'?1:P.cel=='fist'?.55:0;T=.042;yaw=Math.PI}
   if(window.__avlog){(window.__avl=window.__avl||[]).push([+P.A.toFixed(2),P.walk==null?null:+P.walk.toFixed(1),P.cel||null,P.idle,anim,+T.toFixed(2),+yaw.toFixed(2),ex.up]);if(window.__avl.length>20000)window.__avl.shift()}
   if(ex.br)ex.br=Math.round((ex.br%12.566)/12.566*16)/16*12.566;
-  const S=56,k=GK+anim+style+(Math.round(T/.035)*.035).toFixed(3)+(Math.round(yaw/.06)*.06).toFixed(2)+ex.up+(ex.br?ex.br.toFixed(2):'');
-  if(k!==lastK){const hit=FR.get(k);if(hit){cv=hit;lastK=k}else if(now-lastT>33){const src=RUN(anim,T,yaw,style,blend,ex);let c2=FR.size<90?document.createElement('canvas'):null;
+  const qT=anim=='Walk'?.05:.04,qY=P.idle?.09:.12;
+  const S=56,k=GK+anim+style+(Math.round(T/qT)*qT).toFixed(3)+(Math.round(yaw/qY)*qY).toFixed(2)+ex.up+(ex.br?ex.br.toFixed(2):'');
+  if(k!==lastK){const hit=FR.get(k);if(hit){cv=hit;lastK=k}else if(now-lastT>45){const src=RUN(anim,T,yaw,style,blend,ex);let c2=FR.size<160?document.createElement('canvas'):null;
     if(c2){c2.width=src.width;c2.height=src.height;c2.getContext('2d').drawImage(src,0,0);FR.set(k,c2);cv=c2}else cv=src;lastK=k;lastT=now}}
   if(cv)x.drawImage(cv,-S*.54,-S*.88,S*1.08,S*1.08);else return old.apply(this,arguments)};
 })();

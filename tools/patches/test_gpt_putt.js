@@ -57,7 +57,7 @@
  const _sp=step;step=function(){const d=disc;if(d&&d.pt){d.a=Math.atan2(d.pt.x-d.x,-(d.pt.y-d.y));if(Math.hypot(d.pt.x-d.x,d.pt.y-d.y)*M<.4)d.v=Math.min(d.v,.5*KSf()*1.01)}
   if(!d||!d.pm)return _sp.apply(this,arguments);const h=holes[hi];
   d.a=Math.atan2(h.b[0]-d.x,-(h.b[1]-d.y));
-  if(Math.hypot(d.x-h.b[0],d.y-h.b[1])*M<=1.1||d.v<.6*KSf()){disc=null;lie={x:h.b[0],y:h.b[1]};try{sfx.chains()}catch(e){}
+  if(Math.hypot(d.x-h.b[0],d.y-h.b[1])<=Math.max(14,d.v*1.6)||Math.hypot(d.x-h.b[0],d.y-h.b[1])*M<=1.1||d.v<.6*KSf()){disc=null;lie={x:h.b[0],y:h.b[1]};try{sfx.chains()}catch(e){}
    try{pill((d.perf?'💯 Idealny putt':'🎯 Putt')+' z '+Math.round(d.pd)+' m!')}catch(e){}try{hole()}catch(e){console.warn('putt hole',e)}return}
   return _sp.apply(this,arguments)};
  window.__puttTest={vis:()=>{const n=$$('ptn'),m=new DOMMatrix(getComputedStyle(n).transform);return m.m41/n.parentNode.clientWidth},val,get zc(){return zc},get zw(){return zw},get per(){return per},launch,can};

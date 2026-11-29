@@ -255,6 +255,7 @@ const _st0=step,_st=function(){G3IN=true;try{return _st0.apply(this,arguments)}f
 
 
 /* --- start / koniec rundy: bez rekordow i bez rankingu online --- */
+if(!window.__GPT_REL){
 const _sg=start;start=function(){if(layout=='gpt')holes=GPTH;return _sg.apply(this,arguments)};
 const _fg=finish;finish=function(){if(layout!='gpt')return _fg.apply(this,arguments);const KS=['dg_topz','dg_topgpt'],keep=KS.map(k=>{try{return localStorage.getItem(k)}catch(e){return null}});
  const r=_fg.apply(this,arguments);KS.forEach((k,i)=>{try{if(keep[i]==null)localStorage.removeItem(k);else localStorage.setItem(k,keep[i])}catch(e){}});
@@ -264,6 +265,14 @@ try{const _so=sendOnline;sendOnline=function(){if(layout=='gpt')return;return _s
 
 /* --- kafelek pola --- */
 CARDS.push({k:'gpt',n:'Na miedzy · TEST',d:'11 dołków · grafika GPT · drzewa 3D',hl:()=>GPTH,bp:'50% 55%'});
+}else{
+ /* WYDANIE: osobne pole „Nowe Międzybłocie” (layout mznew) z własnymi rekordami i rankingiem */
+ const _sr=start;start=function(){if(layout=='mznew')holes=GPTH;return _sr.apply(this,arguments)};
+ const ci=CARDS.findIndex(c=>c.k=='miedzy');CARDS.splice(ci<0?CARDS.length:ci+1,0,{k:'mznew',n:'Nowe Międzybłocie',d:'11 dołków · nowa grafika · drzewa 3D',hl:()=>GPTH,bp:'50% 55%'});
+ const thumb=()=>{try{const i=CARDS.findIndex(c=>c.k=='mznew'),el=document.querySelector('#cards [data-ci="'+i+'"] .th');if(el&&el.dataset.mz!='1'){el.dataset.mz='1';el.style.backgroundImage='url(gpt/miedza.webp)';el.style.backgroundSize='cover';el.style.backgroundPosition='50% 38%'}}catch(e){}};
+ const _rc2=renderCards;renderCards=function(){const r=_rc2.apply(this,arguments);thumb();return r};
+ try{renderCards()}catch(e){}setInterval(thumb,1500);window.__GPTok=1;
+}
 try{renderCards()}catch(e){console.warn('GPT cards',e)}
 window.__GPTok=1;
 }catch(e){console.warn('TEST GPT',e)}})();
