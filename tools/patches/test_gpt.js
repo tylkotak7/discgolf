@@ -219,10 +219,10 @@ const _st0=step,_st=function(){G3IN=true;try{return _st0.apply(this,arguments)}f
  if(hit.kind==='trunk'){const nx0=hit.hit.x-t.x,ny0=hit.hit.y-t.y,nn=Math.hypot(nx0,ny0)||1,nx=nx0/nn,ny=ny0/nn,vx=Math.sin(d.a),vy=-Math.cos(d.a),dp=vx*nx+vy*ny,rx=vx-2*dp*nx,ry=vy-2*dp*ny;
   d.a=Math.atan2(rx,-ry);d.k=(d.k||0)+1;d.v=Math.max(.55,Math.min(1.8,.6+sp*.16*(1-.7*Math.abs(dp))))*K;d.x=hx+nx*2.2;d.y=hy+ny*2.2;d.g3drop=d.k>2?1:0;
   d.fall={z0:Math.max(.3,hit.hit.z),vz:Math.max(.15,Math.min(.72,sp*.25)),k:0,hv:d.v*.55,tr:1};
-  pill('🌲 Odbicie od pnia');snd('trunk');shake(t,d,sp,'trunk');chips(hx,hy,d.a)}
+  window.__cause='🌲 odbicie od pnia';pill('🌲 Odbicie od pnia');snd('trunk');shake(t,d,sp,'trunk');chips(hx,hy,d.a)}
  else{const j=(Math.random()-.5)*.9;d.x=hx;d.y=hy;d.a+=j;d.v=Math.max(.5*K*1.02,Math.min(d.v*.1,1.1*K));d.g3drop=1;
   d.fall={z0:Math.max(.3,hit.hit.z),vz:-1.1,k:0,hv:Math.min(d.v*.08+.05,.35)*K,tr:0};
-  pill('🍃 Dysk spadł z gałęzi');snd('crown');shake(t,d,sp,'crown');try{treeHit(hx,hy)}catch(e){}}
+  window.__cause=sp>3?'🍃 wpadł w gałęzie':'🍃 musnął gałęzie';pill('🍃 Dysk spadł z gałęzi');snd('crown');shake(t,d,sp,'crown');try{treeHit(hx,hy)}catch(e){}}
  try{SV.trees++;if(SV.trees>=25)unlock('trees')}catch(e){}};
 
 
