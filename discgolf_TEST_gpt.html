@@ -7860,7 +7860,7 @@ const streamTrees=[
  [390,88,.22,2.55,1.8,2.3,10,.1],[447,330,.23,3.8,2.6,2.1,9.8,.1],
  [448,479,.28,3.7,2.4,2.1,8.4,-.25],[418,684,.22,3.3,2.1,2.1,9.9,.22],
  [20,497,.20,2.55,1.6,2.1,7.5,-.17],
- /* dosadzone 29.11 */ [344,293,.17,1.9,1.4,.9,10,0],[291,141,0.14,1.92,1.25,1.9,5.9,-.13],[231,240,0.16,2.21,1.44,2.2,6.8,-.13],[105,420,0.11,1.54,1.00,1.5,4.7,-.13],[302,540,0.14,1.92,1.25,1.9,5.9,-.13]
+ /* dosadzone 29.11 */ [344,293,.17,1.9,1.4,.9,10,0],[291,141,0.14,1.92,1.25,1.9,5.9,-.13],[231,240,0.16,2.21,1.44,2.2,6.8,-.13],[105,420,0.11,1.54,1.00,1.5,4.7,-.13],[302,540,0.14,1.92,1.25,1.9,5.9,-.13],[219,405,0.13,1.73,1.13,1.7,5.3,-.13],[209,461,0.13,1.73,1.13,1.7,5.3,-.13]
 ].map(([x,y,r,rx,ry,lo,hi,lean])=>({x:x*MW/500,y:y*MH/750,r,rx,ry,lo,hi,lean}));
 
 const channel=[
@@ -7959,7 +7959,7 @@ const DEF=[
  {name:'Na miedzy',tee:{x:22,y:61.6},cup:{x:24.3,y:8.85},par:3,img:'gpt/miedza.webp',trees:firstHoleTrees},
  {name:'Przy drodze',tee:{x:19.8,y:63.1},cup:{x:15.6,y:7.65},par:3,distance:108,img:'gpt/droga.webp',trees:secondHoleTrees,outLeft:8.4},
  {name:'Leśny korytarz',tee:{x:18.98,y:67.3},cup:{x:21.14,y:7.75},par:4,distance:121,img:'gpt/las.webp',trees:forestTrees},
- {name:'Nad potokiem',tee:{x:20,y:64.1},cup:{x:19.6,y:9.45},par:4,distance:132,img:'gpt/potok.webp?v=2',trees:streamTrees,stream:true}
+ {name:'Nad potokiem',tee:{x:20,y:64.1},cup:{x:19.6,y:9.45},par:4,distance:132,img:'gpt/potok.webp?v=3',trees:streamTrees,stream:true}
 ];
 function inBridge(x,y){for(const b of bridges){const dx=x-b.x,dy=y-b.y,c=Math.cos(b.angle),s=Math.sin(b.angle);if(Math.abs(dx*c+dy*s)<=b.halfLength&&Math.abs(-dx*s+dy*c)<=b.halfWidth)return true}return false}
 function mk(d){
@@ -8011,16 +8011,36 @@ function chips(x,y,a){try{for(let i=0;i<6;i++){const q=a+(Math.random()-.5)*1.6,
 const _dp=drawParts;drawParts=function(){try{const now=performance.now();for(let i=SHK.length-1;i>=0;i--){const s=SHK[i],age=(now-s.t0)/1000;if(age>1.2){SHK.splice(i,1);continue}
  const k=Math.sin(age*23)*Math.exp(-4.2*age)*s.f;g.drawImage(s.P,s.cx-s.rw+k*s.dx*1.15,s.cy-s.rh+k*s.dy*.6,s.rw*2,s.rh*2)}}catch(e){}return _dp.apply(this,arguments)};
 
+/* --- wysokosc dysku przy spadaniu z drzewa --- */
+const _an=altNow;altNow=function(d){if(d&&d.fall){const F=d.fall;if(F.done)return 2;const t=F.k/60,z=Math.max(0,F.z0+F.vz*t-4.905*t*t);return Math.max(2,z/ZK)}return _an.apply(this,arguments)};
+/* --- dysk chowa sie pod koronami (jak drawCrownOverlap u GPT) --- */
+const CRC=new Map();
+function crownOf(h,t){let c=CRC.get(t);if(c)return c;const src=h._imgc;if(!src)return null;const cu={x:t.x+(t.lean||0),y:t.y-(t.lo+t.hi)*.47},[cx,cy]=fromU(cu),[tx,ty]=fromU({x:t.x,y:t.y});
+ const R=Math.max(t.rx,(t.hi-t.lo)*.42),rw=R*W/GU*1.05,rh=R*H/GV*1.05,P=document.createElement('canvas');P.width=P.height=96;const x=P.getContext('2d');
+ x.drawImage(src,(cx-rw)*src.width/W,(cy-rh)*src.height/H,rw*2*src.width/W,rh*2*src.height/H,0,0,96,96);x.globalCompositeOperation='destination-in';
+ const gr=x.createRadialGradient(48,48,18,48,48,48);gr.addColorStop(0,'#fff');gr.addColorStop(.6,'#fff');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,96,96);
+ c={P,cx,cy,rw,rh,ty};CRC.set(t,c);return c}
+const _da3=discAt3;discAt3=function(x,y,al,col,fly){const r=_da3.apply(this,arguments);try{const h=holes[hi];if(!fly||!h||!h.g3||!h._imgc)return r;
+ const rk=(typeof RK!='undefined'?RK:.42),yv=y-al*(1+rk),zm=al*ZK;
+ for(const t of h.g3trees){if(zm>t.hi)continue;const c=crownOf(h,t);if(!c||y>=c.ty-1)continue;const ex=(x-c.cx)/c.rw,ey=(yv-c.cy)/c.rh;if(ex*ex+ey*ey>1.05)continue;
+  g.save();g.beginPath();g.rect(x-7,yv-7,14,14);g.clip();g.drawImage(c.P,c.cx-c.rw,c.cy-c.rh,c.rw*2,c.rh*2);g.restore()}}catch(e){}return r};
+if(typeof _dA3!='undefined'){}
 /* --- drzewa 3D w locie --- */
-const _st0=step,_st=function(){G3IN=true;try{return _st0.apply(this,arguments)}finally{G3IN=false}};step=function(){const d=disc,h=holes[hi];if(!d||!h||!h.g3||d.g3drop||d.tom)return _st.apply(this,arguments);
+const _st0=step,_st=function(){G3IN=true;try{return _st0.apply(this,arguments)}finally{G3IN=false}};step=function(){const d=disc,h=holes[hi];
+ if(d&&d.fall&&!d.fall.done){const F=d.fall,K=KSf();F.k++;const t=F.k/60,z=F.z0+F.vz*t-4.905*t*t;F.hv*=.96;d.x+=Math.sin(d.a)*F.hv;d.y-=Math.cos(d.a)*F.hv;
+  try{d.trail.push([d.x,d.y,altNow(d)])}catch(e){}
+  if(z<=0||F.k>180){F.done=1;d.v=F.tr?Math.max(.5*K*1.01,F.hv*.5):.5*K*1.005;d.v0=Math.max(d.v0,d.v*1.01)}return}
+ if(!d||!h||!h.g3||d.g3drop||d.tom)return _st.apply(this,arguments);
  const a=toU(d.x,d.y,altNow(d)*ZK);_st.apply(this,arguments);if(disc!==d)return;
  const bU=toU(d.x,d.y,altNow(d)*ZK);courseTrees=h.g3trees;const hit=firstTreeHit(a,bU);if(!hit)return;
  const K=KSf(),[hx,hy]=fromU(hit.hit);
  const t=hit.tree,sp=d.v/K;
  if(hit.kind==='trunk'){const nx0=hit.hit.x-t.x,ny0=hit.hit.y-t.y,nn=Math.hypot(nx0,ny0)||1,nx=nx0/nn,ny=ny0/nn,vx=Math.sin(d.a),vy=-Math.cos(d.a),dp=vx*nx+vy*ny,rx=vx-2*dp*nx,ry=vy-2*dp*ny;
   d.a=Math.atan2(rx,-ry);d.k=(d.k||0)+1;d.v=Math.max(.55,Math.min(1.8,.6+sp*.16*(1-.7*Math.abs(dp))))*K;d.x=hx+nx*2.2;d.y=hy+ny*2.2;d.g3drop=d.k>2?1:0;
+  d.fall={z0:Math.max(.3,hit.hit.z),vz:Math.max(.15,Math.min(.72,sp*.25)),k:0,hv:d.v*.55,tr:1};
   pill('🌲 Odbicie od pnia');snd('trunk');shake(t,d,sp,'trunk');chips(hx,hy,d.a)}
  else{const j=(Math.random()-.5)*.9;d.x=hx;d.y=hy;d.a+=j;d.v=Math.max(.5*K*1.02,Math.min(d.v*.1,1.1*K));d.g3drop=1;
+  d.fall={z0:Math.max(.3,hit.hit.z),vz:-1.1,k:0,hv:Math.min(d.v*.08+.05,.35)*K,tr:0};
   pill('🍃 Dysk spadł z gałęzi');snd('crown');shake(t,d,sp,'crown');try{treeHit(hx,hy)}catch(e){}}
  try{SV.trees++;if(SV.trees>=25)unlock('trees')}catch(e){}};
 
