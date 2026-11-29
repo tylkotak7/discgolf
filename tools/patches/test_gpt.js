@@ -1,0 +1,182 @@
+/* TEST GPT: pole 'Na miedzy' z obrazkow GPT + drzewa 3D (pien + korony) */
+(function(){try{
+const MW=1,MH=1;
+// Anchors are trunk bases on the 500 × 750 course reference. Dimensions are metres.
+const firstHoleTrees = [
+  // x, y, trunk radius, canopy radius across/down the fairway, bottom/top, lateral lean
+  [229,566,.16,2.12,1.48,2.25,6.3,-.28], [244,495,.16,2.08,1.52,2.3,6.2,-.08],
+  [209,413,.29,4.45,2.35,3.1,10.1,.05], [259,333,.21,3.46,2.04,2.9,9.3,-.32],
+  [283,244,.21,3.34,1.95,2.75,8.2,-.20],
+  [73,577,.20,2.05,1.4,2,6,-.15], [77,502,.18,2.18,1.5,1.9,5.9,-.12],
+  [76,424,.21,2.3,1.5,2.2,6.2,0], [79,348,.20,2.2,1.5,2.0,6,-.1],
+  [83,250,.20,2.25,1.6,2.1,7,-.1], [88,138,.18,2.2,1.45,2,7,-.2],
+  [470,389,.32,4.2,2.2,2.3,10.4,-.35],[455,114,.26,3.6,2.1,2.5,8.6,.1],
+  [444,710,.3,4.3,2.4,2.5,9.4,.3]
+].map(([x,y,r,rx,ry,lo,hi,lean])=>({x:x*41/500,y:y*70/750,r,rx,ry,lo,hi,lean}));
+const secondHoleTrees=[
+ [331,112,.12,1.4,1.05,1.7,5.2,-.05],[342,306,.19,2.08,1.55,2.1,6.6,-.08],
+ [338,521,.27,3.55,2.2,2.6,8.4,-.15],[339,626,.28,3.55,2.28,2.67,8.7,-.08],
+ 
+ [175,298,.16,2.8,1.7,3.05,11,-.23,"birch"],[186,392,.34,5.0,2.4,1.92,8.7,-.35,"oak"],
+ [255,353,.22,3.28,1.95,2.9,13.1,.04,"pine"],
+ [149,561,.23,3.25,2.1,2.2,8.1,-.18],[130,465,.15,2.0,1.4,1.7,6.4,0],[128,197,.17,1.79,1.4,1.9,6.3,0],[453,512,.25,3.1,2,2.4,8.3,-.12],
+ [452,310,.25,3.5,2.1,2.4,9.2,-.32],[451,162,.25,3.7,2.2,2.5,8.3,-.32]
+].map(([x,y,r,rx,ry,lo,hi,lean,species])=>({x:x*MW/500,y:y*MH/750,r,rx,ry,lo,hi,lean,species}));
+const streamTrees=[
+ [108,126,.23,3.75,2.15,2.7,9.6,.16],[119,313,.34,4.6,2.75,3.0,11.1,.13],
+ [323,427,.19,2.7,1.65,2.5,10,.13],[265,467,.14,1.92,1.25,1.9,5.9,-.13],
+ [390,88,.22,2.55,1.8,2.3,10,.1],[447,330,.23,3.8,2.6,2.1,9.8,.1],
+ [448,479,.28,3.7,2.4,2.1,8.4,-.25],[418,684,.22,3.3,2.1,2.1,9.9,.22],
+ [20,497,.20,2.55,1.6,2.1,7.5,-.17]
+].map(([x,y,r,rx,ry,lo,hi,lean])=>({x:x*MW/500,y:y*MH/750,r,rx,ry,lo,hi,lean}));
+
+const channel=[
+ [350,-4,17],[350,52,14],[346,101,13],[334,147,15],[323,184,16],
+ [308,221,14],[284,261,15],[269,292,14],[241,323,15],[208,348,15],
+ [176,379,15],[153,410,15],[147,444,14],[155,469,13],[165,492,14],
+ [181,520,14],[195,550,15],[191,580,16],[170,606,15],[132,627,13],
+ [101,630,13],[56,634,12],[-8,638,14]
+];
+const bridges=[
+ {x:325,y:182,angle:.20,halfLength:28,halfWidth:7},
+ {x:195,y:551,angle:-.26,halfLength:39,halfWidth:7},
+ // The road also passes above the stream near the tee.
+ {x:128,y:629,angle:1.23,halfLength:22,halfWidth:18}
+];
+
+const discRadius=.105;
+const treeProfiles={
+ birch:{trunk:[.14,-.04,.13],branches:[[-.67,-.17,.22,.13],[.53,.13,.28,.11]],
+   crowns:[[-.35,-.12,.61,.51,.70,.37],[.38,.10,.42,.38,.62,.27],[.06,0,.79,.38,.58,.21]]},
+ oak:{trunk:[-.09,.06,.17],branches:[[-.78,-.08,.13,.22],[.77,.18,.16,.22]],
+   crowns:[[-.51,-.12,.40,.55,.83,.33],[.49,.10,.41,.54,.80,.32],[0,-.22,.70,.54,.74,.27]]},
+ pine:{trunk:[.03,0,.50],branches:[[-.59,-.05,.24,.13],[.59,.04,.38,.10]],
+   crowns:[[0,0,.30,.94,.90,.25],[0,-.08,.58,.71,.72,.28],[0,-.16,.83,.43,.50,.17]]}
+};
+
+function firstTreeHit(a,b){
+ let best=null;
+ for(const tree of courseTrees){
+   const {x,y,r,rx,ry,lo,hi,lean,species}=tree;
+   const profile=treeProfiles[species];
+   const reach=rx*1.18+Math.abs(lean)+discRadius;
+   if(Math.min(a.x,b.x)>x+reach||Math.max(a.x,b.x)<x-reach)continue;
+   const height=hi-lo;
+   function volume(kind,cx,cy,cz,sx,sy,sz){
+     const px=(a.x-cx)/sx,py=(a.y-cy)/sy,pz=(a.z-cz)/sz;
+     const vx=(b.x-a.x)/sx,vy=(b.y-a.y)/sy,vz=(b.z-a.z)/sz;
+     const A=vx*vx+vy*vy+vz*vz,B=px*vx+py*vy+pz*vz,C=px*px+py*py+pz*pz-1;
+     const det=B*B-A*C;
+     if(A<1e-12||det<0||C<-.00001)return;
+     const t=(-B-Math.sqrt(det))/A;
+     if(t<0||t>1||(best&&t>=best.t))return;
+     const hit={x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,z:a.z+(b.z-a.z)*t};
+     best={t,kind,tree,hit};
+   }
+   function taperedTrunk(){
+     const tilt=profile?.trunk||[lean*.52,0,.10];
+     const points=[[x,y,0],[x+tilt[0]*.52,y+tilt[1]*.52,lo*.53],[x+tilt[0],y+tilt[1],lo+height*tilt[2]]];
+     for(let i=1;i<points.length;i++){
+       const start=points[i-1],end=points[i],span=end[2]-start[2];
+       const taper=r*(i===1?1:.79)+discRadius;
+       const px=a.x-start[0]-(a.z-start[2])*(end[0]-start[0])/span;
+       const py=a.y-start[1]-(a.z-start[2])*(end[1]-start[1])/span;
+       const vx=b.x-a.x-(b.z-a.z)*(end[0]-start[0])/span;
+       const vy=b.y-a.y-(b.z-a.z)*(end[1]-start[1])/span;
+       const A=vx*vx+vy*vy,B=px*vx+py*vy,C=px*px+py*py-taper*taper,disc=B*B-A*C;
+       const dz=b.z-a.z;
+       if(Math.abs(dz)<1e-9&&(a.z<start[2]||a.z>end[2]))continue;
+       if(disc<0||(A<1e-12&&C>0))continue;
+       const za=dz?(start[2]-a.z)/dz:-Infinity,zb=dz?(end[2]-a.z)/dz:Infinity;
+       const enter=Math.max(0,Math.min(za,zb),A<1e-12?-Infinity:(-B-Math.sqrt(disc))/A);
+       const exit=Math.min(1,Math.max(za,zb),A<1e-12?Infinity:(-B+Math.sqrt(disc))/A);
+       if(enter>exit||(best&&enter>=best.t))continue;
+       const hit={x:a.x+(b.x-a.x)*enter,y:a.y+(b.y-a.y)*enter,z:a.z+dz*enter};
+       best={t:enter,kind:'trunk',tree,hit};
+     }
+   }
+   taperedTrunk();
+   if(profile){
+     for(const [tx,ty,level,width] of profile.branches){
+       for(let i=1;i<=6;i++){
+         const progress=i/6,branch=r*(.53-.24*progress)+discRadius;
+         volume('crown',x+tx*rx*progress,y+ty*ry*progress,lo*.68+(lo*.32+height*level)*progress,branch+rx*width*.35,branch,.32+height*.035);
+       }
+     }
+   }
+   const clusters=profile?.crowns||[[0,0,.56,.75,1,.47],[-.57,-.21,.43,.43,.69,.36],[.57,.04,.47,.43,.68,.36]];
+   for(const [tx,ty,level,width,depth,tall] of clusters){
+     volume('crown',x+lean+tx*rx,y+ty*ry,lo+height*level,rx*width+discRadius,ry*depth+discRadius,height*tall);
+   }
+ }
+ return best;
+}
+
+let courseTrees=[],G3IN=false;
+/* --- przeliczenia: jednostki GPT (41 x 70) <-> nasz swiat (W x H) --- */
+const GU=41,GV=70,toU=(x,y,z)=>({x:x*GU/W,y:y*GV/H,z}),fromU=p=>[p.x*W/GU,p.y*H/GV];
+const ZK=.19; /* altNow (px) -> metry */
+const IMGS={};
+const loadImg=src=>{if(IMGS[src])return IMGS[src];const im=new Image();im.decoding='async';im.src=src;IMGS[src]=im;return im};
+const toGU=a=>a.map(t=>Object.assign({},t,{x:t.x*GU,y:t.y*GV}));
+const DEF=[
+ {name:'Na miedzy',tee:{x:22,y:61.6},cup:{x:24.3,y:8.85},par:3,img:'gpt/miedza.webp',trees:firstHoleTrees},
+ {name:'Przy drodze',tee:{x:19.8,y:63.1},cup:{x:15.6,y:7.65},par:3,distance:108,img:'gpt/droga.webp',trees:secondHoleTrees,outLeft:8.4},
+ {name:'Nad potokiem',tee:{x:20,y:64.1},cup:{x:19.6,y:9.45},par:4,distance:132,img:'gpt/potok.webp',trees:streamTrees,stream:true}
+];
+function inBridge(x,y){for(const b of bridges){const dx=x-b.x,dy=y-b.y,c=Math.cos(b.angle),s=Math.sin(b.angle);if(Math.abs(dx*c+dy*s)<=b.halfLength&&Math.abs(-dx*s+dy*c)<=b.halfWidth)return true}return false}
+function mk(d){
+ const tee=[d.tee.x*W/GU,d.tee.y*H/GV],b=[d.cup.x*W/GU,d.cup.y*H/GV],Lpx=Math.hypot(b[0]-tee[0],b[1]-tee[1]);
+ const mU=Math.hypot(d.cup.x-d.tee.x,d.cup.y-d.tee.y),metres=d.distance||mU;
+ const ux=(b[0]-tee[0])/Lpx,uy=(b[1]-tee[1])/Lpx;
+ const h={name:d.name,g3:1,img:d.img,par:d.par,tee,b,M:metres/Lpx,trees:[],_col:[],water:[],rivers:[],roads:[],mead:[],extra:[],deco:[],rf:[],md:[],
+  path:[tee.slice(),b.slice()],pf:[0,1],cw:90,cwf:()=>90,L:Lpx,
+  rel:(u,lat)=>[tee[0]+ux*u-uy*lat,tee[1]+uy*u+ux*lat],
+  lat:p=>(p[0]-tee[0])*(-uy)+(p[1]-tee[1])*ux,
+  along:p=>(p[0]-tee[0])*ux+(p[1]-tee[1])*uy,
+  g3trees:toGU(d.trees)};
+ if(d.outLeft){const xo=d.outLeft*W/GU;h.obF=(x,y)=>x<xo;h.obX=xo}
+ if(d.stream){
+  for(let i=1;i<channel.length;i++){const[x0,y0,r0]=channel[i-1],[x1,y1,r1]=channel[i],n=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)/7));
+   for(let k=0;k<n;k++){const f=k/n,x=x0+(x1-x0)*f,y=y0+(y1-y0)*f,r=(r0+(r1-r0)*f)*.95;if(inBridge(x,y))continue;
+    const wx=x*W/500,wy=y*H/750,rx=r*W/500,ry=r*H/750;h.water.push([wx-rx,wy-ry,2*rx,2*ry])}}
+ }
+ if(h.water.length){const WL=h.water;Object.defineProperty(h,'water',{get:()=>G3IN?WL:[],set:()=>{},configurable:true})}
+ return h}
+const GPTH=DEF.map(mk);window.GPTH=GPTH;
+GPTH.forEach(h=>loadImg(h.img));
+
+/* --- tlo dolka z obrazka --- */
+const _b3=build3;build3=function(h,wn){if(!h||!h.img)return _b3.apply(this,arguments);const im=loadImg(h.img),c=document.createElement('canvas');c.width=W*2;c.height=H*2;const x=c.getContext('2d');x.imageSmoothingQuality='high';
+ if(im.complete&&im.naturalWidth)x.drawImage(im,0,0,c.width,c.height);else{x.fillStyle='#3d5a2c';x.fillRect(0,0,c.width,c.height)}
+ try{c._atm=typeof ATM!='undefined'?ATM:null}catch(e){}return c};
+const _ens=ensureBG;ensureBG=function(h,cb){if(h&&h.img){const im=loadImg(h.img);if(!(im.complete&&im.naturalWidth)){try{$('ld').style.display='flex'}catch(e){}im.addEventListener('load',()=>{try{$('ld').style.display='none'}catch(e){}ensureBG(h,cb)},{once:true});return false}}return _ens.apply(this,arguments)};
+if(typeof window.__prebuild=='function'){const _pb=window.__prebuild;window.__prebuild=function(h){if(h&&h.img)return;return _pb.apply(this,arguments)}}
+if(typeof window.__b3a=='function'){const _ba=window.__b3a;window.__b3a=function(h){if(h&&h.img)return Promise.resolve(build3(h,false));return _ba.apply(this,arguments)}}
+const _w3=water3;water3=function(h){if(h&&h.img)return;return _w3.apply(this,arguments)};
+
+/* --- drzewa 3D w locie --- */
+const _st0=step,_st=function(){G3IN=true;try{return _st0.apply(this,arguments)}finally{G3IN=false}};step=function(){const d=disc,h=holes[hi];if(!d||!h||!h.g3||d.g3drop||d.tom)return _st.apply(this,arguments);
+ const a=toU(d.x,d.y,altNow(d)*ZK);_st.apply(this,arguments);if(disc!==d)return;
+ const bU=toU(d.x,d.y,altNow(d)*ZK);courseTrees=h.g3trees;const hit=firstTreeHit(a,bU);if(!hit)return;
+ const K=KSf(),[hx,hy]=fromU(hit.hit);
+ if(hit.kind==='trunk'){const t=hit.tree,nx0=hit.hit.x-t.x,ny0=hit.hit.y-t.y,nn=Math.hypot(nx0,ny0)||1,nx=nx0/nn,ny=ny0/nn,vx=Math.sin(d.a),vy=-Math.cos(d.a),dp=vx*nx+vy*ny,rx=vx-2*dp*nx,ry=vy-2*dp*ny;
+  d.a=Math.atan2(rx,-ry);d.k=(d.k||0)+1;d.v=Math.max(.55,Math.min(1.8,.6+d.v/K*.16*(1-.7*Math.abs(dp))))*K;d.x=hx+nx*2.2;d.y=hy+ny*2.2;d.g3drop=d.k>2?1:0;
+  pill('🌲 Pień!')}
+ else{d.x=hx;d.y=hy;d.v=Math.max(.5*K*1.02,Math.min(d.v*.12,1.2*K));d.g3drop=1;pill('🍃 Gałęzie!')}
+ try{treeHit(d.x,d.y)}catch(e){}try{SV.trees++;if(SV.trees>=25)unlock('trees')}catch(e){}};
+
+
+/* --- start / koniec rundy: bez rekordow i bez rankingu online --- */
+const _sg=start;start=function(){if(layout=='gpt')holes=GPTH;return _sg.apply(this,arguments)};
+const _fg=finish;finish=function(){if(layout!='gpt')return _fg.apply(this,arguments);const KS=['dg_topz','dg_topgpt'],keep=KS.map(k=>{try{return localStorage.getItem(k)}catch(e){return null}});
+ const r=_fg.apply(this,arguments);KS.forEach((k,i)=>{try{if(keep[i]==null)localStorage.removeItem(k);else localStorage.setItem(k,keep[i])}catch(e){}});
+ try{const E=$('end');E.querySelectorAll('*').forEach(n=>{if(n.childNodes.length==1&&n.firstChild.nodeType==3&&n.firstChild.nodeValue.indexOf('Złotów DiscGolfPark')>=0)n.firstChild.nodeValue=n.firstChild.nodeValue.replace('Złotów DiscGolfPark','Na miedzy · TEST')});
+  const er=$('er');if(er)er.insertAdjacentHTML('afterbegin','<div style="background:#5a3a12;color:#ffd35a;border-radius:10px;padding:6px 10px;margin:0 0 8px;font:800 12px system-ui">🧪 Test grafiki GPT – runda nie liczy się do rekordów</div>')}catch(e){}return r};
+try{const _so=sendOnline;sendOnline=function(){if(layout=='gpt')return;return _so.apply(this,arguments)}}catch(e){}
+
+/* --- kafelek pola --- */
+CARDS.push({k:'gpt',n:'Na miedzy · TEST',d:'3 dołki · grafika GPT · drzewa 3D',hl:()=>GPTH,bp:'50% 55%'});
+try{renderCards()}catch(e){console.warn('GPT cards',e)}
+window.__GPTok=1;
+}catch(e){console.warn('TEST GPT',e)}})();
