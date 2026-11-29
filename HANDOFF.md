@@ -2,6 +2,44 @@
 
 Plik dla Claude'a w nowym oknie. Przeczytaj w całości przed pracą.
 
+## 🔄 STAN NA 29.11.2026 (v276) – PRZECZYTAJ NAJPIERW
+Ta sekcja jest aktualna; niżej są starsze notatki (część opisów, np. „jeden plik z blokami PNNN”, jest już nieaktualna).
+
+### Jak budować i wypuszczać
+- Źródło prawdy: `tools/base_v214.html` + łatki w `tools/patches/` (JS `pNNN.js` – każdy plik zawiera własne `<script>…</script>`; PY `*patch.py` – podmiany tekstu w gotowym HTML). Lista i kolejność jest w `tools/release.py`.
+- Nigdy nie edytuj `index.html` ręcznie (poza tablicą `CHG` – patrz niżej), bo release go nadpisze.
+- Szybki build do testów:
+  `python3 tools/build.py OUT.html <JS z listy release.py>` potem każdy PY patch z listy po kolei na OUT (pętla w bashu czytająca listy z release.py).
+- Wydanie: najpierw dopisz linię do `const CHG=[['Aktualizacja dd.mm.rrrr',[...]],…]` w `index.html` (release ją przenosi), potem
+  `timeout 590 python3 tools/release.py NNN --no-chg` → buduje `_out.html`, wynosi grafiki (`tools/extract.py` → katalog `a/`), testuje (`tools/test.py` przez lokalny serwer http), podmienia `index.html`, `sw.js`, HANDOFF. Szukaj „WYNIK: ✅”.
+- Commit + `git -c push.negotiate=true push origin HEAD`.
+- Grafiki: od v273 wszystkie duże `data:base64` lądują w `a/<sha12>.<ext>` (sw.js: osobna pamięć `dg-assets`, cache-first). HTML ~1,3 MB.
+
+### Zasady od użytkownika (ważne)
+- Zawsze screeny przed/po i wyraźne „wypchnij/wrzuć/tak” przed pushem.
+- „Co nowego”: krótko, konkretnie, bez procentów; zmiany z jednego dnia w jednym wpisie z datą.
+- Najpierw sprawdź kod, potem proponuj.
+- Testuje na telefonie z wersji na GitHub Pages.
+
+### Ostatnie zmiany (v259–v276)
+- Street (p196.js): 12 dołków – 10 OSiR (bieżnia, dzieciaki grające w piłkę z okrzykami), 11 Osiedle Wschód (cyrk), 12 Liceum (Fara ze stożkowym hełmem, boisko; v271 mapa przesunięta `mkP(K,235,330)`, kosz P(440,1395)). Rekwizyty ulic (`propPlan`/`drawProps`), Gang Kukiriniarzy na hulajnogach (dołki 1,3,6,10), `__nearBld` (bez liści/ptaków przy uderzeniu w dom).
+- Grafika: atlas drzew z GPT (p225, `__TS`), tekstury terenu i dachów (p226 + g19, `__TX2`, logika w `window.__g19`), sprite'y (p227, `__SPR`: ławki, latarnie, kaczki, łabędź, wiewiórka, sarna, ptaki, dyski w sklepie).
+- Ładowanie: animowane budowanie dołka (p219 `__ensA`), ekran przy zmianie pory roku (p218), tło menu z gotowych obrazków `__MBG` (g23, assets `tools/assets/mbg_*.w64`) – start ~2,5 s zamiast ~45 s (v272; g10 boot czeka na tło menu, nie na BGC).
+- Roller ACE 5% (p220), usunięte Kronos/Weles (p223, zwrot monet), czipy online przezroczyste nad koszem (p224).
+- Statystyki: Eagle/Albatros wg par (g22). Archiwum z datą wyniku (g25).
+- Sezony: `ARCH_T` (g24) = 26.11.2026 05:00 od tej daty (wcześniej 17.11) – Top 5 od nowa, starsze w Archiwum; noc liczona od `NOC_T0`. Statystyki pól liczą się od `STAT_T`=17.11 i NIE zerują się z sezonem (g26; P84 zamiast archiwizować scala `SV.statsArch` z powrotem).
+- Kariera: tygodnie od czwartku 05:00 (`WK0`, `wkNow()`). Sezon 3 (wkNow()==2, 26.11–03.12) = Luboń zimą, 2 turnieje (p228). Kolejny sezon trzeba dopisać podobnie (bez wpisu wraca domyślny Złotów). Kariera bierze dołki z `CARDS[k].hl()` (g24). Rating się nie zeruje.
+
+### Plan optymalizacji kodu (uzgodniony 24.11)
+1. ✅ Grafiki do osobnych plików (v273).
+2. Gotowe tła dołków jako obrazki (wejście na dołek prawie od razu) – NASTĘPNY.
+3. Scalenie łatek w moduły (rysowanie świata ~53 nadpisania `drawWorld`, `load` ~39) – etapami, z testem.
+4. 88 `setInterval` → jeden zegar.
+5. Jeden plik źródłowy na pole.
+
+### Narzędzia testowe (w sandboxie, poza repo)
+Playwright + Chromium; skrypty robiłem w /home/claude/t (sw.py – zrzut dołka Street, tl.py – oś czasu startu). W nowej rozmowie trzeba je odtworzyć: ustaw localStorage dg_onb/dg_name/dg_chg/dg_tut/dg_tut2/dg_swok, czekaj aż zniknie `#boot`, a w grze na `$('ld').style.display=='none'&&!bgBusy&&!window.__ensBusy`.
+
 ## Projekt
 - Gra: polski 2D discgolf w przeglądarce (telefon), widok z góry.
 - Repo: `tylkotak7/discgolf` (GitHub Pages: https://tylkotak7.github.io/discgolf/)
@@ -15,7 +53,7 @@ Plik dla Claude'a w nowym oknie. Przeczytaj w całości przed pracą.
 - Odpowiadaj po polsku, krótko i konkretnie.
 - Zawsze `git pull` przed edycją (użytkownik pracuje w kilku oknach).
 - Każde wypchnięcie: podbij wersję w `sw.js` (`discgolf-vN`) i w
-  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v275**.
+  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v276**.
 - „Co nowego” (`const CHG=[...]`): własne, krótkie zdania, bez procentów. Nie wpisuj tam
   rzeczy, o które użytkownik prosił, by ich nie ogłaszać (np. ukryty panel 6666, teksty NPC).
 - Eksperymenty / duże zmiany grafiki → najpierw plik TESTOWY (np. `discgolf_TEST_x.html`)
