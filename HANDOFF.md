@@ -30,6 +30,12 @@ Ta sekcja jest aktualna; niżej są starsze notatki (część opisów, np. „je
 - Sezony: `ARCH_T` (g24) = 26.11.2026 05:00 od tej daty (wcześniej 17.11) – Top 5 od nowa, starsze w Archiwum; noc liczona od `NOC_T0`. Statystyki pól liczą się od `STAT_T`=17.11 i NIE zerują się z sezonem (g26; P84 zamiast archiwizować scala `SV.statsArch` z powrotem).
 - Kariera: tygodnie od czwartku 05:00 (`WK0`, `wkNow()`). Sezon 3 (wkNow()==2, 26.11–03.12) = Luboń zimą, 2 turnieje (p228). Kolejny sezon trzeba dopisać podobnie (bez wpisu wraca domyślny Złotów). Kariera bierze dołki z `CARDS[k].hl()` (g24). Rating się nie zeruje.
 
+### TEST grafiki GPT (29.11) – `discgolf_TEST_gpt.html`
+- Osobny plik (index.html bez zmian). Budowa: `python3 tools/make_test_gpt.py` = index.html + `tools/patches/test_gpt.js`. Obrazki w `gpt/` (1024×1536, rozciągnięte na W×H).
+- Pole `layout='gpt'` „Na miedzy · TEST” (3 dołki z gry od GPT, użytkownik robił je w ChatGPT na bazie zrzutów naszych dołków Międzybłocia; kolejne mapki dosyła).
+- Tło: hook `build3` (h.img), bez water3/prebuild. Drzewa 3D z GPT (`firstTreeHit`: pień + korony z wysokością lo/hi) w jednostkach GPT 41×70; wysokość dysku = `altNow(d)*0.19` m. Pień: odbicie, korona: dysk spada. `h._col=[]` (bez kół 2D). Woda potoku: getter `h.water` aktywny tylko w step (nie rysuje się). Dołek 2: OB `obF` x<8.4/41·W.
+- Bez Top 5 (przywraca dg_topz) i bez sendOnline. Docelowo: tryb obrazka dla dołków + model drzew 3D w grze.
+
 ### Plan optymalizacji kodu (uzgodniony 24.11)
 1. ✅ Grafiki do osobnych plików (v273).
 2. Gotowe tła dołków jako obrazki (wejście na dołek prawie od razu) – NASTĘPNY.
