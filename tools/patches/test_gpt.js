@@ -21,6 +21,8 @@ const secondHoleTrees=[
  [255,353,.22,3.28,1.95,2.9,13.1,.04,"pine"],
  [149,561,.23,3.25,2.1,2.2,8.1,-.18],[130,465,.15,2.0,1.4,1.7,6.4,0],[128,197,.17,1.79,1.4,1.9,6.3,0],[453,512,.25,3.1,2,2.4,8.3,-.12],
  [452,310,.25,3.5,2.1,2.4,9.2,-.32],[451,162,.25,3.7,2.2,2.5,8.3,-.32]
+,
+ /* dosadzone 29.11 */ [291,176,.18,2.4,1.6,2.2,7,0]
 ].map(([x,y,r,rx,ry,lo,hi,lean,species])=>({x:x*MW/500,y:y*MH/750,r,rx,ry,lo,hi,lean,species}));
 const streamTrees=[
  [108,126,.23,3.75,2.15,2.7,9.6,.16],[119,313,.34,4.6,2.75,3.0,11.1,.13],
@@ -127,11 +129,11 @@ const IMGS={};
 const loadImg=src=>{if(IMGS[src])return IMGS[src];const im=new Image();im.decoding='async';im.src=src;IMGS[src]=im;return im};
 const toGU=a=>a.map(t=>Object.assign({},t,{x:t.x*GU,y:t.y*GV}));
 const DEF=[
- {name:'Na miedzy',tee:{x:22,y:61.6},cup:{x:24.3,y:8.85},par:3,img:'gpt/miedza.webp',trees:firstHoleTrees},
- {name:'Przy drodze',tee:{x:19.8,y:63.1},cup:{x:15.6,y:7.65},par:3,distance:108,img:'gpt/droga.webp',trees:secondHoleTrees,outLeft:8.4},
+ {name:'Na miedzy',pad:1,tee:{x:22,y:61.6},cup:{x:24.3,y:8.85},par:3,img:'gpt/miedza.webp',trees:firstHoleTrees},
+ {name:'Przy drodze',pad:1,tee:{x:19.8,y:63.1},cup:{x:15.6,y:7.65},par:3,distance:108,img:'gpt/droga.webp?v=2',trees:secondHoleTrees,outLeft:8.4},
  {name:'Leśny korytarz',tee:{x:18.98,y:67.3},cup:{x:21.14,y:7.75},par:4,distance:121,img:'gpt/las.webp',trees:forestTrees},
  {name:'Przy stawie',tee:{x:20.42,y:64.03},cup:{x:20.22,y:12.30},par:3,distance:58,img:'gpt/staw.webp',trees:pondTrees,pond:[655,98,225,62]},
- {name:'Nad potokiem',tee:{x:20,y:64.1},cup:{x:19.6,y:9.45},par:4,distance:132,img:'gpt/potok.webp?v=3',trees:streamTrees,stream:true}
+ {name:'Nad potokiem',pad:1,tee:{x:20,y:64.1},cup:{x:19.6,y:9.45},par:4,distance:132,img:'gpt/potok.webp?v=3',trees:streamTrees,stream:true}
 ];
 function inBridge(x,y){for(const b of bridges){const dx=x-b.x,dy=y-b.y,c=Math.cos(b.angle),s=Math.sin(b.angle);if(Math.abs(dx*c+dy*s)<=b.halfLength&&Math.abs(-dx*s+dy*c)<=b.halfWidth)return true}return false}
 function mk(d){
@@ -143,7 +145,7 @@ function mk(d){
   rel:(u,lat)=>[tee[0]+ux*u-uy*lat,tee[1]+uy*u+ux*lat],
   lat:p=>(p[0]-tee[0])*(-uy)+(p[1]-tee[1])*ux,
   along:p=>(p[0]-tee[0])*ux+(p[1]-tee[1])*uy,
-  g3trees:toGU(d.trees)};
+  g3trees:toGU(d.trees),pad:d.pad};
  if(d.outLeft){const xo=d.outLeft*W/GU;h.obF=(x,y)=>x<xo;h.obX=xo}
  if(d.pond){const[px,py,rx,ry]=d.pond,wx=px*W/1024,wy=py*H/1536,wr=rx*W/1024,wh=ry*H/1536;h.water.push([wx-wr,wy-wh,2*wr,2*wh])}
  if(d.stream){
@@ -159,6 +161,11 @@ GPTH.forEach(h=>loadImg(h.img));
 /* --- tlo dolka z obrazka --- */
 const _b3=build3;build3=function(h,wn){if(!h||!h.img)return _b3.apply(this,arguments);const im=loadImg(h.img),c=document.createElement('canvas');c.width=W*2;c.height=H*2;const x=c.getContext('2d');x.imageSmoothingQuality='high';
  if(im.complete&&im.naturalWidth)x.drawImage(im,0,0,c.width,c.height);else{x.fillStyle='#3d5a2c';x.fillRect(0,0,c.width,c.height)}
+ if(h.pad){const sx=c.width/W,sy=c.height/H,pw=17*sx,ph=25*sy,cx=h.tee[0]*sx,cy=h.tee[1]*sy+ph*.18;x.save();
+  x.fillStyle='rgba(10,25,10,.35)';x.beginPath();x.roundRect(cx-pw/2+3,cy-ph/2+4,pw,ph,4);x.fill();
+  const gr=x.createLinearGradient(cx-pw/2,0,cx+pw/2,0);gr.addColorStop(0,'#5f9a45');gr.addColorStop(.5,'#74b155');gr.addColorStop(1,'#5a9342');
+  x.fillStyle=gr;x.strokeStyle='rgba(225,235,200,.75)';x.lineWidth=2.2;x.beginPath();x.roundRect(cx-pw/2,cy-ph/2,pw,ph,4);x.fill();x.stroke();
+  x.globalAlpha=.18;x.fillStyle='#fff';for(let i=1;i<6;i++)x.fillRect(cx-pw/2+3,cy-ph/2+i*ph/6,pw-6,1.2);x.restore()}
  try{c._atm=typeof ATM!='undefined'?ATM:null}catch(e){}h._imgc=c;return c};
 const _ens=ensureBG;ensureBG=function(h,cb){if(h&&h.img){const im=loadImg(h.img);if(!(im.complete&&im.naturalWidth)){try{$('ld').style.display='flex'}catch(e){}im.addEventListener('load',()=>{try{$('ld').style.display='none'}catch(e){}ensureBG(h,cb)},{once:true});return false}}return _ens.apply(this,arguments)};
 if(typeof window.__prebuild=='function'){const _pb=window.__prebuild;window.__prebuild=function(h){if(h&&h.img)return;return _pb.apply(this,arguments)}}

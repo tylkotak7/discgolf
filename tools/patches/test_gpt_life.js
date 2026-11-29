@@ -43,20 +43,30 @@
    if(e<1.4){P.idle=0;P.cr=Math.min(1,e*2);P.sw=e<.5?-e*2:e<.62?-1+(e-.5)/.12*2:Math.max(0,1-(e-.62)*1.3)}
    old(g,NPC.c,P,true,t,Math.sin(A),Math.cos(A),Math.cos(A)<-.35)}}catch(e){}
   g.restore();
-  if(NPC.say&&now<NPC.until){const fs=7.2;g.save();g.font='700 '+fs+'px system-ui,sans-serif';const words=NPC.say.split(' '),lines=[];let cur='';
+  if(NPC.say&&now<NPC.until){const fs=7.2;g.save();g.textAlign='left';g.textBaseline='alphabetic';g.direction='ltr';g.font='700 '+fs+'px system-ui,sans-serif';const words=NPC.say.split(' '),lines=[];let cur='';
    for(const w of words){const tt=cur?cur+' '+w:w;if(g.measureText(tt).width>104&&cur){lines.push(cur);cur=w}else cur=tt}lines.push(cur);
    const bw=Math.max(...lines.map(l=>g.measureText(l).width))+12,bh=lines.length*(fs+2.5)+14,bx=x-3,by=y-52-bh+14,al=Math.min(1,(NPC.until-now)/300,(now-(NPC.until-4800))/200);
    g.globalAlpha=Math.max(0,al);g.fillStyle='rgba(255,252,240,.96)';g.strokeStyle='rgba(40,30,10,.5)';g.lineWidth=.8;g.beginPath();g.roundRect(bx,by,bw,bh,6);g.fill();g.stroke();
    g.beginPath();g.moveTo(x-2,by+bh);g.lineTo(x+4,by+bh);g.lineTo(x+1,by+bh+6);g.closePath();g.fill();
    g.fillStyle='#7a4a12';g.font='800 '+(fs-1.2)+'px system-ui';g.fillText(NPC.name,bx+6,by+8.5);g.fillStyle='#1d2a17';g.font='700 '+fs+'px system-ui';
    lines.forEach((l,i)=>g.fillText(l,bx+6,by+9+(i+1)*(fs+2.5)));g.restore()}}
+ /* --- chorągiewka wiatru przy koszu --- */
+ function drawFlag(now){if(typeof playing!='undefined'&&!playing)return;const h=holes&&holes[hi];if(!h||!h.b)return;
+  const vx=typeof wx!='undefined'?wx:0,vy=typeof wy!='undefined'?wy:0,sp=Math.hypot(vx,vy),t=now/1000;
+  const px=h.b[0]+9,py=h.b[1]+1,top=py-52,k=Math.min(1,sp/6),L=8+9*k,dx=sp>.05?vx/sp:0,dy=sp>.05?vy/sp:1;
+  g.save();g.strokeStyle='rgba(0,0,0,.25)';g.lineWidth=1.4;g.beginPath();g.moveTo(px+1,py+1);g.lineTo(px+10,py+3);g.stroke();
+  g.strokeStyle='#e9e4d6';g.lineWidth=1.1;g.beginPath();g.moveTo(px,py);g.lineTo(px,top);g.stroke();
+  const fx=dx*L,fy=(dy*.55-(1-k)*.9)*L,fl=Math.sin(t*(4+8*k))*(1.2+1.6*k),nx=-fy/(Math.hypot(fx,fy)||1),ny=fx/(Math.hypot(fx,fy)||1);
+  g.fillStyle='#ff6a1a';g.beginPath();g.moveTo(px,top);g.quadraticCurveTo(px+fx*.5+nx*fl,top+fy*.5+ny*fl+1.6,px+fx,top+fy+2.2);g.lineTo(px,top+4.5);g.closePath();g.fill();
+  g.fillStyle='rgba(255,255,255,.75)';g.beginPath();g.moveTo(px+fx*.35,top+fy*.35+.8);g.lineTo(px+fx*.5,top+fy*.5+1.1);g.lineTo(px+fx*.45,top+fy*.45+4.6);g.lineTo(px+fx*.3,top+fy*.3+5);g.closePath();g.fill();
+  g.fillStyle='#e9e4d6';g.beginPath();g.arc(px,top,1,0,7);g.fill();g.restore()}
  /* --- rysowanie (pod dyskiem) --- */
  const _dp=drawParts;drawParts=function(){try{const n=hn(),now=performance.now();
   if(n!==carHole){CARS=[];carHole=n;nextCar=now+800}
   const R=n&&ROAD[n]?prep(ROAD[n]):null;
   if(R){if(now>nextCar){spawn(R,now);nextCar=now+5000+Math.random()*7000}
    for(let i=CARS.length-1;i>=0;i--){const c=CARS[i],dt=Math.min(.1,(now-c.t)/1000);c.t=now;if(!c.stop||now>c.stop)c.s+=c.v*dt*c.dir;if(c.s<-30||c.s>c.R.L+30){CARS.splice(i,1);continue}drawCar(c,now)}}
-  if(n==='Na miedzy')drawNPC(now)}catch(e){}return _dp.apply(this,arguments)};
+  if(n==='Na miedzy')drawNPC(now)}catch(e){}try{drawFlag(performance.now())}catch(e){}return _dp.apply(this,arguments)};
  /* --- dysk vs auto + reakcje NPC --- */
  let lastDisc=null;
  const _st=step;step=function(){const d=disc;
