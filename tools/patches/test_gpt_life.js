@@ -55,7 +55,7 @@
  /* --- chorągiewka wiatru przy koszu --- */
  function drawFlag(now){if(typeof playing!='undefined'&&!playing)return;const h=holes&&holes[hi];if(!h||!h.b)return;
   const vx=typeof wx!='undefined'?wx:0,vy=typeof wy!='undefined'?wy:0,sp=Math.hypot(vx,vy),t=now/1000;
-  const px=h.b[0]+5,py=h.b[1]-24,top=py-13,k=Math.min(1,sp/6),L=4+4*k,dx=sp>.05?vx/sp:0,dy=sp>.05?vy/sp:1;
+  const px=h.b[0]+.5,py=h.b[1]-33,top=py-17,k=Math.min(1,sp/6),L=5+5*k,dx=sp>.05?vx/sp:0,dy=sp>.05?vy/sp:1;
   g.save();
   g.strokeStyle='#e9e4d6';g.lineWidth=.7;g.beginPath();g.moveTo(px,py);g.lineTo(px,top);g.stroke();
   const fx=dx*L,fy=(dy*.55-(1-k)*.9)*L,fl=Math.sin(t*(4+8*k))*(.6+.8*k),nx=-fy/(Math.hypot(fx,fy)||1),ny=fx/(Math.hypot(fx,fy)||1);
