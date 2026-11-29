@@ -107,7 +107,7 @@ function firstTreeHit(a,b){
        }
      }
    }
-   const clusters=profile?.crowns||[[0,0,.56,.75,1,.47],[-.57,-.21,.43,.43,.69,.36],[.57,.04,.47,.43,.68,.36]];
+   const clusters=tree.cl||profile?.crowns||[[0,0,.56,.75,1,.47],[-.57,-.21,.43,.43,.69,.36],[.57,.04,.47,.43,.68,.36]];
    for(const [tx,ty,level,width,depth,tall] of clusters){
      volume('crown',x+lean+tx*rx,y+ty*ry,lo+height*level,rx*width+discRadius,ry*depth+discRadius,height*tall);
    }
@@ -129,6 +129,13 @@ const alejaTrees=[
 ].map(([x,y,r,rx,ry,lo,hi,lean])=>({x:x/500,y:y/750,r,rx,ry,lo,hi,lean}));
 /* wysokości dopasowane do perspektywy obrazków (29.11) */
 [[forestTrees,.5],[pondTrees,.5],[szosaTrees,.55],[alejaTrees,.5]].forEach(([A,k])=>A.forEach(t=>{const kk=(A===alejaTrees&&t.r<=.131)?.65:k;t.lo*=kk;t.hi*=kk}));
+/* korony dopasowane do obrazka (29.11): idx:[pieńX,pieńY,koronaX,koronaY,promX,promY] w px obrazka 1024x1536 */
+function applyFit(A,F,shrink){const sx=1024/41,sy=1536/70,K=(1.42/.19)/(360/1024);
+ A.forEach((t,i)=>{const f=F[i];if(!f){if(shrink){t.rx*=shrink;t.ry*=shrink}return}const[bx,by,cx,cy,rxi,ryi]=f,R=rxi/sx,ryg=R*.55*sy,zc=(by-cy)/K,zh=Math.max(.5,(ryi-ryg)/K),lo=Math.max(.4,zc-zh),hi=zc+zh;
+  Object.assign(t,{x:bx/1024,y:by/1536,rx:R,ry:R*.55,lo,hi,lean:0,species:undefined,cl:[[(cx-bx)/sx/R,0,(zc-lo)/(hi-lo),1,1,zh/(hi-lo)]]})})}
+applyFit(firstHoleTrees,{0:[468,1165,460,1075,70,65],1:[495,1005,495,930,65,60],2:[425,840,430,700,125,100],3:[525,680,515,560,95,85],4:[575,490,575,390,90,70]});
+applyFit(szosaTrees,{0:[345,125,355,80,45,40],1:[485,175,480,130,50,45],2:[320,205,325,165,35,45],3:[565,280,565,240,35,35],4:[390,345,385,290,50,50],5:[288,415,290,375,40,40],6:[340,450,345,410,35,45],7:[665,140,665,75,70,55],9:[655,258,655,225,30,30],17:[712,460,700,385,70,60],
+ 26:[440,745,450,600,105,100],27:[532,622,530,555,55,55],28:[582,712,575,660,30,40],29:[590,800,590,760,45,45],30:[490,845,480,790,40,45],31:[512,965,510,925,35,35],32:[545,1055,548,1000,40,40],33:[530,1250,515,1185,45,40],34:[715,1045,715,1000,45,40]},.85);
 let courseTrees=[],G3IN=false;
 /* --- przeliczenia: jednostki GPT (41 x 70) <-> nasz swiat (W x H) --- */
 const GU=41,GV=70,toU=(x,y,z)=>({x:x*GU/W,y:y*GV/H,z}),fromU=p=>[p.x*W/GU,p.y*H/GV];

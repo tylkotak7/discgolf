@@ -70,7 +70,7 @@
  function drawHit(){const h=holes&&holes[hi];if(!window.__hit||!h||!h.g3trees)return;const sx=W/41,sy=H/70;g.save();g.lineWidth=.7;g.font='700 5px system-ui';g.textAlign='center';
   const KZ=(1+(typeof RK!='undefined'?RK:.42))/.19,CL=[[0,0,.56,.75,1,.47],[-.57,-.21,.43,.43,.69,.36],[.57,.04,.47,.43,.68,.36]];
   for(const t of h.g3trees){const x=t.x*sx,y=t.y*sy,hh=t.hi-t.lo;g.strokeStyle='rgba(255,0,255,.85)';
-   for(const[tx,ty,lv,wd,dp,tl]of CL){const z=t.lo+hh*lv,cx=x+((t.lean||0)+tx*t.rx)*sx,cy=y+ty*t.ry*sy-z*KZ;g.beginPath();g.ellipse(cx,cy,t.rx*wd*sx,t.ry*dp*sy+hh*tl*KZ*.5,0,0,7);g.stroke()}
+   for(const[tx,ty,lv,wd,dp,tl]of (t.cl||CL)){const z=t.lo+hh*lv,cx=x+((t.lean||0)+tx*t.rx)*sx,cy=y+ty*t.ry*sy-z*KZ;g.beginPath();g.ellipse(cx,cy,t.rx*wd*sx,t.ry*dp*sy+hh*tl*KZ*.5,0,0,7);g.stroke()}
    g.fillStyle='rgba(255,40,40,.9)';g.beginPath();g.arc(x,y,Math.max(1,t.r*sx*1.6),0,7);g.fill();g.fillStyle='#fff';g.fillText(t.lo.toFixed(1)+'–'+t.hi.toFixed(1)+'m',x,y+t.ry*sy+5)}
   if(disc){try{const z=altNow(disc)*.19;g.fillStyle='rgba(0,0,0,.6)';g.fillRect(disc.x+6,disc.y-14,24,8);g.fillStyle='#7dff9a';g.fillText('z '+z.toFixed(1)+' m',disc.x+18,disc.y-8)}catch(e){}}
   if(h.water)for(const w of (h._wl||[])){}
