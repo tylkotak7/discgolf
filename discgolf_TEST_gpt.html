@@ -7985,22 +7985,43 @@ GPTH.forEach(h=>loadImg(h.img));
 /* --- tlo dolka z obrazka --- */
 const _b3=build3;build3=function(h,wn){if(!h||!h.img)return _b3.apply(this,arguments);const im=loadImg(h.img),c=document.createElement('canvas');c.width=W*2;c.height=H*2;const x=c.getContext('2d');x.imageSmoothingQuality='high';
  if(im.complete&&im.naturalWidth)x.drawImage(im,0,0,c.width,c.height);else{x.fillStyle='#3d5a2c';x.fillRect(0,0,c.width,c.height)}
- try{c._atm=typeof ATM!='undefined'?ATM:null}catch(e){}return c};
+ try{c._atm=typeof ATM!='undefined'?ATM:null}catch(e){}h._imgc=c;return c};
 const _ens=ensureBG;ensureBG=function(h,cb){if(h&&h.img){const im=loadImg(h.img);if(!(im.complete&&im.naturalWidth)){try{$('ld').style.display='flex'}catch(e){}im.addEventListener('load',()=>{try{$('ld').style.display='none'}catch(e){}ensureBG(h,cb)},{once:true});return false}}return _ens.apply(this,arguments)};
 if(typeof window.__prebuild=='function'){const _pb=window.__prebuild;window.__prebuild=function(h){if(h&&h.img)return;return _pb.apply(this,arguments)}}
 if(typeof window.__b3a=='function'){const _ba=window.__b3a;window.__b3a=function(h){if(h&&h.img)return Promise.resolve(build3(h,false));return _ba.apply(this,arguments)}}
 const _w3=water3;water3=function(h){if(h&&h.img)return;return _w3.apply(this,arguments)};
+
+
+/* --- reakcja drzewa: dzwiek, trzesienie korony (wycinek obrazka), wiory kory --- */
+function snd(k){try{if(typeof SND!='undefined'&&!SND.on)return;const c=aud();if(!c)return;const t=c.currentTime,out=(typeof SND!='undefined'&&SND.m)||c.destination;
+ const nz=(dur,type,f,q,vol,at)=>{const n=c.createBuffer(1,Math.ceil(c.sampleRate*dur),c.sampleRate),a=n.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/a.length,k=='crown'?1.2:3);const s=c.createBufferSource();s.buffer=n;const fl=c.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=c.createGain();g.gain.setValueAtTime(vol,t+at);g.gain.exponentialRampToValueAtTime(.001,t+at+dur);s.connect(fl);fl.connect(g);g.connect(out);s.start(t+at)};
+ if(k=='trunk'){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(170,t);o.frequency.exponentialRampToValueAtTime(62,t+.16);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g);g.connect(out);o.start(t);o.stop(t+.25);nz(.05,'bandpass',1800,1.2,.5,0);nz(.35,'bandpass',3200,.8,.12,.04)}
+ else{nz(.55,'bandpass',2600,.6,.35,0);nz(.4,'highpass',5200,.5,.18,.06);nz(.3,'bandpass',900,.9,.15,.02)}}catch(e){}}
+const SHK=[];window.__SHK=SHK;window.__shake=(...a)=>shake(...a);
+function shake(t,d,sp,kind){try{const h=holes[hi],src=h&&h._imgc;if(!src)return;const cu={x:t.x+(t.lean||0),y:t.y-(t.lo+t.hi)*.47},[cx,cy]=fromU(cu);
+ const R=Math.max(t.rx,(t.hi-t.lo)*.42),rw=R*W/GU*1.08,rh=R*H/GV*1.08,P=document.createElement('canvas');P.width=P.height=128;const x=P.getContext('2d');
+ x.drawImage(src,(cx-rw)*src.width/W,(cy-rh)*src.height/H,rw*2*src.width/W,rh*2*src.height/H,0,0,128,128);x.globalCompositeOperation='destination-in';
+ const gr=x.createRadialGradient(64,64,22,64,64,64);gr.addColorStop(0,'#fff');gr.addColorStop(.55,'#fff');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,128,128);
+ const dx=Math.sin(d.a),dy=-Math.cos(d.a),f=Math.max(1.1,Math.min(kind=='crown'?5.2:2.4,sp*.9));
+ SHK.push({P,cx,cy,rw,rh,dx,dy,f:f*.55,t0:performance.now(),k:kind});window.__SHKn=(window.__SHKn||0)+1;
+ if(kind=='crown'){for(let i=0;i<10;i++)try{FX.push({k:'leaf',x:cx+(Math.random()-.5)*rw,y:cy+(Math.random()-.5)*rh*.6,z:12+Math.random()*14,vx:dx*(.3+Math.random()*.6)+(Math.random()-.5)*.6,vy:dy*.3+(Math.random()-.5)*.4,vz:-.05,rot:Math.random()*6,vr:(Math.random()-.5)*.5,r:1.4+Math.random(),life:120+Math.random()*80,m:0,c:['#6fa043','#8fbf5a','#c9a227','#4f7f2d'][i%4]})}catch(e){}}
+ }catch(e){console.warn('shake',e)}}
+function chips(x,y,a){try{for(let i=0;i<6;i++){const q=a+(Math.random()-.5)*1.6,v=.5+Math.random()*1.1;PART.push({k:'puff',x,y,vx:Math.sin(q)*v,vy:-Math.cos(q)*v-.3,z:0,life:22+Math.random()*14,r:Math.random()*7,c:['#6b4a2b','#8a6a44','#a88b62'][i%3]})}}catch(e){}}
+const _dp=drawParts;drawParts=function(){try{const now=performance.now();for(let i=SHK.length-1;i>=0;i--){const s=SHK[i],age=(now-s.t0)/1000;if(age>1.2){SHK.splice(i,1);continue}
+ const k=Math.sin(age*23)*Math.exp(-4.2*age)*s.f;g.drawImage(s.P,s.cx-s.rw+k*s.dx*1.15,s.cy-s.rh+k*s.dy*.6,s.rw*2,s.rh*2)}}catch(e){}return _dp.apply(this,arguments)};
 
 /* --- drzewa 3D w locie --- */
 const _st0=step,_st=function(){G3IN=true;try{return _st0.apply(this,arguments)}finally{G3IN=false}};step=function(){const d=disc,h=holes[hi];if(!d||!h||!h.g3||d.g3drop||d.tom)return _st.apply(this,arguments);
  const a=toU(d.x,d.y,altNow(d)*ZK);_st.apply(this,arguments);if(disc!==d)return;
  const bU=toU(d.x,d.y,altNow(d)*ZK);courseTrees=h.g3trees;const hit=firstTreeHit(a,bU);if(!hit)return;
  const K=KSf(),[hx,hy]=fromU(hit.hit);
- if(hit.kind==='trunk'){const t=hit.tree,nx0=hit.hit.x-t.x,ny0=hit.hit.y-t.y,nn=Math.hypot(nx0,ny0)||1,nx=nx0/nn,ny=ny0/nn,vx=Math.sin(d.a),vy=-Math.cos(d.a),dp=vx*nx+vy*ny,rx=vx-2*dp*nx,ry=vy-2*dp*ny;
-  d.a=Math.atan2(rx,-ry);d.k=(d.k||0)+1;d.v=Math.max(.55,Math.min(1.8,.6+d.v/K*.16*(1-.7*Math.abs(dp))))*K;d.x=hx+nx*2.2;d.y=hy+ny*2.2;d.g3drop=d.k>2?1:0;
-  pill('🌲 Pień!')}
- else{d.x=hx;d.y=hy;d.v=Math.max(.5*K*1.02,Math.min(d.v*.12,1.2*K));d.g3drop=1;pill('🍃 Gałęzie!')}
- try{treeHit(d.x,d.y)}catch(e){}try{SV.trees++;if(SV.trees>=25)unlock('trees')}catch(e){}};
+ const t=hit.tree,sp=d.v/K;
+ if(hit.kind==='trunk'){const nx0=hit.hit.x-t.x,ny0=hit.hit.y-t.y,nn=Math.hypot(nx0,ny0)||1,nx=nx0/nn,ny=ny0/nn,vx=Math.sin(d.a),vy=-Math.cos(d.a),dp=vx*nx+vy*ny,rx=vx-2*dp*nx,ry=vy-2*dp*ny;
+  d.a=Math.atan2(rx,-ry);d.k=(d.k||0)+1;d.v=Math.max(.55,Math.min(1.8,.6+sp*.16*(1-.7*Math.abs(dp))))*K;d.x=hx+nx*2.2;d.y=hy+ny*2.2;d.g3drop=d.k>2?1:0;
+  pill('🌲 Odbicie od pnia');snd('trunk');shake(t,d,sp,'trunk');chips(hx,hy,d.a)}
+ else{const j=(Math.random()-.5)*.9;d.x=hx;d.y=hy;d.a+=j;d.v=Math.max(.5*K*1.02,Math.min(d.v*.1,1.1*K));d.g3drop=1;
+  pill('🍃 Dysk spadł z gałęzi');snd('crown');shake(t,d,sp,'crown');try{treeHit(hx,hy)}catch(e){}}
+ try{SV.trees++;if(SV.trees>=25)unlock('trees')}catch(e){}};
 
 
 /* --- start / koniec rundy: bez rekordow i bez rankingu online --- */
