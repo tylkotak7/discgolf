@@ -9,7 +9,7 @@
  '#ptc{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(255,255,255,.75)}'+
  '#ptn{position:absolute;left:0;top:-3px;bottom:-3px;width:4px;margin-left:-2px;will-change:transform;border-radius:2px;background:#fff;box-shadow:0 0 6px #fff}'+
  '#ptb{position:fixed;left:50%;top:66%;transform:translate(-50%,-50%);z-index:41;display:none;width:min(72vw,300px);height:56px;box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 0 3px rgba(10,24,14,.55);border:0;border-radius:12px;background:linear-gradient(#9ff0a8,#3fcf62);color:#0b2412;font:900 16px system-ui;letter-spacing:.12em}#ptb:active{transform:translate(-50%,-50%) scale(.96)}#ptb:not(.arm){background:linear-gradient(#fff3c4,#f0c24a)!important;color:#3a2a05!important}#ptb{font-size:19px!important}';
- st.textContent+='@keyframes ptmv{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--tw,300px),0,0)}}@keyframes ptin{from{opacity:0;transform:translate(-50%,-40%) scale(.92)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}';document.head.appendChild(st);
+ st.textContent+='@keyframes ptmv{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--tw,300px),0,0)}}@keyframes ptin{from{opacity:0;transform:translate(-50%,-40%) scale(.92)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}';st.textContent+='body.notap #tapin{display:none!important}';document.head.appendChild(st);
  const el=document.createElement('div');el.id='ptm';
  el.innerHTML='<div class="pth"><span>🎯 Putt <span id="ptd"></span></span><small id="pts">zatrzymaj na zielonym</small></div><div class="ptt"><i id="ptz"></i><i id="ptc"></i><i id="ptn"></i></div>';
  document.body.appendChild(el);const btn=document.createElement('button');btn.id='ptb';btn.textContent='PUTT';document.body.appendChild(btn);
@@ -31,7 +31,7 @@
   const k=hi+':'+Math.round(lie.x)+':'+Math.round(lie.y);if(k!==key){key=k;setup(d)}
   if(el.style.display!='block'){el.style.display='block';btn.style.display='block'}}
  loop();
- function launch(d,made,err,v){const h=holes[hi],D=discs[0];busy=1;el.style.display='none';btn.style.display='none';
+ function launch(d,made,err,v){const h=holes[hi],D=discs[0];busy=1;if(made){document.body.classList.add('notap');clearTimeout(window.__ntT);window.__ntT=setTimeout(()=>document.body.classList.remove('notap'),5500)}el.style.display='none';btn.style.display='none';
   let tgt=d,lat=0,why='';
   if(!made){const e=cl(err-1,0,3),s=v<zc?-1:1;   /* lewo od zielonego = za słabo, prawo = za mocno */
    tgt=d+s*(1.2+1.6*e+Math.random()*.8);lat=(Math.random()<.5?-1:1)*(Math.max(1.7,16*M*Math.max(1,tgt/Math.max(1,d)))+1.0*e*Math.random());why=s<0?'za krótko':'za mocno'}
@@ -57,7 +57,7 @@
  const _sp=step;step=function(){const d=disc;if(d&&d.pt){d.a=Math.atan2(d.pt.x-d.x,-(d.pt.y-d.y));if(Math.hypot(d.pt.x-d.x,d.pt.y-d.y)*M<.4)d.v=Math.min(d.v,.5*KSf()*1.01)}
   if(!d||!d.pm)return _sp.apply(this,arguments);const h=holes[hi];
   d.a=Math.atan2(h.b[0]-d.x,-(h.b[1]-d.y));
-  if(Math.hypot(d.x-h.b[0],d.y-h.b[1])<=Math.max(14,d.v*1.6)||Math.hypot(d.x-h.b[0],d.y-h.b[1])*M<=1.1||d.v<.6*KSf()){disc=null;lie={x:h.b[0],y:h.b[1]};try{sfx.chains()}catch(e){}
+  if(Math.hypot(d.x-h.b[0],d.y-h.b[1])<=Math.max(14,d.v*1.6)||Math.hypot(d.x-h.b[0],d.y-h.b[1])*M<=1.1||d.v<.6*KSf()){document.body.classList.add('notap');setTimeout(()=>document.body.classList.remove('notap'),4500);disc=null;lie={x:h.b[0],y:h.b[1]};try{sfx.chains()}catch(e){}
    try{pill((d.perf?'💯 Idealny putt':'🎯 Putt')+' z '+Math.round(d.pd)+' m!')}catch(e){}try{hole()}catch(e){console.warn('putt hole',e)}return}
   return _sp.apply(this,arguments)};
  window.__puttTest={vis:()=>{const n=$$('ptn'),m=new DOMMatrix(getComputedStyle(n).transform);return m.m41/n.parentNode.clientWidth},val,get zc(){return zc},get zw(){return zw},get per(){return per},launch,can};

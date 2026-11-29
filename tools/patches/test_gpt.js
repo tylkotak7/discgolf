@@ -233,30 +233,34 @@ const _da3=discAt3;discAt3=function(x,y,al,col,fly){const r=_da3.apply(this,argu
  for(const t of h.g3trees){if(zm>t.hi)continue;const c=crownOf(h,t);if(!c||y>=c.ty-1)continue;const ex=(x-c.cx)/c.rw,ey=(yv-c.cy)/c.rh;if(ex*ex+ey*ey>1.05)continue;
   g.save();g.beginPath();g.rect(x-7,yv-7,14,14);g.clip();g.drawImage(c.P,c.cx-c.rw,c.cy-c.rh,c.rw*2,c.rh*2);g.restore()}}catch(e){}return r};
 if(typeof _dA3!='undefined'){}
+window.__g3dbg=(x0,y0,z0,x1,y1,z1)=>{courseTrees=holes[hi].g3trees;return firstTreeHit(toU(x0,y0,z0),toU(x1,y1,z1))};
 /* --- drzewa 3D w locie --- */
-const _st0=step,_st=function(){G3IN=true;try{return _st0.apply(this,arguments)}finally{G3IN=false}};step=function(){const d=disc,h=holes[hi];
+let G3B=0;function g3wrap(_st0){const _st=function(){G3IN=true;try{return _st0.apply(this,arguments)}finally{G3IN=false}};const W3=function(){if(G3B)return _st0.apply(this,arguments);G3B=1;try{return g3body.apply(this,[_st])}finally{G3B=0}};W3.__g3=1;return W3}
+function g3body(_st){const d=disc,h=holes[hi];
  if(d&&d.fall&&!d.fall.done){const F=d.fall,K=KSf();F.k++;const t=F.k/60,z=F.z0+F.vz*t-4.905*t*t;F.hv*=.96;d.x+=Math.sin(d.a)*F.hv;d.y-=Math.cos(d.a)*F.hv;
   try{d.trail.push([d.x,d.y,altNow(d)])}catch(e){}
   if(z<=0||F.k>180){F.done=1;d.v=F.tr?Math.max(.5*K*1.01,F.hv*.5):.5*K*1.005;d.v0=Math.max(d.v0,d.v*1.01)}return}
  if(!d||!h||!h.g3||d.g3drop||d.tom)return _st.apply(this,arguments);
  const a=toU(d.x,d.y,altNow(d)*ZK);_st.apply(this,arguments);if(disc!==d)return;
- const bU=toU(d.x,d.y,altNow(d)*ZK);courseTrees=h.g3trees;const hit=firstTreeHit(a,bU);if(!hit)return;
+ if(d.v<.02*KSf()&&!d.rol)return;const bU=toU(d.x,d.y,altNow(d)*ZK);courseTrees=h.g3trees;const hit=firstTreeHit(a,bU);if(!hit)return;
  const K=KSf(),[hx,hy]=fromU(hit.hit);
  const t=hit.tree,sp=d.v/K;
+ const rol=d.rol&&!d.rol.done;if(rol){d.rol.done=true;d.rol.alt=0}
  try{const HL=(window.__HITS=window.__HITS||[]);HL.push([hi,hit.kind,hx,hy,hit.hit.z]);if(HL.length>300)HL.shift()}catch(e){}
  if(hit.kind==='trunk'){const nx0=hit.hit.x-t.x,ny0=hit.hit.y-t.y,nn=Math.hypot(nx0,ny0)||1,nx=nx0/nn,ny=ny0/nn,vx=Math.sin(d.a),vy=-Math.cos(d.a),dp=vx*nx+vy*ny,rx=vx-2*dp*nx,ry=vy-2*dp*ny;
-  d.a=Math.atan2(rx,-ry);d.k=(d.k||0)+1;d.v=Math.max(.55,Math.min(1.8,.6+sp*.16*(1-.7*Math.abs(dp))))*K;d.x=hx+nx*2.2;d.y=hy+ny*2.2;d.g3drop=d.k>2?1:0;
-  d.fall={z0:Math.max(.3,hit.hit.z),vz:Math.max(.15,Math.min(.72,sp*.25)),k:0,hv:d.v*.55,tr:1};
+  d.a=Math.atan2(rx,-ry);d.k=(d.k||0)+1;d.v=Math.max(.55,Math.min(1.8,.6+sp*.16*(1-.7*Math.abs(dp))))*K;const off=((t.r||.2)+.12)*W/GU+1.5;d.x=t.x*W/GU+nx*Math.max(off,Math.hypot(hx-t.x*W/GU,hy-t.y*H/GV)+1);d.y=t.y*H/GV+ny*Math.max(off,Math.hypot(hx-t.x*W/GU,hy-t.y*H/GV)+1);d.g3drop=d.k>2?1:0;
+  if(rol){d.v=.0001;d.v0=1;try{sfx.tree&&sfx.tree()}catch(e){}}else d.fall={z0:Math.max(.3,hit.hit.z),vz:Math.max(.15,Math.min(.72,sp*.25)),k:0,hv:d.v*.55,tr:1};
   window.__cause='🌲 odbicie od pnia';pill('🌲 Odbicie od pnia');snd('trunk');shake(t,d,sp,'trunk');chips(hx,hy,d.a)}
  else{const j=(Math.random()-.5)*.9;d.x=hx;d.y=hy;d.a+=j;d.v=Math.max(.5*K*1.02,Math.min(d.v*.1,1.1*K));d.g3drop=1;
-  d.fall={z0:Math.max(.3,hit.hit.z),vz:-1.1,k:0,hv:Math.min(d.v*.08+.05,.35)*K,tr:0};
+  if(rol){d.v=.0001;d.v0=1}else d.fall={z0:Math.max(.3,hit.hit.z),vz:-1.1,k:0,hv:Math.min(d.v*.08+.05,.35)*K,tr:0};
   window.__cause=sp>3?'🍃 wpadł w gałęzie':'🍃 musnął gałęzie';pill('🍃 Dysk spadł z gałęzi');snd('crown');shake(t,d,sp,'crown');try{treeHit(hx,hy)}catch(e){}}
- try{SV.trees++;if(SV.trees>=25)unlock('trees')}catch(e){}};
+ try{SV.trees++;if(SV.trees>=25)unlock('trees')}catch(e){}}
+step=g3wrap(step);const g3ensure=()=>{if(!step.__g3)step=g3wrap(step)};setTimeout(g3ensure,0);setInterval(g3ensure,1000);
 
 
 /* --- start / koniec rundy: bez rekordow i bez rankingu online --- */
 if(!window.__GPT_REL){
-const _sg=start;start=function(){if(layout=='gpt')holes=GPTH;return _sg.apply(this,arguments)};
+const _sg=start;start=function(){if(layout=='gpt')holes=GPTH;const r=_sg.apply(this,arguments);g3ensure();return r};
 const _fg=finish;finish=function(){if(layout!='gpt')return _fg.apply(this,arguments);const KS=['dg_topz','dg_topgpt'],keep=KS.map(k=>{try{return localStorage.getItem(k)}catch(e){return null}});
  const r=_fg.apply(this,arguments);KS.forEach((k,i)=>{try{if(keep[i]==null)localStorage.removeItem(k);else localStorage.setItem(k,keep[i])}catch(e){}});
  try{const E=$('end');E.querySelectorAll('*').forEach(n=>{if(n.childNodes.length==1&&n.firstChild.nodeType==3&&n.firstChild.nodeValue.indexOf('Złotów DiscGolfPark')>=0)n.firstChild.nodeValue=n.firstChild.nodeValue.replace('Złotów DiscGolfPark','Na miedzy · TEST')});
@@ -267,7 +271,7 @@ try{const _so=sendOnline;sendOnline=function(){if(layout=='gpt')return;return _s
 CARDS.push({k:'gpt',n:'Na miedzy · TEST',d:'11 dołków · grafika GPT · drzewa 3D',hl:()=>GPTH,bp:'50% 55%'});
 }else{
  /* WYDANIE: osobne pole „Nowe Międzybłocie” (layout mznew) z własnymi rekordami i rankingiem */
- const _sr=start;start=function(){if(layout=='mznew')holes=GPTH;return _sr.apply(this,arguments)};
+ const _sr=start;start=function(){if(layout=='mznew')holes=GPTH;const r=_sr.apply(this,arguments);try{if(!step.__g3)step=g3wrap(step)}catch(e){}return r};
  const ci=CARDS.findIndex(c=>c.k=='miedzy');CARDS.splice(ci<0?CARDS.length:ci+1,0,{k:'mznew',n:'Nowe Międzybłocie',d:'11 dołków · nowa grafika · drzewa 3D',hl:()=>GPTH,bp:'50% 55%'});
  const thumb=()=>{try{const i=CARDS.findIndex(c=>c.k=='mznew'),el=document.querySelector('#cards [data-ci="'+i+'"] .th');if(el&&el.dataset.mz!='1'){el.dataset.mz='1';el.style.backgroundImage='url(gpt/miedza.webp)';el.style.backgroundSize='cover';el.style.backgroundPosition='50% 38%'}}catch(e){}};
  const _rc2=renderCards;renderCards=function(){const r=_rc2.apply(this,arguments);thumb();return r};

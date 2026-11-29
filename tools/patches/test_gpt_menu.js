@@ -32,5 +32,24 @@
  function trim(){const box=document.getElementById('chopts');if(!box)return;box.querySelectorAll('.opt,.orow').forEach(o=>{const l=(o.querySelector('span')||{}).textContent||'';o.style.display=/^(nick|postać|koszul|numer)/i.test(l.trim())?'':'none'});const ri=document.getElementById('rewinfo');if(ri)ri.style.display='none'}
  const _rc=renderChr;renderChr=function(){const r=_rc.apply(this,arguments);try{paint();numRow();trim()}catch(e){console.warn('zaw',e)}return r};
  IMGS.f.onload=IMGS.m.onload=()=>{try{if(document.getElementById('avsvg')&&document.getElementById('avsvg').offsetParent)paint()}catch(e){}};
+ /* --- Bag: animacja „Jak lata dysk” (stabilność i fade) --- */
+ function flightDemo(){const bag=document.getElementById('v-bag');if(!bag||document.getElementById('fdemo'))return;const box=bag.querySelector('.bagbox');if(!box)return;
+  box.insertAdjacentHTML('afterend','<div class="glass" id="fdemo" style="margin:12px 0;padding:12px 12px 10px;border-radius:22px"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font:800 16px system-ui;color:#eaf6e4">🎬 Jak lata dysk</b><small style="color:#a9c79f;font:600 11px system-ui">rzut praworęczny z góry</small></div><canvas id="fdc" style="display:block;width:100%;height:auto;margin-top:8px;border-radius:14px"></canvas><div id="fdb" style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"></div><div id="fdt" style="color:#cfe6c8;font:600 12px/1.35 system-ui;margin-top:8px"></div></div>');
+  const cv=document.getElementById('fdc'),x=cv.getContext('2d'),Wc=340,Hc=230;for(const[k,v]of[['width','100%'],['height','auto'],['aspect-ratio','340/230'],['flex','none'],['position','static'],['max-height','none']])cv.style.setProperty(k,v,'important');cv.width=Wc*2;cv.height=Hc*2;x.scale(2,2);
+  const SET=[{n:'Prosty',st:1,c:'#7dd3fc',d:'brak fade – leci tam, gdzie celujesz'},{n:'Normalny',st:.95,c:'#86efac',d:'lekki fade w lewo na końcu'},{n:'Stabilny',st:.85,c:'#fca5a5',d:'mocny fade – na końcu ostro w lewo'}];
+  const LINES=[['Prosto',0],['Hyzer',-1],['Anhyzer',1],['Flex',2]],TX={'0':'Prosto (skręt na boki powiększony): im stabilniejszy dysk, tym mocniej skręca w lewo pod koniec lotu (fade).','-1':'Hyzer: dysk od początku idzie łukiem w lewo, stabilny skręci jeszcze mocniej.','1':'Anhyzer: dysk skręca w prawo; prosty zakręca najmocniej, stabilny słabiej, bo fade ciągnie go w lewo.','2':'Flex: najpierw w prawo, potem fade w lewo. Stabilny wraca najbardziej.'};
+  let cur=0,t0=performance.now(),paths=null;
+  function sim(st,cv0){const D={v:10.5,dec:.984,turn:1.4},d={x:0,y:0,a:0,v:D.v*.85,v0:D.v*.85},P=[[0,0]];let n=0;
+   while(d.v>=.5&&n<900){const f=1-d.v/d.v0,m=st>=.95?(1-st)/.05:1+(.95-st)*8;d.a+=D.turn*((cv0==2?(f<.5?1.1:-.45-(f-.5)*1.1):cv0)*0.012*(0.3+f*1.5)-0.004*f*m);d.x+=Math.sin(d.a)*d.v;d.y-=Math.cos(d.a)*d.v;d.v*=D.dec;n++;P.push([d.x,d.y])}return P}
+  function build(){paths=SET.map(s=>sim(s.st,cur));let mx=1,my=1;paths.forEach(P=>P.forEach(([a,b])=>{mx=Math.max(mx,Math.abs(a));my=Math.max(my,-b)}));const ky=(Hc-30)/my,kx=Math.min((Wc/2-22)/mx,cur==0?ky*4:ky*1.2);paths=paths.map(P=>P.map(([a,b])=>[Wc/2+a*kx,Hc-18+b*ky]));t0=performance.now();
+   document.getElementById('fdt').innerHTML=TX[String(cur)]+'<br>'+SET.map(s=>'<span style="color:'+s.c+'">●</span> <b>'+s.n+'</b> – '+s.d).join('<br>')}
+  const fb=document.getElementById('fdb');LINES.forEach(([n,v])=>{const b=document.createElement('button');b.textContent=n;b.style.cssText='flex:1;padding:7px 0;border-radius:10px;border:0;font:800 12px system-ui;background:#1d3324;color:#cfe6c8';b.onclick=e=>{e.stopPropagation();cur=v;[...fb.children].forEach(q=>{q.style.background=q===b?'#4ade80':'#1d3324';q.style.color=q===b?'#0b2412':'#cfe6c8'});build()};fb.appendChild(b)});fb.children[0].click();
+  (function loop(){if(!document.body.contains(cv))return;requestAnimationFrame(loop);if(!cv.offsetParent)return;const T=((performance.now()-t0)/2600)%1.35,pr=Math.min(1,T);
+   x.clearRect(0,0,Wc,Hc);const gr=x.createLinearGradient(0,0,0,Hc);gr.addColorStop(0,'#1f3d27');gr.addColorStop(1,'#2d5a36');x.fillStyle=gr;x.fillRect(0,0,Wc,Hc);
+   x.strokeStyle='rgba(255,255,255,.08)';x.setLineDash([3,5]);x.beginPath();x.moveTo(Wc/2,Hc-18);x.lineTo(Wc/2,8);x.stroke();x.setLineDash([]);
+   x.fillStyle='#8ccf7e';x.fillRect(Wc/2-7,Hc-14,14,10);
+   paths.forEach((P,i)=>{const n=Math.max(2,Math.floor(P.length*pr));x.strokeStyle=SET[i].c;x.lineWidth=2.2;x.globalAlpha=.9;x.beginPath();for(let j=0;j<n;j++){const[a,b]=P[j];j?x.lineTo(a,b):x.moveTo(a,b)}x.stroke();x.globalAlpha=1;
+    const[a,b]=P[n-1];x.fillStyle=SET[i].c;x.beginPath();x.ellipse(a,b,5,3.6,0,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.5)';x.lineWidth=.8;x.stroke()})})()}
+ setInterval(()=>{try{flightDemo()}catch(e){console.warn('fdemo',e)}},800);
  window.__zaw={paint,frame};
 }catch(e){console.warn('MENU test',e)}})();
