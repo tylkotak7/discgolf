@@ -206,7 +206,7 @@ function mk(d){
  }
  if(h.water.length){const WL=h.water;Object.defineProperty(h,'water',{get:()=>G3IN?WL:[],set:()=>{},configurable:true})}
  return h}
-const GPTH=DEF.map(mk);window.GPTH=GPTH;
+const GPTH=DEF.map(mk);window.GPTH=GPTH;window.__GPTK={mk,fromFit,loadImg};
 GPTH.forEach(h=>loadImg(h.img));
 
 /* --- tlo dolka z obrazka --- */
