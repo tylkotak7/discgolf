@@ -18,6 +18,7 @@ Plik dla Claude'a w nowym oknie. Przeczytaj w całości przed pracą.
   fallback do `kariera` z polem kind. Oceny 1×/mapkę (localStorage dg_mrated). Top 5 mapki: najlepszy wynik na nick.
   Poprawka: pamięć dołków (IndexedDB dg_maps) pomija layout 'moje' (g28patch.py), bo klucz był layout|nr dołka.
 - v283 (g29patch.py): logo, tło menu i ekran ładowania z ChatGPT (gpt/start/*.webp); menuBg() zawsze daje nowe tło (bez sezonów); licznik pól pod logo liczy też noc, bez Moich mapek.
+- v284: edytor – długość dołka = odległość tee–kosz × skala E.sc (Normalna .25 / Duża .42 m na jednostkę), suwak usunięty; stare mapki bez sc przeliczane w syncLen(); mkE: M = E.sc || m/d.
 - Do decyzji: monety za rundy na mapkach graczy (teraz wpadają normalnie).
 
 ## 🔄 STAN NA 29.11.2026 (v276) – PRZECZYTAJ NAJPIERW
@@ -101,7 +102,7 @@ Playwright + Chromium; skrypty robiłem w /home/claude/t (sw.py – zrzut dołka
 - Odpowiadaj po polsku, krótko i konkretnie.
 - Zawsze `git pull` przed edycją (użytkownik pracuje w kilku oknach).
 - Każde wypchnięcie: podbij wersję w `sw.js` (`discgolf-vN`) i w
-  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v283**.
+  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v284**.
 - „Co nowego” (`const CHG=[...]`): własne, krótkie zdania, bez procentów. Nie wpisuj tam
   rzeczy, o które użytkownik prosił, by ich nie ogłaszać (np. ukryty panel 6666, teksty NPC).
 - Eksperymenty / duże zmiany grafiki → najpierw plik TESTOWY (np. `discgolf_TEST_x.html`)
