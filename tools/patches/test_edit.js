@@ -42,7 +42,7 @@ const _fi=finish;finish=function(){if(layout!='moje')return _fi.apply(this,argum
  try{showRankBits(false)}catch(e){}
  try{const E2=$('end');E2.querySelectorAll('*').forEach(n=>{if(n.childNodes.length==1&&n.firstChild.nodeType==3&&n.firstChild.nodeValue.indexOf('Złotów DiscGolfPark')>=0)n.firstChild.nodeValue=n.firstChild.nodeValue.replace('Złotów DiscGolfPark',CUR?CUR.name:'Moja mapka')});
   const er0=$('er');if(er0)er0.querySelectorAll('.erank').forEach(n=>{if(/Top 5|ducha|Duch/.test(n.textContent))n.remove()})}catch(e){}
- try{const er=$('er');if(er)er.insertAdjacentHTML('afterbegin','<div style="background:#1f4f6e;color:#bfe6ff;border-radius:10px;padding:6px 10px;margin:0 0 8px;font:800 12px system-ui">🛠 Twoja mapka „'+esc(CUR?CUR.name:'')+'” – runda nie liczy się do rekordów</div>')}catch(e){}return r};
+ try{const er=$('er');if(er)er.insertAdjacentHTML('afterbegin','<div style="background:#1f4f6e;color:#bfe6ff;border-radius:10px;padding:6px 10px;margin:0 0 8px;font:800 12px system-ui">🛠 '+(CUR&&CUR.net?'Mapka gracza':'Twoja mapka')+' „'+esc(CUR?CUR.name:'')+'” – runda nie liczy się do rekordów</div>')}catch(e){}try{afterRound()}catch(e){console.warn('mapy',e)}return r};
 try{const _so=sendOnline;sendOnline=function(){if(layout=='moje')return;return _so.apply(this,arguments)}}catch(e){}
 const esc=s=>String(s==null?'':s).replace(/[<>&"'`]/g,'');
 CARDS.push({k:'moje',n:'🛠 Moje mapki',d:'edytor · zrób własne pole',hl:()=>MYH.length?MYH:[DEMO],bp:'50% 50%'});
@@ -54,6 +54,15 @@ document.addEventListener('pointerdown',e=>{try{if(layout=='moje'&&e.target.clos
 
 /* ---------- styl ---------- */
 const css=document.createElement('style');css.textContent=`
+#emgr .tabs{display:flex;gap:6px;margin:6px 0 10px}#emgr .tabs button{flex:1;background:#1c3a28}#emgr .tabs button.on{background:#eaf6ec;color:#0c2414}
+#emgr .sorts{display:flex;gap:6px;margin:0 0 10px;overflow-x:auto}#emgr .sorts button{flex:none;padding:7px 11px;font-size:13px;background:#1c3a28}#emgr .sorts button.on{background:#3fd16a;color:#0c2414}
+#emgr .pb{background:#1f4f6e;color:#d7efff}#emgr .pb.on{background:#2f7a52;color:#e8fff0}#emgr .pb.dim{opacity:.6}
+#emgr .mst{display:flex;gap:12px;flex-wrap:wrap;font:700 12px system-ui;margin:-4px 0 8px;color:#ffd977}#emgr .mst i{font-style:normal;opacity:.7}#emgr .mst span:nth-child(2){color:#bfe6ff}#emgr .mst span:nth-child(3){color:#cfe8d0}
+#emgr .own{font-style:normal;font:800 10px system-ui;background:#3fd16a;color:#0c2414;border-radius:6px;padding:1px 5px;vertical-align:middle}
+.mtop{list-style:none;margin:8px 0 0;padding:0}.mtop li{display:flex;justify-content:space-between;font:700 13px system-ui;padding:4px 8px;border-radius:8px;background:rgba(0,0,0,.18);margin:0 0 4px}.mtop b{color:#7dff9a}
+.mtop0{font:700 12px system-ui;opacity:.75;margin:8px 0 0}.mtt{font:800 13px 'Baloo 2',system-ui;margin:8px 0 2px}
+.mres{background:linear-gradient(160deg,#1f4f6e,#173b52);color:#e3f4ff;border-radius:12px;padding:9px 11px;margin:0 0 8px;text-align:left}.mres .mrh{font:900 16px 'Baloo 2',system-ui}.mres small{font:600 12px system-ui;opacity:.85}
+.mrate{display:flex;align-items:center;gap:4px;margin:8px 0 0;font:800 13px system-ui;color:#ffd977}.mrate span{margin-right:4px}.mrate button{background:rgba(0,0,0,.25);border:0;border-radius:9px;color:#ffd977;font-size:22px;width:38px;height:38px;padding:0;cursor:pointer}.mrate button.hv{background:#ffd34d;color:#5a3b00}
 #emgr,#edt{position:fixed;inset:0;z-index:9990;display:none;flex-direction:column;background:#10251a;color:#eaf6ec;font-family:'Baloo 2',system-ui,sans-serif;touch-action:none}
 #emgr.on,#edt.on{display:flex}
 #emgr{overflow:auto;touch-action:pan-y;padding:max(12px,env(safe-area-inset-top)) 14px 24px}
@@ -98,20 +107,83 @@ const css=document.createElement('style');css.textContent=`
 #eprev .msg{font:800 16px 'Baloo 2',system-ui}
 `;document.head.appendChild(css);
 
+/* ---------- ONLINE: mapki graczy (etap 2) ---------- */
+const NET={mode:null,list:null,lt:0,sort:'new',top:{}};
+const sig=m=>{const s=JSON.stringify([m.name,m.hs]);let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return(h>>>0).toString(36)};
+const uidN=()=>{try{return String(UID||localStorage.getItem('dg_uid')||'x')}catch(e){return 'x'}};
+const nick=()=>{try{return String(pname||(SV&&SV.nick)||'Gracz').slice(0,14)}catch(e){return 'Gracz'}};
+const perm=e=>/permission|insufficient/i.test(String(e&&(e.code||e.message)));
+const INC=n=>firebase.firestore.FieldValue.increment(n);
+const parOf=m=>m.hs.reduce((s,h)=>s+(h.par||3),0),lenOf=m=>m.hs.reduce((s,h)=>s+(h.m||0),0);
+const dl=n=>n+' '+(n==1?'dołek':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'dołki':'dołków');
+async function run(f){if(typeof DB=='undefined'||!DB)throw new Error('offline');
+ if(NET.mode!='b'){try{const r=await f(DB.collection('mapy'),DB.collection('mapy_sc'),'a');NET.mode='a';return r}catch(e){if(!perm(e))throw e;NET.mode='b'}}
+ return f(DB.collection('kariera'),DB.collection('kariera'),'b')}
+const pubId=m=>('mp-'+uidN()+'-'+m.id).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,140);
+async function netPublish(m){const id=pubId(m),now=Date.now(),doc={kind:'map',mid:id,name:String(m.name).slice(0,28),au:nick(),uid:uidN(),hs:JSON.stringify(m.hs),n:m.hs.length,par:parOf(m),len:lenOf(m),at:now,sg:sig(m)};
+ await run(async cm=>{const r=cm.doc(id),g=await r.get(),o=g.exists?g.data():{};await r.set(Object.assign(doc,{pl:o.pl||0,rs:o.rs||0,rn:o.rn||0,c0:o.c0||now}))});NET.list=null;return id}
+async function netUnpub(id){await run(cm=>cm.doc(id).delete());NET.list=null}
+async function netList(force){if(!force&&NET.list&&Date.now()-NET.lt<60e3)return NET.list;
+ const L=await run(async(cm,cs,md)=>{const q=await(md=='a'?cm.limit(400):cm.where('kind','==','map').limit(400)).get();return q.docs.map(d=>d.data()).filter(x=>x&&x.kind=='map'&&x.hs&&x.mid)});NET.list=L;NET.lt=Date.now();return L}
+async function netTop(mid){const L=await run(async(cm,cs)=>{const q=await cs.where('map','==',mid).limit(400).get();return q.docs.map(d=>d.data()).filter(x=>x&&x.kind=='msc')});
+ const best={};for(const x of L){const k=String(x.n||'?');if(!best[k]||x.s<best[k].s||(x.s==best[k].s&&x.at<best[k].at))best[k]=x}return Object.values(best).sort((a,b)=>a.s-b.s||a.at-b.at).slice(0,5)}
+async function netScore(mid,s,t){await run(async(cm,cs)=>{await cs.doc(('ms-'+mid+'-'+uidN()+'-'+Date.now().toString(36)).slice(0,300)).set({kind:'msc',map:mid,n:nick(),uid:uidN(),s,t,at:Date.now()});try{await cm.doc(mid).update({pl:INC(1)})}catch(e){}})}
+const RATED=()=>{try{return JSON.parse(localStorage.getItem('dg_mrated')||'{}')}catch(e){return{}}};
+async function netRate(mid,v){const R=RATED();if(R[mid])return false;await run(cm=>cm.doc(mid).update({rs:INC(v),rn:INC(1)}));R[mid]=v;try{localStorage.setItem('dg_mrated',JSON.stringify(R))}catch(e){}NET.list=null;return true}
+const avg=x=>x.rn?x.rs/x.rn:0,bay=x=>((x.rs||0)+3*3)/((x.rn||0)+3);
+const fromNet=x=>{let hs=[];try{hs=JSON.parse(x.hs)}catch(e){}return{id:'net-'+x.mid,name:x.name,au:x.au,hs,pub:x.mid,net:1,own:x.uid==uidN()}};
+const fS=s=>s==0?'E':(s>0?'+':'')+s;
+const topHtml=T=>T.length?'<ol class="mtop">'+T.map((x,i)=>'<li><span>'+['🥇','🥈','🥉','4.','5.'][i]+' '+esc(x.n)+'</span><b>'+fS(x.s)+'</b></li>').join('')+'</ol>':'<div class="mtop0">Brak wyników. Bądź pierwszy!</div>';
+
 /* ---------- lista mapek ---------- */
 const mg=document.createElement('div');mg.id='emgr';document.body.appendChild(mg);
+let TAB='my';
 function closeAll(){mg.classList.remove('on');ed.classList.remove('on')}
-function openMgr(){const A=ld();ed.classList.remove('on');
- mg.innerHTML='<button class="x" data-a="x">✕</button><h1>🗺️ Moje mapki</h1><div class="sub">Zbuduj własne pole: tee, kosz, drzewa, droga, rzeka i staw. Mapki zapisują się w tym telefonie.</div><button class="g new" data-a="new">＋ Nowa mapka</button>'+
- (A.length?A.map((m,i)=>{const par=m.hs.reduce((s,h)=>s+(h.par||3),0),len=m.hs.reduce((s,h)=>s+(h.m||0),0);return '<div class="mi"><b>'+esc(m.name)+'</b><small>'+m.hs.length+' '+(m.hs.length==1?'dołek':m.hs.length<5?'dołki':'dołków')+' · par '+par+' · '+len+' m · autor: '+esc(m.au)+'</small><div class="row"><button class="g" data-a="play" data-i="'+i+'">▶ Zagraj</button><button data-a="edit" data-i="'+i+'">✏️ Edytuj</button><button data-a="dup" data-i="'+i+'">⧉ Kopia</button><button class="r" data-a="del" data-i="'+i+'">🗑</button></div></div>'}).join(''):'<div class="sub" style="text-align:center;margin-top:30px">Nie masz jeszcze żadnej mapki.</div>');
- mg.classList.add('on')}
-mg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,i=+b.dataset.i,A=ld();
+function pubBtn(m,i){const s=sig(m);if(m.pub&&m.psg==s)return '<button class="pb on" data-a="pub" data-i="'+i+'">🌍 Udostępniona ✓</button>';if(m.pub)return '<button class="pb" data-a="pub" data-i="'+i+'">🌍 Zaktualizuj</button>';return '<button class="pb'+(m.ok==s?'':' dim')+'" data-a="pub" data-i="'+i+'">🌍 Udostępnij</button>'}
+function openMgr(tab){if(tab)TAB=tab;const A=ld();ed.classList.remove('on');
+ let h='<button class="x" data-a="x">✕</button><h1>🗺️ Mapki</h1><div class="tabs"><button data-tab="my" class="'+(TAB=='my'?'on':'')+'">🗂 Moje</button><button data-tab="net" class="'+(TAB=='net'?'on':'')+'">🌍 Mapki graczy</button></div>';
+ if(TAB=='my'){h+='<div class="sub">Zbuduj własne pole: tee, kosz, drzewa, droga, rzeka i staw. Żeby udostępnić mapkę innym, najpierw zagraj ją całą do końca.</div><button class="g new" data-a="new">＋ Nowa mapka</button>'+
+  (A.length?A.map((m,i)=>'<div class="mi"><b>'+esc(m.name)+'</b><small>'+dl(m.hs.length)+' · par '+parOf(m)+' · '+lenOf(m)+' m · autor: '+esc(m.au)+(m.ok==sig(m)?' · ✅ przetestowana':'')+'</small><div class="row"><button class="g" data-a="play" data-i="'+i+'">▶ Zagraj</button><button data-a="edit" data-i="'+i+'">✏️ Edytuj</button>'+pubBtn(m,i)+'<button data-a="dup" data-i="'+i+'">⧉</button><button class="r" data-a="del" data-i="'+i+'">🗑</button></div></div>').join(''):'<div class="sub" style="text-align:center;margin-top:30px">Nie masz jeszcze żadnej mapki.</div>')}
+ else{h+='<div class="sub">Mapki zbudowane przez innych graczy. Zagraj, oceń gwiazdkami i powalcz o Top 5 każdej mapki.</div><div class="sorts">'+[['new','🆕 Nowe'],['best','⭐ Najlepsze'],['pop','🔥 Popularne']].map(s=>'<button data-sort="'+s[0]+'" class="'+(NET.sort==s[0]?'on':'')+'">'+s[1]+'</button>').join('')+'</div><div id="mnet"><div class="sub" style="text-align:center;margin-top:24px">Wczytuję mapki…</div></div>';
+  setTimeout(renderNet,0)}
+ mg.innerHTML=h;mg.classList.add('on')}
+async function renderNet(force){const el=mg.querySelector('#mnet');if(!el)return;let L;
+ try{L=(await netList(force)).slice()}catch(e){el.innerHTML='<div class="sub" style="text-align:center;margin-top:24px">'+(String(e.message)=='offline'?'Brak połączenia z serwerem. Spróbuj za chwilę.':'Nie udało się wczytać mapek.')+'</div><button class="new" data-a="reload">↻ Spróbuj jeszcze raz</button>';return}
+ if(!mg.querySelector('#mnet'))return;
+ if(NET.sort=='best')L.sort((a,b)=>bay(b)-bay(a)||(b.rn||0)-(a.rn||0));else if(NET.sort=='pop')L.sort((a,b)=>(b.pl||0)-(a.pl||0)||b.at-a.at);else L.sort((a,b)=>(b.c0||b.at)-(a.c0||a.at));
+ NET.view=L;const R=RATED(),me=uidN();
+ el.innerHTML=L.length?L.slice(0,100).map((x,i)=>'<div class="mi"><b>'+esc(x.name)+(x.uid==me?' <em class="own">TWOJA</em>':'')+'</b><small>'+esc(x.au)+' · '+dl(x.n||0)+' · par '+(x.par||0)+' · '+(x.len||0)+' m</small><div class="mst"><span>'+(x.rn?'★ '+avg(x).toFixed(1)+' <i>('+x.rn+')</i>':'★ brak ocen')+'</span><span>▶ '+(x.pl||0)+' zagrań</span>'+(R[x.mid]?'<span>Twoja ocena: '+'★'.repeat(R[x.mid])+'</span>':'')+'</div><div class="row"><button class="g" data-a="nplay" data-i="'+i+'">▶ Zagraj</button><button data-a="ntop" data-i="'+i+'">🏆 Top 5</button><button data-a="ncopy" data-i="'+i+'">⧉ Do moich</button></div><div class="mtw" id="mt'+i+'"></div></div>').join(''):'<div class="sub" style="text-align:center;margin-top:24px">Nikt jeszcze nie udostępnił mapki. Zrób swoją i bądź pierwszy!</div>'}
+mg.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tab){openMgr(b.dataset.tab);return}if(b.dataset.sort){NET.sort=b.dataset.sort;openMgr('net');return}
+ const a=b.dataset.a,i=+b.dataset.i,A=ld(),T=m=>{try{toast(m)}catch(x){}};
  if(a=='x')closeAll();
+ else if(a=='reload')renderNet(true);
  else if(a=='new'){const m=newMap();A.unshift(m);sv(A);openEd(m.id)}
  else if(a=='edit')openEd(A[i].id);
  else if(a=='play')playMap(A[i]);
- else if(a=='dup'){const m=JSON.parse(JSON.stringify(A[i]));m.id='m'+Date.now().toString(36);m.name=(m.name+' (kopia)').slice(0,28);A.splice(i+1,0,m);sv(A);openMgr()}
- else if(a=='del'){if(b.dataset.ok!='1'){b.dataset.ok='1';b.textContent='Na pewno?';setTimeout(()=>{b.dataset.ok='';b.textContent='🗑'},2500);return}A.splice(i,1);sv(A);openMgr()}});
+ else if(a=='dup'){const m=JSON.parse(JSON.stringify(A[i]));m.id='m'+Date.now().toString(36);m.name=(m.name+' (kopia)').slice(0,28);delete m.pub;delete m.psg;A.splice(i+1,0,m);sv(A);openMgr()}
+ else if(a=='del'){if(b.dataset.ok!='1'){b.dataset.ok='1';b.textContent='Na pewno?';setTimeout(()=>{b.dataset.ok='';b.textContent='🗑'},2500);return}const m=A[i];A.splice(i,1);sv(A);if(m&&m.pub)netUnpub(m.pub).catch(()=>{});openMgr()}
+ else if(a=='pub'){const m=A[i],s=sig(m);
+  if(m.pub&&m.psg==s){if(b.dataset.ok!='1'){b.dataset.ok='1';b.textContent='Usunąć z sieci?';setTimeout(()=>{if(b.isConnected){b.dataset.ok='';b.textContent='🌍 Udostępniona ✓'}},2500);return}
+   b.disabled=true;try{await netUnpub(m.pub);delete m.pub;delete m.psg;sv(A);T('Mapka usunięta z Mapek graczy')}catch(x){T('Nie udało się – sprawdź internet')}openMgr();return}
+  if(m.ok!=s){T('Najpierw zagraj całą mapkę do końca – wtedy możesz ją udostępnić');return}
+  if(m.hs.length<1)return;b.disabled=true;b.textContent='Wysyłam…';
+  try{const id=await netPublish(m);m.pub=id;m.psg=s;sv(A);T('🌍 Mapka udostępniona! Inni gracze widzą ją w Mapkach graczy')}catch(x){T(String(x.message)=='offline'?'Brak połączenia z serwerem':'Nie udało się udostępnić – spróbuj za chwilę')}openMgr()}
+ else if(a=='nplay'){const x=NET.view&&NET.view[i];if(x)playMap(fromNet(x))}
+ else if(a=='ncopy'){const x=NET.view&&NET.view[i];if(!x)return;const m=fromNet(x);const c={id:'m'+Date.now().toString(36),name:(x.name+' (od '+x.au+')').slice(0,28),au:nick(),hs:m.hs,ts:Date.now()};A.unshift(c);sv(A);T('Skopiowano do Twoich mapek – możesz ją przerobić')}
+ else if(a=='ntop'){const x=NET.view&&NET.view[i],w=mg.querySelector('#mt'+i);if(!x||!w)return;if(w.innerHTML){w.innerHTML='';return}w.innerHTML='<div class="mtop0">Wczytuję…</div>';try{w.innerHTML=topHtml(await netTop(x.mid))}catch(z){w.innerHTML='<div class="mtop0">Nie udało się wczytać</div>'}}});
+
+/* ---------- po rundzie: test mapki, wynik online, ocena, Top 5 ---------- */
+function afterRound(){const m=CUR;if(!m)return;const full=scores.length>=holes.length&&holes.length>0;let mid=null,tested=false;
+ if(!m.net){const A=ld(),k=A.find(x=>x.id==m.id);if(k&&full){const s=sig(k);if(k.ok!=s){k.ok=s;sv(A);tested=true}if(k.pub&&k.psg==s)mid=k.pub}}else mid=full?m.pub:null;
+ const er=$('er');if(!er)return;const box=document.createElement('div');box.className='mres';
+ if(tested&&!mid)box.innerHTML='<div class="mrh">✅ Mapka przetestowana!</div><small>Teraz możesz ją udostępnić innym: Moje mapki → 🌍 Udostępnij.</small>';
+ if(mid){try{er.querySelectorAll('div').forEach(d=>{if(/runda nie liczy się do rekordów/.test(d.textContent)&&!d.children.length)d.remove()})}catch(e){}const t=scores.reduce((a,b)=>a+b,0),s=total;const own=!m.net||m.own,R=RATED();
+  box.innerHTML='<div class="mrh">🌍 '+esc(m.name)+'</div><small>Mapka gracza '+esc(m.au)+' · wynik idzie do Top 5 tej mapki</small>'+
+   (!own&&!R[mid]?'<div class="mrate"><span>Oceń mapkę:</span>'+[1,2,3,4,5].map(v=>'<button data-r="'+v+'">★</button>').join('')+'</div>':'')+'<div class="mtw"><div class="mtop0">Wysyłam wynik…</div></div>';
+  netScore(mid,s,t).catch(()=>{}).then(()=>netTop(mid)).then(T=>{const w=box.querySelector('.mtw');if(w)w.innerHTML='<div class="mtt">🏆 Top 5 mapki</div>'+topHtml(T)}).catch(()=>{const w=box.querySelector('.mtw');if(w)w.innerHTML='<div class="mtop0">Brak połączenia – wynik nie został wysłany</div>'});
+  box.addEventListener('click',async e=>{const b=e.target.closest('[data-r]');if(!b)return;const v=+b.dataset.r,r=box.querySelector('.mrate');r.innerHTML='<span>Dziękujemy!</span>'+'★'.repeat(v);try{await netRate(mid,v)}catch(x){r.innerHTML='<span>Nie udało się zapisać oceny</span>'}});
+  box.addEventListener('pointerover',e=>{const b=e.target.closest('[data-r]');if(!b)return;box.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('hv',+x.dataset.r<=+b.dataset.r))})}
+ if(box.innerHTML)er.insertBefore(box,er.firstChild)}
 
 /* ---------- edytor ---------- */
 const ed=document.createElement('div');ed.id='edt';document.body.appendChild(ed);
@@ -237,6 +309,6 @@ const up=e=>{if(!MAP)return;const E=HOLE();
   else if(L.p.length>=2){snap();const s={p:L.p,w:L.w};(L.k=='rd'?E.rd:E.rv).push(s);const A=L.k=='rd'?E.rd:E.rv;if(A.length>10)A.shift()}else{draw();return}
   changed()}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-window.__ED={openMgr,openEd,ld,mkE,playMap};
+window.__ED={openMgr,openEd,ld,mkE,playMap,NET,netList,netPublish,sig};
 try{renderCards()}catch(e){}setInterval(()=>{try{thumb()}catch(e){}},1500);
 }catch(e){console.warn('EDYTOR',e)}})();
