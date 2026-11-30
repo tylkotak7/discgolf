@@ -6,7 +6,7 @@ R=[("layout=='noc'?'dg_topn':'dg_topz'","layout=='noc'?'dg_topn':layout=='mznew'
    ("miedzy:['Międzybłocie',()=>MZ,'dg_topm'],","miedzy:['Międzybłocie',()=>MZ,'dg_topm'],mznew:['Nowe Międzybłocie',()=>window.GPTH||[],'dg_topmn'],",1)]
 for a,b,n in R:
   c=s.count(a);assert c==n,(c,a[:50]);s=s.replace(a,b)
-js=['test_gpt.js','test_gpt_avatar.js','test_gpt_putt.js','test_gpt_life.js','test_gpt_menu.js']
+js=['test_gpt.js','test_gpt_avatar.js','test_gpt_putt.js','test_gpt_life.js','test_gpt_menu.js','test_gpt_res.js']
 inj='<script>window.__GPT_REL=1</script>\n'+''.join('<script>\n'+open(os.path.join(D,n),encoding='utf8').read()+'\n</script>\n' for n in js)
 i=s.rfind('</body>');assert i>0
 s=s[:i]+inj+s[i:]
