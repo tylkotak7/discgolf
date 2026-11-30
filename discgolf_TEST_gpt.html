@@ -8520,7 +8520,9 @@ const SIZE=[['Mały',10],['Średni',14],['Duży',19]];
 const FWS=[['Wąski',70],['Średni',95],['Szeroki',125]];
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),R0=v=>Math.round(v);
 const parFor=m=>m<=125?3:m<=210?4:5;
-function newHole(){return{t:[180,505],b:[180,95],c:null,m:70,par:3,fw:95,las:1,tr:[],rd:[],rv:[],pd:[]}}
+function newHole(){return{t:[180,505],b:[180,95],c:null,m:103,sc:.25,par:3,fw:95,las:1,tr:[],rd:[],rv:[],pd:[]}}
+const SCS=[['Normalna',.25,'do ok. 140 m'],['Duża',.42,'do ok. 230 m']];
+function syncLen(E){if(!E.sc){const d=Math.max(40,Math.hypot(E.b[0]-E.t[0],E.b[1]-E.t[1]));E.sc=(E.m||70)/d>.33?.42:.25}const m=Math.round(Math.hypot(E.b[0]-E.t[0],E.b[1]-E.t[1])*E.sc),auto=E.par==parFor(E.m);E.m=m;if(auto)E.par=parFor(m);return m}
 function newMap(){const n=(typeof pname!='undefined'&&pname)||(typeof SV!='undefined'&&SV.name)||'Gracz';return{id:'m'+Date.now().toString(36),name:'Moje pole',au:String(n).slice(0,14),hs:[newHole()],ts:Date.now()}}
 
 /* ---------- budowa dołka do gry (jak mk(), ale bez obracania – współrzędne świata) ---------- */
@@ -8535,7 +8537,7 @@ function mkE(E){
  const lat=pt=>{const i=nearest(pt),j=Math.min(q.length-1,i+1),k=Math.max(0,i-1),tx=q[j][0]-q[k][0],ty=q[j][1]-q[k][1],l=Math.hypot(tx,ty)||1;return(pt[0]-q[i][0])*(-ty/l)+(pt[1]-q[i][1])*(tx/l)};
  const fw=E.fw||95,cwf=()=>fw,d=Math.max(40,Math.hypot(E.b[0]-E.t[0],E.b[1]-E.t[1]));
  const h={tee:[E.t[0],E.t[1]],b:[E.b[0],E.b[1]],par:E.par||3,trees:(E.tr||[]).map(t=>[t[0],t[1],t[2],t[3]]),water:[],path:q,pf:cum.map(v=>v/L),cwf,cw:fw,
-  roads:(E.rd||[]).filter(r=>r.p&&r.p.length>1).map(r=>({pts:r.p.map(p=>[p[0],p[1]]),w:r.w||16})),mead:[],rivers:[],extra:[],deco:[],L,rel,lat,along:pt=>cum[nearest(pt)],M:(E.m||70)/d,ed:1};
+  roads:(E.rd||[]).filter(r=>r.p&&r.p.length>1).map(r=>({pts:r.p.map(p=>[p[0],p[1]]),w:r.w||16})),mead:[],rivers:[],extra:[],deco:[],L,rel,lat,along:pt=>cum[nearest(pt)],M:E.sc||(E.m||70)/d,ed:1};
  for(const p of E.pd||[])h.water.push([p[0]-p[2],p[1]-p[3],p[2]*2,p[3]*2]);
  for(const r of E.rv||[]){const w=r.w||12;for(const p of riverPts(r))h.water.push([p[0]-w/2,p[1]-w/2,w,w])}
  if(!E.las)h.noF=()=>true;
@@ -8712,7 +8714,7 @@ function openEd(id){const A=ld();MAP=A.find(m=>m.id==id);if(!MAP)return;HI=0;UND
 let svT=0;function saveMap(){clearTimeout(svT);svT=setTimeout(()=>{const A=ld(),i=A.findIndex(m=>m.id==MAP.id);MAP.ts=Date.now();if(i>=0)A[i]=MAP;else A.unshift(MAP);if(sv(A)){const e=ed.querySelector('#eSv');e.style.opacity=1;setTimeout(()=>e.style.opacity=0,900)}},250)}
 function snap(){UND.push(JSON.stringify(HOLE()));if(UND.length>40)UND.shift()}
 function changed(){saveMap();info();draw()}
-function info(){const E=HOLE();ed.querySelector('#eNm').textContent=MAP.name;ed.querySelector('#eIn').textContent='Dołek '+(HI+1)+'/'+MAP.hs.length+' · '+E.m+' m · par '+E.par}
+function info(){const E=HOLE();syncLen(E);ed.querySelector('#eNm').textContent=MAP.name;ed.querySelector('#eIn').textContent='Dołek '+(HI+1)+'/'+MAP.hs.length+' · '+E.m+' m · par '+E.par}
 function setTool(t){if(t=='undo'){if(UND.length){MAP.hs[HI]=JSON.parse(UND.pop());changed()}else try{toast('Nie ma czego cofnąć')}catch(e){}return}
  TOOL=t;ed.querySelectorAll('.tools button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));ed.querySelector('#eHint').textContent=HINT[t]||'';opts();draw()}
 function opts(){const o=ed.querySelector('#eOp');let h='';
@@ -8736,7 +8738,8 @@ ed.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b
 function sheet(){const E=HOLE(),p=sh.querySelector('.p');
  p.innerHTML='<h3>⚙️ Dołek '+(HI+1)+'</h3>'+
  '<div class="f"><span>Nazwa pola</span><input type="text" id="sNm" maxlength="28" value="'+esc(MAP.name)+'"></div>'+
- '<div class="f"><span>Długość dołka: <b id="sMv">'+E.m+' m</b></span><input type="range" id="sM" min="30" max="220" step="5" value="'+E.m+'"></div>'+
+ '<div class="f"><span>Długość dołka: <b>'+syncLen(E)+' m</b> – zmienisz ją, przesuwając tee albo kosz</span></div>'+
+ '<div class="f"><span>Skala mapy (dłuższe dołki = mniejsze drzewa i rzuty na ekranie)</span><div class="seg">'+SCS.map(x=>'<button data-sc="'+x[1]+'" class="'+(E.sc==x[1]?'on':'')+'">'+x[0]+'<br><small style="font:600 11px system-ui;opacity:.75">'+x[2]+'</small></button>').join('')+'</div></div>'+
  '<div class="f"><span>Par</span><div class="seg">'+[3,4,5].map(v=>'<button data-par="'+v+'" class="'+(E.par==v?'on':'')+'">'+v+'</button>').join('')+'</div></div>'+
  '<div class="f"><span>Fairway</span><div class="seg">'+FWS.map(s=>'<button data-fw="'+s[1]+'" class="'+(E.fw==s[1]?'on':'')+'">'+s[0]+'</button>').join('')+'</div></div>'+
  '<div class="f"><span>Las dookoła</span><div class="seg"><button data-las="1" class="'+(E.las?'on':'')+'">🌲 Tak</button><button data-las="0" class="'+(!E.las?'on':'')+'">🌾 Polana</button></div></div>'+
@@ -8745,9 +8748,10 @@ function sheet(){const E=HOLE(),p=sh.querySelector('.p');
  '<button class="g" data-h="ok" style="width:100%;padding:12px;font-size:16px">Gotowe</button>';
  sh.classList.add('on');
  p.querySelector('#sNm').oninput=e=>{MAP.name=e.target.value.slice(0,28)||'Moje pole';saveMap();info()};
- p.querySelector('#sM').oninput=e=>{const E=HOLE(),v=+e.target.value,auto=E.par==parFor(E.m);E.m=v;if(auto)E.par=parFor(v);p.querySelector('#sMv').textContent=v+' m';p.querySelectorAll('[data-par]').forEach(b=>b.classList.toggle('on',+b.dataset.par==E.par));changed()}}
+}
 sh.addEventListener('click',e=>{if(e.target===sh){sh.classList.remove('on');return}const b=e.target.closest('button');if(!b)return;const E=HOLE(),d=b.dataset;
- if(d.par){snap();E.par=+d.par}
+ if(d.sc){snap();E.sc=+d.sc}
+ else if(d.par){snap();E.par=+d.par}
  else if(d.fw){snap();E.fw=+d.fw}
  else if(d.las!=null){snap();E.las=+d.las}
  else if(d.bend!=null){snap();if(d.bend=='1'){const mx=(E.t[0]+E.b[0])/2,my=(E.t[1]+E.b[1])/2;E.c=[cl(R0(mx+(mx>WW/2?-70:70)),20,WW-20),R0(my)]}else E.c=null}
@@ -8773,7 +8777,7 @@ function drawTree(t,sel){const[x,y,r0,ty]=t,r=r0*1.25,sp=SPEC.find(s=>s[1]==ty)|
  else{g.fillStyle=sp[2];for(const[dx,dy,k]of[[-.35,.1,.62],[.35,.12,.6],[0,-.3,.62],[0,.05,.75]]){g.beginPath();g.arc(x+dx*r,y+dy*r,r*k,0,7);g.fill()}g.fillStyle=sp[3];g.beginPath();g.arc(x-r*.22,y-r*.25,r*.42,0,7);g.fill();if(ty==2){g.fillStyle='#f2f0e6';g.fillRect(x-1,y-1,2,4)}}
  if(sel){g.strokeStyle='#fff';g.lineWidth=1.5;g.setLineDash([3,3]);g.beginPath();g.arc(x,y,r+3,0,7);g.stroke();g.setLineDash([])}}
 let DRAG=null,LIVE=null;
-function draw(){if(!MAP||!ed.classList.contains('on'))return;const E=HOLE(),d=S.dpr,s=S.s;g.setTransform(d,0,0,d,0,0);g.fillStyle='#0c1d14';g.fillRect(0,0,cv.width,cv.height);
+function draw(){if(!MAP||!ed.classList.contains('on'))return;try{info()}catch(e){}const E=HOLE(),d=S.dpr,s=S.s;g.setTransform(d,0,0,d,0,0);g.fillStyle='#0c1d14';g.fillRect(0,0,cv.width,cv.height);
  g.setTransform(d*s,0,0,d*s,d*S.ox,d*S.oy);g.save();g.beginPath();g.rect(0,0,WW,HH);g.clip();
  const path=chaikin((E.c?[E.t,E.c,E.b]:[E.t,E.b]).map(p=>[p[0],p[1]]));
  g.fillStyle=g.createPattern(E.las?ftile():tile(),'repeat');g.fillRect(0,0,WW,HH);
