@@ -8,6 +8,7 @@ R=[("{zlotow:'Złotów',z22:'Złotów 22',miedzy:'Międzybłocie',lubon:'Luboń'
    ("(ev.c=='miedzy'?'Międzybłocie · 18 dołków':'Złotów · 12 dołków')","__evSub(ev.c)"),
    ("T[0]=='noc'?e=>tOf(e)>=(window.NOC_T0||0):isNew","T[0]=='noc'?e=>tOf(e)>=(window.NOC_R0||window.NOC_T0||0):isNew"),
    ("layout=='noc'?e=>tOf(e)>=(window.NOC_T0||0):isNew","layout=='noc'?e=>tOf(e)>=(window.NOC_R0||window.NOC_T0||0):isNew"),
+   ("const key=(h,wn)=>{const i=idx(h);if(i<0)return null;","const key=(h,wn)=>{const i=idx(h);if(i<0||(h&&h.ed)||layout=='moje')return null;"),
    ("['miedzy','🌲 Międzybłocie','dg_topm'],['lubon','🌳 Luboń','dg_topl'],['noc','🌙 Świetlista noc','dg_topn'],['wrc','🏙️ WRC Street','dg_topwrc']]",
     "['miedzy','🌲 Międzybłocie','dg_topm'],['mznew','🌳 Nowe Międzybłocie','dg_topmn'],['lubon','🌳 Luboń','dg_topl'],['wrc','🏙️ WRC Street','dg_topwrc'],['noc','🌙 Świetlista noc','dg_topn']]")]
 for a,b in R:
