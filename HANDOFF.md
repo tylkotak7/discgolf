@@ -19,6 +19,11 @@ Plik dla Claude'a w nowym oknie. Przeczytaj w całości przed pracą.
   Poprawka: pamięć dołków (IndexedDB dg_maps) pomija layout 'moje' (g28patch.py), bo klucz był layout|nr dołka.
 - v283 (g29patch.py): logo, tło menu i ekran ładowania z ChatGPT (gpt/start/*.webp); menuBg() zawsze daje nowe tło (bez sezonów); licznik pól pod logo liczy też noc, bez Moich mapek.
 - v284: edytor – długość dołka = odległość tee–kosz × skala E.sc (Normalna .25 / Duża .42 m na jednostkę), suwak usunięty; stare mapki bez sc przeliczane w syncLen(); mkE: M = E.sc || m/d.
+- v285: stare Międzybłocie (layout 'miedzy') usunięte z CARDS w g28 (Nowe MB na jego miejscu, Top 5 i pula kariery bez niego).
+  **Nowy Luboń (test)** – tools/patches/test_lubon.js (w release przez g27): layout 'lbnew', gpt/lb1–lb5.webp (obrazki 1024×1536),
+  dołki 1–5 = Luboń 1–5 (te same długości). Drzewa: ręczne `solo` [pieńX,pieńY,koronaX,koronaY,rx,ry] + `DET` = korony lasu
+  wykryte z obrazka (skrypt /home/claude/t/treedet2.py: tekstura std>15 ∩ wielokąty `woods`, upakowanie kół na distance transform).
+  Rundy bez rekordów. Następne: obrazki Lubonia 6–18 od użytkownika → potem pełne pole jak Nowe MB.
 - Do decyzji: monety za rundy na mapkach graczy (teraz wpadają normalnie).
 
 ## 🔄 STAN NA 29.11.2026 (v276) – PRZECZYTAJ NAJPIERW
@@ -102,7 +107,7 @@ Playwright + Chromium; skrypty robiłem w /home/claude/t (sw.py – zrzut dołka
 - Odpowiadaj po polsku, krótko i konkretnie.
 - Zawsze `git pull` przed edycją (użytkownik pracuje w kilku oknach).
 - Każde wypchnięcie: podbij wersję w `sw.js` (`discgolf-vN`) i w
-  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v284**.
+  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v285**.
 - „Co nowego” (`const CHG=[...]`): własne, krótkie zdania, bez procentów. Nie wpisuj tam
   rzeczy, o które użytkownik prosił, by ich nie ogłaszać (np. ukryty panel 6666, teksty NPC).
 - Eksperymenty / duże zmiany grafiki → najpierw plik TESTOWY (np. `discgolf_TEST_x.html`)

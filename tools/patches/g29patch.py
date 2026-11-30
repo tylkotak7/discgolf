@@ -16,7 +16,7 @@ assert s.count(o2)==1
 s=s.replace(o2,"function menuBg(){try{const ms=$('menu').style;ms.setProperty('background-image','linear-gradient(rgba(6,16,10,.05),rgba(6,16,10,0) 22%,rgba(6,16,10,.35) 45%,rgba(6,16,10,.82) 75%,rgba(6,16,10,.95)),url(gpt/start/tlo-menu.webp)','important');ms.setProperty('background-size','cover','important');ms.setProperty('background-position','50% 0%','important');thumbs()}catch(e){}return;const mu=window.__MBG&&__MBG[season];")
 i=s.find('</head>');assert i>0;s=s[:i]+css+s[i:]
 old="CARDS.filter(c=>!c.lock&&c.k!='noc'&&!c.ev).length"
-assert s.count(old)==1;s=s.replace(old,"CARDS.filter(c=>!c.lock&&c.k!='moje'&&c.k!='gpt').length")
+assert s.count(old)==1;s=s.replace(old,"CARDS.filter(c=>!c.lock&&c.k!='moje'&&c.k!='gpt'&&c.k!='lbnew').length")
 js="<script>try{['gpt/start/ladowanie.webp'].forEach(u=>{const i=new Image();i.src=u})}catch(e){}</script>\n"
 i=s.rfind('</body>');s=s[:i]+js+s[i:]
 open(f,'w',encoding='utf8').write(s);print('g29 ok')

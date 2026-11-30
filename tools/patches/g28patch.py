@@ -10,7 +10,7 @@ R=[("{zlotow:'Złotów',z22:'Złotów 22',miedzy:'Międzybłocie',lubon:'Luboń'
    ("layout=='noc'?e=>tOf(e)>=(window.NOC_T0||0):isNew","layout=='noc'?e=>tOf(e)>=(window.NOC_R0||window.NOC_T0||0):isNew"),
    ("const key=(h,wn)=>{const i=idx(h);if(i<0)return null;","const key=(h,wn)=>{const i=idx(h);if(i<0||(h&&h.ed)||layout=='moje')return null;"),
    ("['miedzy','🌲 Międzybłocie','dg_topm'],['lubon','🌳 Luboń','dg_topl'],['noc','🌙 Świetlista noc','dg_topn'],['wrc','🏙️ WRC Street','dg_topwrc']]",
-    "['miedzy','🌲 Międzybłocie','dg_topm'],['mznew','🌳 Nowe Międzybłocie','dg_topmn'],['lubon','🌳 Luboń','dg_topl'],['wrc','🏙️ WRC Street','dg_topwrc'],['noc','🌙 Świetlista noc','dg_topn']]")]
+    "['mznew','🌳 Nowe Międzybłocie','dg_topmn'],['lubon','🌳 Luboń','dg_topl'],['wrc','🏙️ WRC Street','dg_topwrc'],['noc','🌙 Świetlista noc','dg_topn']]")]
 for a,b in R:
   n=s.count(a);assert n==1,(n,a[:60]);s=s.replace(a,b)
 # helper must exist before first use (career view renders late, but define early to be safe)
@@ -18,6 +18,9 @@ i=s.find('<script>');assert i>0
 s=s[:i]+"<script>window.__evSub=function(c){try{const cc=CARDS.find(x=>x.k==c),H=cc&&cc.hl&&cc.hl(),n=H?H.length:12,nm=cc?String(cc.n).replace(/^[^A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]+/,''):'Złotów';return nm+' · '+n+' '+(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'dołki':'dołków')}catch(e){return 'Złotów · 12 dołków'}};</script>\n"+s[i:]
 js="""<script>/* G28: koniec eventu Świetlista noc – zwykłe pole na końcu listy, rekordy od nowa; kariera: losowe pole co tydzień */
 (function(){try{
+ /* 30.11: stare Międzybłocie usunięte – Nowe MB na jego miejscu */
+ try{const mi=CARDS.findIndex(c=>c.k=='miedzy');if(mi>=0){const zi=CARDS.findIndex(c=>c.k=='mznew');if(zi>=0){const z=CARDS.splice(zi,1)[0];CARDS.splice(CARDS.findIndex(c=>c.k=='miedzy'),1,z)}else CARDS.splice(mi,1)}
+  if(typeof layout!='undefined'&&layout=='miedzy')selLayout('mznew');renderCards()}catch(e){}
  window.NOC_END=Math.min(window.NOC_END||Infinity,%d);window.NOC_R0=window.NOC_END;
  if(Date.now()>=window.NOC_END){
   try{if(!SV.nocRst){SV.nocRst=1;if(SV.stats){delete SV.stats.noc;delete SV.stats.noc_w}if(SV.ghost){for(const k in SV.ghost)if(/^noc/.test(k))delete SV.ghost[k]}persist()}}catch(e){}
