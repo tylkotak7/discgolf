@@ -18,7 +18,7 @@
  const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
  const dist=()=>{try{return dm(lie)}catch(e){return 99}};
  function can(){try{return playing&&!done&&!disc&&!drag&&next===0&&holes&&holes[hi]&&!busy&&$('menu').style.display=='none'&&$('end').style.display!='flex'&&!(typeof GRP!='undefined'&&GRP.length)}catch(e){return false}}
- function setup(d){const f=cl((d-MIN)/(MAX-MIN),0,1);zw=Math.min(.17,.30-.24*f);per=1.5-.9*f;zc=zw/2+.05+Math.random()*(.9-zw);t0=performance.now();
+ function setup(d){const f=cl((d-MIN)/(MAX-MIN),0,1);zw=Math.min(.17,.30-.24*f)*.95;per=(1.5-.9*f)/1.05;zc=zw/2+.05+Math.random()*(.9-zw);t0=performance.now();
   armed=0;armT=0;{const n=$$('ptn');n.style.animation='none';setN(0)}btn.textContent='PRZYGOTUJ';btn.classList.remove('arm');
   $$('ptz').style.left=((zc-zw/2)*100)+'%';$$('ptz').style.width=(zw*100)+'%';$$('ptc').style.left=(zc*100)+'%';$$('ptd').textContent=d.toFixed(1).replace('.',',')+' m'}
  function arm(){const n=$$('ptn'),tr=n.parentNode;TW=tr.clientWidth||TW;n.style.setProperty('--tw',TW+'px');n.style.animation='none';void n.offsetWidth;n.style.animation='ptmv '+per+'s linear infinite alternate';t0=performance.now();armed=1;armT=t0;btn.textContent='PUTT';btn.classList.add('arm')}

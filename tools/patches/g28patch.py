@@ -1,0 +1,43 @@
+import sys,os,time
+# G28: Nowe Międzybłocie w Top 5 i w karierze; kariera – co tydzień losowe pole; Świetlista noc jako zwykłe pole na końcu, rekordy od nowa
+f=sys.argv[1];s=open(f,encoding='utf8').read()
+NOC_END=int(time.time()*1000)  # koniec eventu = chwila wydania
+R=[("{zlotow:'Złotów',z22:'Złotów 22',miedzy:'Międzybłocie',lubon:'Luboń',wrc:'WRC Street'}",
+    "{zlotow:'Złotów',z22:'Złotów 22',miedzy:'Międzybłocie',lubon:'Luboń',wrc:'WRC Street',mznew:'Nowe Międzybłocie'}"),
+   ("(EVS[n].c=='z22'?'Złotów 22 · 22 dołki':EVS[n].c=='lubon'?'Luboń · 18 dołków':EVS[n].c=='miedzy'?'Międzybłocie · 18 dołków':'Złotów · 12 dołków')","__evSub(EVS[n].c)"),
+   ("(ev.c=='miedzy'?'Międzybłocie · 18 dołków':'Złotów · 12 dołków')","__evSub(ev.c)"),
+   ("T[0]=='noc'?e=>tOf(e)>=(window.NOC_T0||0):isNew","T[0]=='noc'?e=>tOf(e)>=(window.NOC_R0||window.NOC_T0||0):isNew"),
+   ("layout=='noc'?e=>tOf(e)>=(window.NOC_T0||0):isNew","layout=='noc'?e=>tOf(e)>=(window.NOC_R0||window.NOC_T0||0):isNew"),
+   ("['miedzy','🌲 Międzybłocie','dg_topm'],['lubon','🌳 Luboń','dg_topl'],['noc','🌙 Świetlista noc','dg_topn'],['wrc','🏙️ WRC Street','dg_topwrc']]",
+    "['miedzy','🌲 Międzybłocie','dg_topm'],['mznew','🌳 Nowe Międzybłocie','dg_topmn'],['lubon','🌳 Luboń','dg_topl'],['wrc','🏙️ WRC Street','dg_topwrc'],['noc','🌙 Świetlista noc','dg_topn']]")]
+for a,b in R:
+  n=s.count(a);assert n==1,(n,a[:60]);s=s.replace(a,b)
+# helper must exist before first use (career view renders late, but define early to be safe)
+i=s.find('<script>');assert i>0
+s=s[:i]+"<script>window.__evSub=function(c){try{const cc=CARDS.find(x=>x.k==c),H=cc&&cc.hl&&cc.hl(),n=H?H.length:12,nm=cc?String(cc.n).replace(/^[^A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]+/,''):'Złotów';return nm+' · '+n+' '+(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'dołki':'dołków')}catch(e){return 'Złotów · 12 dołków'}};</script>\n"+s[i:]
+js="""<script>/* G28: koniec eventu Świetlista noc – zwykłe pole na końcu listy, rekordy od nowa; kariera: losowe pole co tydzień */
+(function(){try{
+ window.NOC_END=Math.min(window.NOC_END||Infinity,%d);window.NOC_R0=window.NOC_END;
+ if(Date.now()>=window.NOC_END){
+  try{if(!SV.nocRst){SV.nocRst=1;if(SV.stats){delete SV.stats.noc;delete SV.stats.noc_w}if(SV.ghost){for(const k in SV.ghost)if(/^noc/.test(k))delete SV.ghost[k]}persist()}}catch(e){}
+  const i=CARDS.findIndex(c=>c.k=='noc');if(i>=0){const c=CARDS.splice(i,1)[0];delete c.ev;c.n='🌙 Świetlista noc';c.d='Złotów nocą · dyski LED · ognisko';CARDS.push(c)}
+  const fx=()=>{try{const el=$('cards');if(!el)return;const B=[...el.querySelectorAll('.ccard')];B.forEach((b,j)=>{const c=CARDS[+b.dataset.ci];if(!c)return;b.classList.remove('wide');const em=b.querySelector('.th em');if(em)em.textContent='POLE '+(j+1)+'/'+B.length})}catch(e){}};
+  const _rc=renderCards;renderCards=function(){const r=_rc.apply(this,arguments);fx();return r};try{renderCards()}catch(e){}
+  try{if(layout=='noc'&&$('menu').style.display!='none'){}}catch(e){}
+ }
+ /* kariera: od 03.12 – tydzień 3 Nowe Międzybłocie, potem co tydzień losowe pole */
+ const W=wkNow();if(W>=3){
+  const POOL=['zlotow','z22','miedzy','lubon','wrc','mznew'].filter(k=>CARDS.some(c=>c.k==k));
+  const rnd=n=>{let x=(n*2654435761+12345)>>>0;x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296};
+  const pick=w=>{if(w<=3)return 'mznew';let p=pick.c[w];if(p)return p;const prev=w>3?pick(w-1):null;const L=POOL.filter(k=>k!=prev);p=L[Math.floor(rnd(w*7+1)*L.length)]||'zlotow';pick.c[w]=p;return p};pick.c={};
+  const c=pick(W),cc=CARDS.find(x=>x.k==c),nm=cc?String(cc.n).replace(/^[^A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]+/,''):'Złotów';
+  const SE=c=='mznew'?['summer','summer']:(()=>{const S=['summer','autumn','winter'],a=S[Math.floor(rnd(W*13+5)*3)],b=S[Math.floor(rnd(W*17+3)*3)];return[a,b]})();
+  const SN={summer:'Lato',autumn:'Jesień',winter:'Zima'},IC={summer:'☀️',autumn:'🍂',winter:'❄️'};
+  EVS.length=0;EVS.push({n:nm+' · '+SN[SE[0]],c,s:SE[0],i:IC[SE[0]]},{n:nm+' · '+SN[SE[1]]+' · finał',c,s:SE[1],i:'🏆',x:1.5});
+  try{if(typeof renderCareer=='function')setTimeout(()=>{try{renderCareer()}catch(e){}},50)}catch(e){}
+ }
+}catch(e){console.warn('G28',e)}})();</script>
+"""%NOC_END
+i=s.rfind('</body>');assert i>0
+s=s[:i]+js+s[i:]
+open(f,'w',encoding='utf8').write(s);print('g28 ok')
