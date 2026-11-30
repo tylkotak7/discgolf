@@ -2,6 +2,20 @@
 
 Plik dla Claude'a w nowym oknie. Przeczytaj w całości przed pracą.
 
+## 🔄 STAN NA 30.11.2026 (v281) – PRZECZYTAJ NAJPIERW
+- v279: grafiki napisów wyników (tools/patches/test_gpt_res.js, gpt/res/*.webp).
+- v280 (g28patch.py): putt szybszy o 5% i węższe zielone o 5% (test_gpt_putt.js); 47 dosadzonych drzew na dołkach 12–18 Nowego MB
+  (test_gpt.js, blok „30.11: dosadzone”); dołek 2 Nowego MB par 4; Nowe MB w Top 5 menu; Świetlista noc = zwykłe pole na końcu,
+  event zakończony 30.11 01:46 (NOC_END=1795999562163, rekordy od NOC_R0, nagroda Kometa liczona z okna eventu);
+  kariera: tydzień 3 (od 3.12) Nowe MB, od tygodnia 4 losowe pole z ['zlotow','z22','miedzy','lubon','wrc','mznew'], seed = nr tygodnia, bez powtórki.
+- v281: **Edytor map** (tools/patches/test_edit.js, wstrzykiwany przez g27patch.py): karta „🛠 Moje mapki” (layout 'moje', ostatnia).
+  Mapki w localStorage `dg_mymaps` [{id,name,au,hs:[{t,b,c,m,par,fw,las,tr:[[x,y,r,typ]],rd:[{p,w}],rv:[{p,w}],pd:[[cx,cy,rx,ry]]}]}] we współrzędnych świata 360×560.
+  Dołek do gry buduje `mkE()` (jak mk(), bez obracania; M = metry / odległość tee–kosz; staw/rzeka → h.water; las → forest fill, polana → h.noF).
+  Rundy na mapkach nie zapisują Top 5/ducha/online (finish przywraca dg_top*). Monety za rundę nadal wpadają (do decyzji).
+- **NASTĘPNY KROK – edytor etap 2**: udostępnianie mapek innym (Firestore, np. kolekcja `mapy`), lista „Mapki graczy”
+  (najnowsze / najlepiej oceniane / najczęściej grane), oceny 1–5 ★ po rundzie, Top 5 każdej mapki online, licznik zagrań,
+  autor musi raz przejść mapkę przed publikacją. Do rozważenia: limit monet na mapkach graczy.
+
 ## 🔄 STAN NA 29.11.2026 (v276) – PRZECZYTAJ NAJPIERW
 Ta sekcja jest aktualna; niżej są starsze notatki (część opisów, np. „jeden plik z blokami PNNN”, jest już nieaktualna).
 
@@ -83,7 +97,7 @@ Playwright + Chromium; skrypty robiłem w /home/claude/t (sw.py – zrzut dołka
 - Odpowiadaj po polsku, krótko i konkretnie.
 - Zawsze `git pull` przed edycją (użytkownik pracuje w kilku oknach).
 - Każde wypchnięcie: podbij wersję w `sw.js` (`discgolf-vN`) i w
-  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v280**.
+  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v281**.
 - „Co nowego” (`const CHG=[...]`): własne, krótkie zdania, bez procentów. Nie wpisuj tam
   rzeczy, o które użytkownik prosił, by ich nie ogłaszać (np. ukryty panel 6666, teksty NPC).
 - Eksperymenty / duże zmiany grafiki → najpierw plik TESTOWY (np. `discgolf_TEST_x.html`)

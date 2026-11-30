@@ -1,7 +1,7 @@
 import sys,os,time
 # G28: Nowe Międzybłocie w Top 5 i w karierze; kariera – co tydzień losowe pole; Świetlista noc jako zwykłe pole na końcu, rekordy od nowa
 f=sys.argv[1];s=open(f,encoding='utf8').read()
-NOC_END=int(time.time()*1000)  # koniec eventu = chwila wydania
+NOC_END=1795999562163  # koniec eventu = wydanie v280 (30.11.2026 01:46)
 R=[("{zlotow:'Złotów',z22:'Złotów 22',miedzy:'Międzybłocie',lubon:'Luboń',wrc:'WRC Street'}",
     "{zlotow:'Złotów',z22:'Złotów 22',miedzy:'Międzybłocie',lubon:'Luboń',wrc:'WRC Street',mznew:'Nowe Międzybłocie'}"),
    ("(EVS[n].c=='z22'?'Złotów 22 · 22 dołki':EVS[n].c=='lubon'?'Luboń · 18 dołków':EVS[n].c=='miedzy'?'Międzybłocie · 18 dołków':'Złotów · 12 dołków')","__evSub(EVS[n].c)"),
@@ -20,7 +20,7 @@ js="""<script>/* G28: koniec eventu Świetlista noc – zwykłe pole na końcu l
  window.NOC_END=Math.min(window.NOC_END||Infinity,%d);window.NOC_R0=window.NOC_END;
  if(Date.now()>=window.NOC_END){
   try{if(!SV.nocRst){SV.nocRst=1;if(SV.stats){delete SV.stats.noc;delete SV.stats.noc_w}if(SV.ghost){for(const k in SV.ghost)if(/^noc/.test(k))delete SV.ghost[k]}persist()}}catch(e){}
-  const i=CARDS.findIndex(c=>c.k=='noc');if(i>=0){const c=CARDS.splice(i,1)[0];delete c.ev;c.n='🌙 Świetlista noc';c.d='Złotów nocą · dyski LED · ognisko';CARDS.push(c)}
+  const i=CARDS.findIndex(c=>c.k=='noc');if(i>=0){const c=CARDS.splice(i,1)[0];delete c.ev;c.n='🌙 Świetlista noc';c.d='Złotów nocą · dyski LED · ognisko';const mi=CARDS.findIndex(x=>x.k=='moje');if(mi>=0)CARDS.splice(mi,0,c);else CARDS.push(c)}
   const fx=()=>{try{const el=$('cards');if(!el)return;const B=[...el.querySelectorAll('.ccard')];B.forEach((b,j)=>{const c=CARDS[+b.dataset.ci];if(!c)return;b.classList.remove('wide');const em=b.querySelector('.th em');if(em)em.textContent='POLE '+(j+1)+'/'+B.length})}catch(e){}};
   const _rc=renderCards;renderCards=function(){const r=_rc.apply(this,arguments);fx();return r};try{renderCards()}catch(e){}
   try{if(layout=='noc'&&$('menu').style.display!='none'){}}catch(e){}
