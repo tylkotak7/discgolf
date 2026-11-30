@@ -12,9 +12,12 @@ Plik dla Claude'a w nowym oknie. Przeczytaj w całości przed pracą.
   Mapki w localStorage `dg_mymaps` [{id,name,au,hs:[{t,b,c,m,par,fw,las,tr:[[x,y,r,typ]],rd:[{p,w}],rv:[{p,w}],pd:[[cx,cy,rx,ry]]}]}] we współrzędnych świata 360×560.
   Dołek do gry buduje `mkE()` (jak mk(), bez obracania; M = metry / odległość tee–kosz; staw/rzeka → h.water; las → forest fill, polana → h.noF).
   Rundy na mapkach nie zapisują Top 5/ducha/online (finish przywraca dg_top*). Monety za rundę nadal wpadają (do decyzji).
-- **NASTĘPNY KROK – edytor etap 2**: udostępnianie mapek innym (Firestore, np. kolekcja `mapy`), lista „Mapki graczy”
-  (najnowsze / najlepiej oceniane / najczęściej grane), oceny 1–5 ★ po rundzie, Top 5 każdej mapki online, licznik zagrań,
-  autor musi raz przejść mapkę przed publikacją. Do rozważenia: limit monet na mapkach graczy.
+- v282: **Edytor etap 2 – Mapki graczy** (test_edit.js): zakładki Moje / Mapki graczy. Udostępnić można dopiero po przejściu całej mapki
+  (m.ok = sig(m)); m.pub = id dokumentu, m.psg = sig wysłanej wersji. Firestore: `mapy` (doc 'mp-<uid>-<id>': kind:'map', hs jako JSON-string,
+  n, par, len, au, uid, pl zagrania, rs/rn oceny, c0, sg) i `mapy_sc` (kind:'msc', map, n, s, t, at). Jeśli reguły odrzucą te kolekcje,
+  fallback do `kariera` z polem kind. Oceny 1×/mapkę (localStorage dg_mrated). Top 5 mapki: najlepszy wynik na nick.
+  Poprawka: pamięć dołków (IndexedDB dg_maps) pomija layout 'moje' (g28patch.py), bo klucz był layout|nr dołka.
+- Do decyzji: monety za rundy na mapkach graczy (teraz wpadają normalnie).
 
 ## 🔄 STAN NA 29.11.2026 (v276) – PRZECZYTAJ NAJPIERW
 Ta sekcja jest aktualna; niżej są starsze notatki (część opisów, np. „jeden plik z blokami PNNN”, jest już nieaktualna).
@@ -97,7 +100,7 @@ Playwright + Chromium; skrypty robiłem w /home/claude/t (sw.py – zrzut dołka
 - Odpowiadaj po polsku, krótko i konkretnie.
 - Zawsze `git pull` przed edycją (użytkownik pracuje w kilku oknach).
 - Każde wypchnięcie: podbij wersję w `sw.js` (`discgolf-vN`) i w
-  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v281**.
+  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v282**.
 - „Co nowego” (`const CHG=[...]`): własne, krótkie zdania, bez procentów. Nie wpisuj tam
   rzeczy, o które użytkownik prosił, by ich nie ogłaszać (np. ukryty panel 6666, teksty NPC).
 - Eksperymenty / duże zmiany grafiki → najpierw plik TESTOWY (np. `discgolf_TEST_x.html`)
