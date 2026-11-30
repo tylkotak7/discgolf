@@ -2,7 +2,7 @@
 import os
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 s=open(os.path.join(R,'index.html'),encoding='utf-8').read()
-p=open(os.path.join(R,'tools/patches/test_gpt.js'),encoding='utf-8').read()+'\n</script>\n<script>\n'+open(os.path.join(R,'tools/patches/test_gpt_avatar.js'),encoding='utf-8').read()+'\n</script>\n<script>\n'+open(os.path.join(R,'tools/patches/test_gpt_putt.js'),encoding='utf-8').read()+'\n</script>\n<script>\n'+open(os.path.join(R,'tools/patches/test_gpt_life.js'),encoding='utf-8').read()+'\n</script>\n<script>\n'+open(os.path.join(R,'tools/patches/test_gpt_menu.js'),encoding='utf-8').read()+'\n</script>\n<script>\n'+open(os.path.join(R,'tools/patches/test_gpt_res.js'),encoding='utf-8').read()
+p=open(os.path.join(R,'tools/patches/test_gpt.js'),encoding='utf-8').read()+'\n</script>\n<script>\n'+open(os.path.join(R,'tools/patches/test_gpt_avatar.js'),encoding='utf-8').read()+'\n</script>\n<script>\n'+open(os.path.join(R,'tools/patches/test_gpt_putt.js'),encoding='utf-8').read()+'\n</script>\n<script>\n'+open(os.path.join(R,'tools/patches/test_gpt_life.js'),encoding='utf-8').read()+'\n</script>\n<script>\n'+open(os.path.join(R,'tools/patches/test_gpt_menu.js'),encoding='utf-8').read()+'\n</script>\n<script>\n'+open(os.path.join(R,'tools/patches/test_gpt_res.js'),encoding='utf-8').read()+'\n</script>\n<script>\n'+open(os.path.join(R,'tools/patches/test_edit.js'),encoding='utf-8').read()
 j=s.find('<script>window.__GPT_REL=1</script>')
 if j>=0:
     k=s.rfind('</body>')
