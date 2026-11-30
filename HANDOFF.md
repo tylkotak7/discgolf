@@ -5,6 +5,8 @@ Plik dla Claude'a w nowym oknie. Przeczytaj w całości przed pracą.
 ## 🔄 STAN NA 29.11.2026 (v276) – PRZECZYTAJ NAJPIERW
 Ta sekcja jest aktualna; niżej są starsze notatki (część opisów, np. „jeden plik z blokami PNNN”, jest już nieaktualna).
 
+### v278 (30.11.2026): Nowe Międzybłocie 18 dołków (par 63), roller, Tap in, animacja w Bagu.
+
 ### v277 (30.11.2026) – Nowe Międzybłocie w grze
 - Łatka `g27patch.py` (ostatnia w PY): wstrzykuje test_gpt*.js z `window.__GPT_REL=1`. W trybie wydania osobne pole `layout='mznew'` „Nowe Międzybłocie” (karta po Międzybłociu, miniatura gpt/miedza.webp), rekordy `dg_topmn`, ranking `sc_mznew`, statystyki CN2.mznew. Stare Międzybłocie (MZ, 18 dołków) bez zmian. Postać 3D, putt z paskiem (Przygotuj→PUTT), menu Postać (kolor koszulki, numer), chorągiewka, mniejszy dysk działają na wszystkich polach.
 - Wersja testowa dalej: `python3 tools/make_test_gpt.py` → discgolf_TEST_gpt.html (pole 'gpt', bez rekordów).
@@ -81,7 +83,7 @@ Playwright + Chromium; skrypty robiłem w /home/claude/t (sw.py – zrzut dołka
 - Odpowiadaj po polsku, krótko i konkretnie.
 - Zawsze `git pull` przed edycją (użytkownik pracuje w kilku oknach).
 - Każde wypchnięcie: podbij wersję w `sw.js` (`discgolf-vN`) i w
-  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v277**.
+  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v278**.
 - „Co nowego” (`const CHG=[...]`): własne, krótkie zdania, bez procentów. Nie wpisuj tam
   rzeczy, o które użytkownik prosił, by ich nie ogłaszać (np. ukryty panel 6666, teksty NPC).
 - Eksperymenty / duże zmiany grafiki → najpierw plik TESTOWY (np. `discgolf_TEST_x.html`)
