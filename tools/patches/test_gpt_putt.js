@@ -14,13 +14,21 @@
  el.innerHTML='<div class="pth"><span>🎯 Putt <span id="ptd"></span></span><small id="pts">zatrzymaj na zielonym</small></div><div class="ptt"><i id="ptz"></i><i id="ptc"></i><i id="ptn"></i></div>';
  document.body.appendChild(el);const btn=document.createElement('button');btn.id='ptb';btn.textContent='PUTT';document.body.appendChild(btn);
  const $$=id=>document.getElementById(id);
- let armed=0,armT=0,prevDi=null,key='',zc=.5,zw=.2,per=1.2,t0=performance.now(),busy=0,raf=0;
+ let PMOD='',armed=0,armT=0,prevDi=null,key='',zc=.5,zw=.2,per=1.2,t0=performance.now(),busy=0,raf=0;
  const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
  const dist=()=>{try{return dm(lie)}catch(e){return 99}};
  function can(){try{return playing&&!done&&!disc&&!drag&&next===0&&holes&&holes[hi]&&!busy&&$('menu').style.display=='none'&&$('end').style.display!='flex'&&!(typeof GRP!='undefined'&&GRP.length)}catch(e){return false}}
- function setup(d){const f=cl((d-MIN)/(MAX-MIN),0,1);zw=Math.min(.17,.30-.24*f)*.95;per=(1.5-.9*f)/1.05;zc=zw/2+.05+Math.random()*(.9-zw);t0=performance.now();
+ function windNow(){try{const b=document.querySelector('#wind b');const v=b?parseFloat(b.textContent.replace(',','.')):NaN;if(isFinite(v))return v;return typeof ws=='number'?ws:0}catch(e){return 0}}
+ function blocked(){try{const h=holes[hi],ax=lie.x,ay=lie.y,bx=h.b[0],by=h.b[1],vx=bx-ax,vy=by-ay,l2=vx*vx+vy*vy||1;const T=[];
+   if(h.g3trees)for(const t of h.g3trees)T.push([t.x*W/41,t.y*H/70,Math.max(1.5,(t.trR||.35)*W/41*1.2),t.rx*W/41*.8]);
+   for(const t of h.trees||[])T.push([t[0],t[1],2,t[2]*.8]);
+   for(const[x,y,rt,rc]of T){const f=((x-ax)*vx+(y-ay)*vy)/l2;if(f<.12||f>.9)continue;const dd=Math.hypot(ax+vx*f-x,ay+vy*f-y);if(dd<Math.max(rt+1.2,rc*.55))return true}return false}catch(e){return false}}
+ function setup(d){const f=cl((d-MIN)/(MAX-MIN),0,1),wv=windNow(),ob=blocked();
+  const wf=cl(1-Math.max(0,wv-.8)*.075,.62,1),of=ob?.72:1;
+  zw=Math.min(.17,.30-.24*f)*.95*.9*wf*of;per=(1.5-.9*f)/1.05/1.1;
+  PMOD=(wf<.97?' · 💨 wiatr':'')+(ob?' · 🌳 przeszkoda':'');zc=zw/2+.05+Math.random()*(.9-zw);t0=performance.now();
   armed=0;armT=0;{const n=$$('ptn');n.style.animation='none';setN(0)}btn.textContent='PRZYGOTUJ';btn.classList.remove('arm');
-  $$('ptz').style.left=((zc-zw/2)*100)+'%';$$('ptz').style.width=(zw*100)+'%';$$('ptc').style.left=(zc*100)+'%';$$('ptd').textContent=d.toFixed(1).replace('.',',')+' m'}
+  $$('ptz').style.left=((zc-zw/2)*100)+'%';$$('ptz').style.width=(zw*100)+'%';$$('ptc').style.left=(zc*100)+'%';$$('ptd').textContent=d.toFixed(1).replace('.',',')+' m'+PMOD}
  function arm(){const n=$$('ptn'),tr=n.parentNode;TW=tr.clientWidth||TW;n.style.setProperty('--tw',TW+'px');n.style.animation='none';void n.offsetWidth;n.style.animation='ptmv '+per+'s linear infinite alternate';t0=performance.now();armed=1;armT=t0;btn.textContent='PUTT';btn.classList.add('arm')}
  let TW=0;const setN=v=>{const tr=$$('ptn').parentNode;TW=tr.clientWidth||TW;$$('ptn').style.transform='translate3d('+(v*TW)+'px,0,0)'};
  const val=now=>{if(!armed)return 0;const c=((now-t0)/1000/per)%2;return 1-Math.abs(1-c)};
