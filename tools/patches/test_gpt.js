@@ -268,7 +268,8 @@ function g3body(_st){const d=disc,h=holes[hi];
   if(z<=0||F.k>180){F.done=1;d.v=F.tr?Math.max(.5*K*1.01,F.hv*.5):.5*K*1.005;d.v0=Math.max(d.v0,d.v*1.01)}return}
  if(!d||!h||!h.g3||d.g3drop||d.tom)return _st.apply(this,arguments);
  const a=toU(d.x,d.y,altNow(d)*ZK);_st.apply(this,arguments);if(disc!==d)return;
- if(d.v<.02*KSf()&&!d.rol)return;const bU=toU(d.x,d.y,altNow(d)*ZK);courseTrees=h.g3trees;const hit=firstTreeHit(a,bU);if(!hit)return;
+ if(d.v<.02*KSf()&&!d.rol)return;const bU=toU(d.x,d.y,altNow(d)*ZK);if(!d.__ign){const s0=d.__s0||a;d.__ign=new Set(h.g3trees.filter(t=>Math.hypot(s0.x-(t.x+(t.lean||0)),(s0.y-t.y)*1.6)<t.rx*1.15+.9))}/* 07.12: drzewo, w którym leży dysk, nie blokuje wyrzutu */
+ courseTrees=d.__ign.size?h.g3trees.filter(t=>!d.__ign.has(t)):h.g3trees;const hit=firstTreeHit(a,bU);if(!hit)return;
  const K=KSf(),[hx,hy]=fromU(hit.hit);
  const t=hit.tree,sp=d.v/K;
  const rol=d.rol&&!d.rol.done;if(rol){d.rol.done=true;d.rol.alt=0}
