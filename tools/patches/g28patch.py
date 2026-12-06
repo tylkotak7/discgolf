@@ -2,8 +2,9 @@ import sys,os,time
 # G28: Nowe Międzybłocie w Top 5 i w karierze; kariera – co tydzień losowe pole; Świetlista noc jako zwykłe pole na końcu, rekordy od nowa
 f=sys.argv[1];s=open(f,encoding='utf8').read()
 NOC_END=1795999562163  # koniec eventu = wydanie v280 (30.11.2026 01:46)
-R=[("{zlotow:'Złotów',z22:'Złotów 22',miedzy:'Międzybłocie',lubon:'Luboń',wrc:'WRC Street'}",
-    "{zlotow:'Złotów klasyczny',z22:'Złotów 22',miedzy:'Międzybłocie',lubon:'Luboń klasyczny',wrc:'WRC Street',mznew:'Nowe Międzybłocie',lbnew:'Luboń',zlnew:'Złotów'}"),
+R=[("const ARCH_T=Date.now()>=Date.UTC(2026,10,26,4)?Date.UTC(2026,10,26,4):Date.UTC(2026,10,17,7,40,0);","const ARCH_T=Date.now()>=Date.UTC(2026,11,6,23,45)?Date.UTC(2026,11,6,23,45):Date.UTC(2026,10,26,4);"),
+   ("{zlotow:'Złotów',z22:'Złotów 22',miedzy:'Międzybłocie',lubon:'Luboń',wrc:'WRC Street'}",
+    "{zlotow:'Złotów klasyczny',z22:'Złotów 22',miedzy:'Międzybłocie',lubon:'Luboń klasyczny',wrc:'WRC Street',mznew:'Międzybłocie',lbnew:'Luboń',zlnew:'Złotów'}"),
    ("(EVS[n].c=='z22'?'Złotów 22 · 22 dołki':EVS[n].c=='lubon'?'Luboń · 18 dołków':EVS[n].c=='miedzy'?'Międzybłocie · 18 dołków':'Złotów · 12 dołków')","__evSub(EVS[n].c)"),
    ("(ev.c=='miedzy'?'Międzybłocie · 18 dołków':'Złotów · 12 dołków')","__evSub(ev.c)"),
    ("T[0]=='noc'?e=>tOf(e)>=(window.NOC_T0||0):isNew","T[0]=='noc'?e=>tOf(e)>=(window.NOC_R0||window.NOC_T0||0):isNew"),
@@ -18,6 +19,8 @@ i=s.find('<script>');assert i>0
 s=s[:i]+"<script>window.__evSub=function(c){try{const cc=CARDS.find(x=>x.k==c),H=cc&&cc.hl&&cc.hl(),n=H?H.length:12,nm=cc?String(cc.n).replace(/^[^A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]+/,''):'Złotów';return nm+' · '+n+' '+(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'dołki':'dołków')}catch(e){return 'Złotów · 12 dołków'}};</script>\n"+s[i:]
 js="""<script>/* G28: koniec eventu Świetlista noc – zwykłe pole na końcu listy, rekordy od nowa; kariera: losowe pole co tydzień */
 (function(){try{
+ /* 07.12: reset rekordów – nowy sezon rankingu (starsze wyniki w Archiwum) */
+ try{const R0=Date.UTC(2026,11,6,23,45);window.ARCH_T=Math.max(window.ARCH_T||0,R0);if(!localStorage.getItem('dg_rst1207')){localStorage.setItem('dg_rst1207','1');['dg_topzn','dg_toplbn','dg_topmn','dg_topz','dg_topl','dg_topm','dg_topz22','dg_topwrc','dg_topn'].forEach(k=>{try{const v=localStorage.getItem(k);if(v)localStorage.setItem(k+'_arch1207',v);localStorage.removeItem(k)}catch(e){}})}}catch(e){}
  /* 30.11: stare Międzybłocie usunięte – Nowe MB na jego miejscu */
  try{const mi=CARDS.findIndex(c=>c.k=='miedzy');if(mi>=0){const zi=CARDS.findIndex(c=>c.k=='mznew');if(zi>=0){const z=CARDS.splice(zi,1)[0];CARDS.splice(CARDS.findIndex(c=>c.k=='miedzy'),1,z)}else CARDS.splice(mi,1)}
   if(typeof layout!='undefined'&&layout=='miedzy')selLayout('mznew');renderCards()}catch(e){}
