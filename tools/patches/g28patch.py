@@ -3,14 +3,14 @@ import sys,os,time
 f=sys.argv[1];s=open(f,encoding='utf8').read()
 NOC_END=1795999562163  # koniec eventu = wydanie v280 (30.11.2026 01:46)
 R=[("{zlotow:'Złotów',z22:'Złotów 22',miedzy:'Międzybłocie',lubon:'Luboń',wrc:'WRC Street'}",
-    "{zlotow:'Złotów',z22:'Złotów 22',miedzy:'Międzybłocie',lubon:'Luboń klasyczny',wrc:'WRC Street',mznew:'Nowe Międzybłocie',lbnew:'Luboń'}"),
+    "{zlotow:'Złotów klasyczny',z22:'Złotów 22',miedzy:'Międzybłocie',lubon:'Luboń klasyczny',wrc:'WRC Street',mznew:'Nowe Międzybłocie',lbnew:'Luboń',zlnew:'Złotów'}"),
    ("(EVS[n].c=='z22'?'Złotów 22 · 22 dołki':EVS[n].c=='lubon'?'Luboń · 18 dołków':EVS[n].c=='miedzy'?'Międzybłocie · 18 dołków':'Złotów · 12 dołków')","__evSub(EVS[n].c)"),
    ("(ev.c=='miedzy'?'Międzybłocie · 18 dołków':'Złotów · 12 dołków')","__evSub(ev.c)"),
    ("T[0]=='noc'?e=>tOf(e)>=(window.NOC_T0||0):isNew","T[0]=='noc'?e=>tOf(e)>=(window.NOC_R0||window.NOC_T0||0):isNew"),
    ("layout=='noc'?e=>tOf(e)>=(window.NOC_T0||0):isNew","layout=='noc'?e=>tOf(e)>=(window.NOC_R0||window.NOC_T0||0):isNew"),
    ("const key=(h,wn)=>{const i=idx(h);if(i<0)return null;","const key=(h,wn)=>{const i=idx(h);if(i<0||(h&&h.ed)||layout=='moje')return null;"),
-   ("['miedzy','🌲 Międzybłocie','dg_topm'],['lubon','🌳 Luboń','dg_topl'],['noc','🌙 Świetlista noc','dg_topn'],['wrc','🏙️ WRC Street','dg_topwrc']]",
-    "['lbnew','🌳 Luboń','dg_toplbn'],['mznew','🌳 Nowe Międzybłocie','dg_topmn'],['wrc','🏙️ WRC Street','dg_topwrc'],['noc','🌙 Świetlista noc','dg_topn']]")]
+   ("const LS=[['zlotow','⛳ Złotów 12','dg_topz'],['z22','🧪 Złotów 22','dg_topz22'],['miedzy','🌲 Międzybłocie','dg_topm'],['lubon','🌳 Luboń','dg_topl'],['noc','🌙 Świetlista noc','dg_topn'],['wrc','🏙️ WRC Street','dg_topwrc']]",
+    "const LS=[['zlnew','🌲 Złotów','dg_topzn'],['lbnew','🌳 Luboń','dg_toplbn'],['mznew','🌳 Międzybłocie','dg_topmn']]")]
 for a,b in R:
   n=s.count(a);assert n==1,(n,a[:60]);s=s.replace(a,b)
 # helper must exist before first use (career view renders late, but define early to be safe)
@@ -31,7 +31,7 @@ js="""<script>/* G28: koniec eventu Świetlista noc – zwykłe pole na końcu l
  }
  /* kariera: od 03.12 – tydzień 3 Nowe Międzybłocie, potem co tydzień losowe pole */
  const W=wkNow();if(W>=3){
-  const POOL=['zlotow','z22','lbnew','wrc','mznew'].filter(k=>CARDS.some(c=>c.k==k));
+  const POOL=['zlnew','z22','lbnew','wrc','mznew'].filter(k=>CARDS.some(c=>c.k==k));
   const rnd=n=>{let x=(n*2654435761+12345)>>>0;x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296};
   const pick=w=>{if(w<=3)return 'mznew';let p=pick.c[w];if(p)return p;const prev=w>3?pick(w-1):null;const L=POOL.filter(k=>k!=prev);p=L[Math.floor(rnd(w*7+1)*L.length)]||'zlotow';pick.c[w]=p;return p};pick.c={};
   const c=pick(W),cc=CARDS.find(x=>x.k==c),nm=cc?String(cc.n).replace(/^[^A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]+/,''):'Złotów';

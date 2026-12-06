@@ -8,9 +8,11 @@ o="$('cards').querySelectorAll('.ccard').forEach((b,i)=>b.classList.toggle('on',
 assert s.count(o)==1;s=s.replace(o,"$('cards').querySelectorAll('.ccard').forEach((b,i)=>b.classList.toggle('on',(CARDS[b.dataset.ci==null?-1:+b.dataset.ci]||{}).k==k));")
 o2="$('cdots').querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',CARDS[i].k==k))"
 if s.count(o2)==1:s=s.replace(o2,"$('cdots').querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',(CARDS[i]||{}).k==k))")
+o3="'<b>👥 Dojedź zioma!</b>"
+s=s.replace('<b>👥 Dojedź zioma!</b>','<b>👥 Graj online</b>')
 js="""<script>/* G30: główne pola + kafelek Bonus */
 (function(){try{
- const MAIN=['zlotow','lbnew','mznew'],BON=['lubon','z22','wrc','noc','moje'];
+ const MAIN=['zlnew','lbnew','mznew'],BON=['zlotow','lubon','z22','wrc','noc','moje'];
  const ord=k=>{const i=MAIN.indexOf(k);if(i>=0)return i;const j=BON.indexOf(k);return j>=0?100+j:60};
  CARDS.forEach(c=>{if(BON.includes(c.k))c.bonus=1});
  const keep=CARDS.slice();CARDS.sort((a,b)=>ord(a.k)-ord(b.k)||keep.indexOf(a)-keep.indexOf(b));
@@ -50,7 +52,10 @@ js="""<script>/* G30: główne pola + kafelek Bonus */
   t.querySelector('.ds').textContent=sel?'wybrane: '+sel.n:'więcej pól i edytor map';t.querySelector('.mm span').textContent=BON.filter(k=>k!='moje').length+' pola · 🛠 edytor'}catch(e){console.warn('G30 fx',e)}};
  const _rc=renderCards;renderCards=function(){const r=_rc.apply(this,arguments);fx();return r};try{renderCards()}catch(e){}
  setInterval(()=>{try{const box=$('cards');if(box&&!box.querySelector('.bontile'))fx()}catch(e){}},1500);
+ try{if(layout=='zlotow'&&!localStorage.getItem('dg_zlsw')){localStorage.setItem('dg_zlsw','1');selLayout('zlnew');renderCards()}}catch(e){}
  try{if(layout=='lubon'&&!localStorage.getItem('dg_lbsw')){localStorage.setItem('dg_lbsw','1');selLayout('lbnew');renderCards()}}catch(e){}
+/* Twój bag w menu głównym tylko gdy nie wybrano jeszcze firmy */
+ setInterval(()=>{try{const b=$('bchip');if(b)b.style.display=(typeof SV!='undefined'&&SV.brand)?'none':''}catch(e){}},700);
 }catch(e){console.warn('G30',e)}})();</script>
 """
 i=s.rfind('</body>');assert i>0;s=s[:i]+js+s[i:]
