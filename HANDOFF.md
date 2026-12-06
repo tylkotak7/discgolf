@@ -24,6 +24,11 @@ Plik dla Claude'a w nowym oknie. Przeczytaj w całości przed pracą.
   dołki 1–5 = Luboń 1–5 (te same długości). Drzewa: ręczne `solo` [pieńX,pieńY,koronaX,koronaY,rx,ry] + `DET` = korony lasu
   wykryte z obrazka (skrypt /home/claude/t/treedet2.py: tekstura std>15 ∩ wielokąty `woods`, upakowanie kół na distance transform).
   Rundy bez rekordów. Następne: obrazki Lubonia 6–18 od użytkownika → potem pełne pole jak Nowe MB.
+- v287 (06.12): g30patch.py – menu: 4 główne pola (zlotow, mznew, lubon, lbnew), potem Moje mapki (EDYTOR), bonus: z22, wrc, noc (c.bonus, etykieta „🎁 BONUS n”).
+  test_gpt_amb.js: promienie słońca + kurz (nakładka #sunfx, mix-blend screen), liście z trafionych drzew zostają na trawie (własny PRNG – nie ruszać Math.random przy starcie, test fizyki ma ziarno!).
+  applyFit: min. wysokość drzewa max(6 m, 1+3·rxi/K) – dysk leci 4–5 m. Putt: wiatr i drzewo na linii zwężają zielone, ogólnie −10%/+10% szybciej, tolerancja +4 px, lag max 120 ms.
+  test.py: czeka aż dysk stanie (wait_for_function !disc) zamiast 9 s.
+- Czekamy na obrazki z ChatGPT: Luboń 6–18 i Złotów 1–12 (paczki wysłane 06.12), potem Nowy Złotów jak Nowy Luboń.
 - Do decyzji: monety za rundy na mapkach graczy (teraz wpadają normalnie).
 
 ## 🔄 STAN NA 29.11.2026 (v276) – PRZECZYTAJ NAJPIERW
@@ -107,7 +112,7 @@ Playwright + Chromium; skrypty robiłem w /home/claude/t (sw.py – zrzut dołka
 - Odpowiadaj po polsku, krótko i konkretnie.
 - Zawsze `git pull` przed edycją (użytkownik pracuje w kilku oknach).
 - Każde wypchnięcie: podbij wersję w `sw.js` (`discgolf-vN`) i w
-  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v286**.
+  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v287**.
 - „Co nowego” (`const CHG=[...]`): własne, krótkie zdania, bez procentów. Nie wpisuj tam
   rzeczy, o które użytkownik prosił, by ich nie ogłaszać (np. ukryty panel 6666, teksty NPC).
 - Eksperymenty / duże zmiany grafiki → najpierw plik TESTOWY (np. `discgolf_TEST_x.html`)

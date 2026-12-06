@@ -40,8 +40,10 @@ async def main():
     print('4. Fizyka rzutu');ctx,pg,errs=await page(b)
     await pg.evaluate("()=>{season='summer';selLayout('zlotow');document.getElementById('menu').style.display='none';playing=true;fitScreen();start();hi=0;load()}");await pg.wait_for_timeout(1500)
     await pg.wait_for_function("()=>$('ld').style.display=='none'&&!bgBusy&&!window.__ensBusy",timeout=60000);await pg.wait_for_timeout(1500)
-    await pg.evaluate("()=>{try{wind.s=0;wind.v=0}catch(e){};const D=discs[di];const v0=1*D.v*KSf()*SLK();throws++;disc={x:lie.x,y:lie.y,a:0,v:v0,v0,D,h:1,trail:[]};window.__L0={x:lie.x,y:lie.y}}")
-    await pg.wait_for_timeout(9000)
+    await pg.evaluate("()=>{try{wind.s=0;wind.v=0}catch(e){};try{ws=0}catch(e){};const D=discs[di];const v0=1*D.v*KSf()*SLK();throws++;disc={x:lie.x,y:lie.y,a:0,v:v0,v0,D,h:1,trail:[]};window.__L0={x:lie.x,y:lie.y}}")
+    try:
+      await pg.wait_for_function("()=>!disc",timeout=30000)
+    except Exception: pass
     d=await pg.evaluate("()=>disc?-1:Math.round(Math.hypot(lie.x-__L0.x,lie.y-__L0.y))")
     chk(360<=d<=440,f'ten sam rzut co zawsze: {d} j. (wzorzec 403)')
     print('5. Okno pokoju online')

@@ -1,5 +1,6 @@
 /* Klimat: promienie słońca i kurz w świetle (nakładka ekranowa) + liście spadające z trafionych drzew, które zostają na trawie */
 (function(){try{
+let _rs=12345;const R1=()=>{_rs=(_rs*48271)%2147483647;return _rs/2147483647};/* własny generator – nie zmienia losowań gry */
 const low=()=>{try{return typeof GFXLOW=='function'&&GFXLOW()}catch(e){return false}};
 const live=()=>{try{return playing&&$('menu').style.display=='none'}catch(e){return false}};
 const sunny=()=>{try{return layout!='noc'&&!(window.__rain||document.body.classList.contains('rain'))}catch(e){return true}};
@@ -7,7 +8,7 @@ const sunny=()=>{try{return layout!='noc'&&!(window.__rain||document.body.classL
 /* ---------- liście ---------- */
 const FALL=[],LIE=[];let LH=null;
 const PAL=()=>season=='autumn'?['#e0892c','#c9541f','#e8b33a','#a8461c','#d9a03a']:['#5f9e3a','#7cbf4a','#3f7f2d','#9ccf5a','#c9b23a'];
-function spawn(x,y,n,hi0){if(low()||season=='winter')return;const P=PAL();for(let i=0;i<n;i++){const a=Math.random()*6.283,v=.15+Math.random()*.7;
+function spawn(x,y,n,hi0){if(low()||season=='winter')return;const P=PAL();for(let i=0;i<n;i++){const a=R1()*6.283,v=.15+R1()*.7;
  FALL.push({x:x+(Math.random()-.5)*10,y:y+(Math.random()-.5)*6,z:(hi0||14)+Math.random()*10,vx:Math.cos(a)*v,vy:Math.sin(a)*v*.5,vz:.1+Math.random()*.4,rot:Math.random()*6.3,vr:(Math.random()-.5)*.22,ph:Math.random()*6,c:P[i%P.length],s:.85+Math.random()*.5})}}
 try{const _b=burst;burst=function(x,y,k){try{if(k=='leaf'&&!(window.__nearBld&&window.__nearBld(x,y)))spawn(x,y,10)}catch(e){}return _b.apply(this,arguments)}}catch(e){}
 try{const _p=pill;pill=function(t){try{const s=String(t);if(disc&&holes[hi]&&holes[hi].g3&&/^🍃|^🌲/.test(s))spawn(disc.x,disc.y,/^🍃/.test(s)?13:5,/^🍃/.test(s)?16:8)}catch(e){}return _p.apply(this,arguments)}}catch(e){}
@@ -37,7 +38,7 @@ let BEAM=null;function beam(){if(BEAM)return BEAM;const b=document.createElement
  x.globalCompositeOperation='destination-in';const gy=x.createLinearGradient(0,0,0,256);gy.addColorStop(0,'rgba(0,0,0,1)');gy.addColorStop(.55,'rgba(0,0,0,.55)');gy.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gy;x.fillRect(0,0,64,256);BEAM=b;return b}
 const BEAMS=[{x:.02,w:.24,a:.36,sp:.13,ph:0},{x:.30,w:.12,a:.26,sp:.19,ph:2},{x:.46,w:.30,a:.30,sp:.09,ph:4},{x:.74,w:.16,a:.22,sp:.16,ph:1}];
 const ANG=-.42;/* słońce z lewej góry – jak cienie na obrazkach */
-const MOTES=[];for(let i=0;i<70;i++)MOTES.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.6,vx:(Math.random()-.5)*.00025,vy:(Math.random()-.5)*.0002,ph:Math.random()*6.3,tw:.6+Math.random()*1.6});
+const MOTES=[];for(let i=0;i<70;i++)MOTES.push({x:R1(),y:R1(),r:.6+R1()*1.6,vx:(R1()-.5)*.00025,vy:(R1()-.5)*.0002,ph:R1()*6.3,tw:.6+R1()*1.6});
 function beamGlow(nx,ny){let s=0;const c=Math.cos(ANG),sn=Math.sin(ANG);for(const b of BEAMS){const bx=b.x+.5*b.w;const dx=(nx-bx)-ny*Math.tan(-ANG);const d=Math.abs(dx*c)/(b.w*.5);if(d<1)s=Math.max(s,(1-d)*(1-ny*.7))}return s}
 let last=0;
 function frame(ts){requestAnimationFrame(frame);if(ts-last<33)return;last=ts;
