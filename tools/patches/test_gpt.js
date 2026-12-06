@@ -270,6 +270,7 @@ function g3body(_st){const d=disc,h=holes[hi];
  const a=toU(d.x,d.y,altNow(d)*ZK);_st.apply(this,arguments);if(disc!==d)return;
  if(d.v<.02*KSf()&&!d.rol)return;const bU=toU(d.x,d.y,altNow(d)*ZK);if(!d.__ign){const s0=d.__s0||a;d.__ign=new Set(h.g3trees.filter(t=>Math.hypot(s0.x-(t.x+(t.lean||0)),(s0.y-t.y)*1.6)<t.rx*1.15+.9))}/* 07.12: drzewo, w którym leży dysk, nie blokuje wyrzutu */
  courseTrees=d.__ign.size?h.g3trees.filter(t=>!d.__ign.has(t)):h.g3trees;const hit=firstTreeHit(a,bU);if(!hit)return;
+ if(hit.kind!=='trunk'&&!(d.rol&&!d.rol.done)&&Math.random()<.1){/* 07.12: 10% szans – dysk przelatuje przez gałęzie */d.__ign.add(hit.tree);d.v*=.85;try{window.__cause='🍃 przeleciał przez gałęzie';pill('🍃 Przeleciał przez gałęzie!');snd('crown');shake(hit.tree,d,d.v/KSf(),'crown')}catch(e){}return}
  const K=KSf(),[hx,hy]=fromU(hit.hit);
  const t=hit.tree,sp=d.v/K;
  const rol=d.rol&&!d.rol.done;if(rol){d.rol.done=true;d.rol.alt=0}
