@@ -32,7 +32,12 @@ Plik dla Claude'a w nowym oknie. Przeczytaj w całości przed pracą.
   (tee/kosz dopasowane do namalowanych, drzewa z tools/treedet_lubon.py – tekstura minus woda minus ścieżki). Stary Luboń = „Luboń klasyczny” w bonusie.
   g30patch.py: w menu tylko Złotów, Luboń (lbnew), Nowe Międzybłocie + kafelek „🎁 Bonus” (okno: Luboń klasyczny, Złotów 22, WRC, Świetlista noc, Moje mapki/edytor).
   selLayout poprawiony (karty po data-ci). Kto miał wybrany stary Luboń – przełączany raz na nowy (dg_lbsw).
-- Czekamy na obrazki z ChatGPT: Złotów 1–12 (paczki wysłane 06.12), potem Nowy Złotów jak Nowy Luboń.
+- v289/v290 (07.12): Luboń – pień DET na y+min(50,0.9r), filtr hitboxów na trawie; g3body: drzewo z miejsca startu ignorowane (wyrzut), 10% przelot przez koronę.
+  **Nowy Złotów** (test_zlotow.js, layout 'zlnew', nazwa „Złotów”, dg_topzn, gpt/zl1–zl12.webp, woda 8/9); stary = „Złotów klasyczny” w Bonusie.
+  Menu MAIN=[zlnew,lbnew,mznew], Top 5 tylko te 3; „Graj online”; #bchip ukryty gdy wybrana firma; mznew nazwa „Międzybłocie”.
+  Nowy sezon rankingu: ARCH_T=Date.UTC(2026,11,6,23,45), lokalne dg_top* raz kopiowane do *_arch1207 i czyszczone (dg_rst1207).
+  Putt: lag max 45 ms, tolerancja 1 px od 15 m (3 px bliżej).
+- Złotów gotowy – kolejne pola w nowej grafice wg życzenia (paczki wysłane 06.12), potem Nowy Złotów jak Nowy Luboń.
 - Do decyzji: monety za rundy na mapkach graczy (teraz wpadają normalnie).
 
 ## 🔄 STAN NA 29.11.2026 (v276) – PRZECZYTAJ NAJPIERW
@@ -116,7 +121,7 @@ Playwright + Chromium; skrypty robiłem w /home/claude/t (sw.py – zrzut dołka
 - Odpowiadaj po polsku, krótko i konkretnie.
 - Zawsze `git pull` przed edycją (użytkownik pracuje w kilku oknach).
 - Każde wypchnięcie: podbij wersję w `sw.js` (`discgolf-vN`) i w
-  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v289**.
+  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v290**.
 - „Co nowego” (`const CHG=[...]`): własne, krótkie zdania, bez procentów. Nie wpisuj tam
   rzeczy, o które użytkownik prosił, by ich nie ogłaszać (np. ukryty panel 6666, teksty NPC).
 - Eksperymenty / duże zmiany grafiki → najpierw plik TESTOWY (np. `discgolf_TEST_x.html`)
