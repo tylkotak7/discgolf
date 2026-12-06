@@ -7973,8 +7973,10 @@ const alejaTrees=[
 [[forestTrees,.5],[pondTrees,.5],[szosaTrees,.55],[alejaTrees,.5]].forEach(([A,k])=>A.forEach(t=>{const kk=(A===alejaTrees&&t.r<=.131)?.65:k;t.lo*=kk;t.hi*=kk}));
 /* korony dopasowane do obrazka (29.11): idx:[pieńX,pieńY,koronaX,koronaY,promX,promY] w px obrazka 1024x1536 */
 function applyFit(A,F,shrink){const sx=1024/41,sy=1536/70,K=(1.42/.19)/(360/1024);
- A.forEach((t,i)=>{const f=F[i];if(!f){if(shrink){t.rx*=shrink;t.ry*=shrink}return}const[bx,by,cx,cy,rxi,ryi]=f,R=rxi/sx,ryg=R*.55*sy,zc=(by-cy)/K,zh=Math.max(.5,(ryi-ryg)/K),lo=Math.max(.4,zc-zh),hi=zc+zh;
-  Object.assign(t,{x:bx/1024,y:by/1536,rx:R,ry:R*.55,lo,hi,lean:0,species:undefined,cl:[[(cx-bx)/sx/R,0,(zc-lo)/(hi-lo),1,1,zh/(hi-lo)]]})})}
+ A.forEach((t,i)=>{const f=F[i];if(!f){if(shrink){t.rx*=shrink;t.ry*=shrink}return}const[bx,by,cx,cy,rxi,ryi]=f,R=rxi/sx,ryg=R*.55*sy,zc=(by-cy)/K,zh0=Math.max(.5,(ryi-ryg)/K);let lo=Math.max(.4,zc-zh0),hi=zc+zh0,zc2=zc,zh=zh0;
+  /* 06.12: drzewa były za niskie (dysk leci 4–5 m) – minimalna wysokość korony wg jej szerokości */
+  const minH=Math.max(6,1+3*rxi/K);if(hi<minH){lo=Math.min(lo,1.2);hi=minH;zc2=(lo+hi)/2;zh=(hi-lo)/2}
+  Object.assign(t,{x:bx/1024,y:by/1536,rx:R,ry:R*.55,lo,hi,lean:0,species:undefined,cl:[[(cx-bx)/sx/R,0,(zc2-lo)/(hi-lo),1,1,zh/(hi-lo)]]})})}
 applyFit(firstHoleTrees,{0:[468,1165,460,1075,70,65],1:[495,1005,495,930,65,60],2:[425,840,430,700,125,100],3:[525,680,515,560,95,85],4:[575,490,575,390,90,70]});
 applyFit(szosaTrees,{0:[345,125,355,80,45,40],1:[485,175,480,130,50,45],2:[320,205,325,165,35,45],3:[565,280,565,240,35,35],4:[390,345,385,290,50,50],5:[288,415,290,375,40,40],6:[340,450,345,410,35,45],7:[665,140,665,75,70,55],9:[655,258,655,225,30,30],17:[712,460,700,385,70,60],
  26:[440,745,450,600,105,100],27:[532,622,530,555,55,55],28:[582,712,575,660,30,40],29:[590,800,590,760,45,45],30:[490,845,480,790,40,45],31:[512,965,510,925,35,35],32:[545,1055,548,1000,40,40],33:[530,1250,515,1185,45,40],34:[715,1045,715,1000,45,40]},.85);
@@ -8326,10 +8328,10 @@ async function loadGolfer(URL='gpt/golfer.glb'){
   setTimeout(()=>{busy=0},900)}
  $$('ptb').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!can())return;const d=dist();if(!(d>MIN&&d<=MAX))return;
   if(!armed){arm();try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}return}if(performance.now()-armT<350)return;
-  let v=val(performance.now());try{const n=$$('ptn'),an=n.getAnimations&&n.getAnimations()[0],lag=Math.max(0,Math.min(250,performance.now()-(e.timeStamp||performance.now())));
+  let v=val(performance.now());try{const n=$$('ptn'),an=n.getAnimations&&n.getAnimations()[0],lag=Math.max(0,Math.min(120,performance.now()-(e.timeStamp||performance.now())));
    if(an&&an.currentTime!=null){const ct=(an.currentTime-lag)/1000/per,c=((ct%2)+2)%2;v=cl(1-Math.abs(1-c),0,1)}
    else{const m=new DOMMatrix(getComputedStyle(n).transform),tw=n.parentNode.clientWidth;if(tw)v=cl(m.m41/tw,0,1)}window.__puttLag=lag}catch(x){}
-  const err=Math.abs(v-zc)/(zw/2),made=err<=1;try{navigator.vibrate&&navigator.vibrate(made?[20,40,20]:30)}catch(x){}
+  const twp=TW||($$('ptn').parentNode.clientWidth)||300,err=Math.abs(v-zc)*twp/(zw*twp/2+4),made=err<=1;/* 06.12: +4 px tolerancji – igła z poświatą wizualnie wchodzi w zielone wcześniej niż jej środek */try{navigator.vibrate&&navigator.vibrate(made?[20,40,20]:30)}catch(x){}
   const n=$$('ptn');n.style.animation='none';setN(v);launch(d,made,err,v)},true);
  el.addEventListener('pointerdown',e=>e.stopPropagation());btn.addEventListener('click',e=>e.stopPropagation());
  /* udany putt: dysk naprowadzany na kosz, zaliczenie przy koszu */
