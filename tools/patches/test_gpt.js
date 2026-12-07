@@ -256,8 +256,12 @@ function crownOf(h,t){let c=CRC.get(t);if(c)return c;const src=h._imgc;if(!src)r
 const DSC=.8,_da0=discAt3;discAt3=function(x,y,al,col,fly){g.save();g.translate(x,y);g.scale(DSC,DSC);g.translate(-x,-y);try{return _da0.call(this,x,y,al/DSC,col,fly)}finally{g.restore()}};
 const _da3=discAt3;discAt3=function(x,y,al,col,fly){const r=_da3.apply(this,arguments);try{const h=holes[hi];if(!fly||!h||!h.g3||!h._imgc)return r;
  const rk=(typeof RK!='undefined'?RK:.42),yv=y-al*(1+rk),zm=al*ZK;
- for(const t of h.g3trees){if(zm>t.hi)continue;const c=crownOf(h,t);if(!c||y>=c.ty-1)continue;const ex=(x-c.cx)/c.rw,ey=(yv-c.cy)/c.rh;if(ex*ex+ey*ey>1.05)continue;
-  g.save();g.beginPath();g.rect(x-7,yv-7,14,14);g.clip();g.drawImage(c.P,c.cx-c.rw,c.cy-c.rh,c.rw*2,c.rh*2);g.restore()}}catch(e){}return r};
+ if(typeof disc!='undefined'&&disc&&disc.fall)return r;/* 07.12: przy spadaniu z drzewa dysk zawsze widoczny */
+ for(const t of h.g3trees){if(zm>t.hi)continue;const c=crownOf(h,t);if(!c||y>=c.ty-1)continue;
+  /* 07.12: test na prawdziwy promien korony (rx), a nie na wycinek liczony z wysokosci - male drzewka nie chowaja juz dysku obok siebie */
+  const rr=Math.min(1,Math.max(.35,t.rx*1.15/Math.max(t.rx,(t.hi-t.lo)*.42))),ex=(x-c.cx)/(c.rw*rr),ey=(yv-c.cy)/(c.rh*rr);if(ex*ex+ey*ey>1)continue;
+  /* korona polprzezroczysta: dysk przeswituje przez liscie, nie znika */
+  g.save();g.globalAlpha=t.rx<1.5?.45:.62;g.beginPath();g.rect(x-7,yv-7,14,14);g.clip();g.drawImage(c.P,c.cx-c.rw,c.cy-c.rh,c.rw*2,c.rh*2);g.restore()}}catch(e){}return r};
 if(typeof _dA3!='undefined'){}
 window.__g3dbg=(x0,y0,z0,x1,y1,z1)=>{courseTrees=holes[hi].g3trees;return firstTreeHit(toU(x0,y0,z0),toU(x1,y1,z1))};
 /* --- drzewa 3D w locie --- */
