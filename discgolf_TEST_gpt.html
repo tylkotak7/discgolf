@@ -2167,9 +2167,9 @@ const TIPS=['Hyzer skręca w lewo na końcu lotu (backhand praworęczny).','Anhy
  const pick=()=>{tp.innerHTML='💡 <b>Porada:</b> '+TIPS[(Math.random()*TIPS.length)|0]};setInterval(()=>{const v=ld.style.display=='flex';if(v&&!vis){pick();lt=Date.now()}else if(v&&Date.now()-lt>3500){pick();lt=Date.now()}vis=v},150)})();
 /* ---------- dysk sezonu (limitowany) ---------- */
 const BASE=discs.map(d=>Object.assign({},d));
-const LTD=[{id:'w',n:'Winter Destroyer',sl:2,c:[175,215,255],v:1.06,t:.85,st:.95,dec:.985,p:60,d:'Driver · +6% zasięgu · stabilniejszy (mniej skręca)'},
- {id:'a',n:'Autumn Roc3',sl:1,c:[217,120,43],v:1.04,t:.8,st:1,dec:.983,p:50,d:'Mid · +4% zasięgu · bardzo prosty lot'},
- {id:'g',n:'Glow Aviar',sl:0,c:[170,255,120],v:1.03,t:.55,st:1,dec:.98,p:40,d:'Putter · świecący · leci jak po sznurku'},
+const LTD=[{id:'w',n:'Driver Borej',sl:2,c:[175,215,255],v:1.06,t:.85,st:.95,dec:.985,p:60,d:'Driver · +6% zasięgu · stabilniejszy (mniej skręca)'},
+ {id:'a',n:'Mid Mokosz',sl:1,c:[217,120,43],v:1.04,t:.8,st:1,dec:.983,p:50,d:'Mid · +4% zasięgu · bardzo prosty lot'},
+ {id:'g',n:'Putter Świetlik',sl:0,c:[170,255,120],v:1.03,t:.55,st:1,dec:.98,p:40,d:'Putter · świecący · leci jak po sznurku'},
  {id:'j5',n:'Driver Posejdon',sl:2,c:[60,170,200],v:1.05,st:1,t:1,dec:0,p:30,al:1,d:'Driver · +5% zasięgu · stabilność 100% (prosto) · zawsze w sklepie'},
  {id:'g7',n:'Driver Perun',sl:2,c:[120,70,200],v:1.07,st:.9,t:1,dec:0,p:30,al:1,d:'Driver · +7% zasięgu · stabilność 90% (fade na końcu) · zawsze w sklepie'},
  {id:'p10',n:'Putter Hermes',sl:0,c:[235,90,90],v:1.10,st:1,t:1,dec:0,p:60,al:1,d:'Putter · +10% zasięgu · stabilność 100% (prosto) · zawsze w sklepie'},
@@ -2309,10 +2309,10 @@ const evDef=id=>EVDEF[((id%EVDEF.length)+EVDEF.length)%EVDEF.length];
 const evEnd=id=>EV0+(id+1)*EVLEN;
 const evHoles=d=>d.c=='miedzy'?MZ:ZL;
 const evDay=()=>{const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
-const EVPR=[{c:150,d:'evg',dn:'Złoty Destroyer'},{c:100,d:'evs',dn:'Srebrny Roc3'},{c:60,d:'evb',dn:'Brązowy Aviar'}];
-LTD.push({id:'evg',n:'Złoty Destroyer',sl:2,c:[255,200,40],v:1.08,t:.85,dec:.985,ev:1,d:'Driver · +8% zasięgu · nagroda za 1. miejsce w evencie'},
- {id:'evs',n:'Srebrny Roc3',sl:1,c:[200,210,220],v:1.06,t:.75,dec:.983,ev:1,d:'Mid · +6% zasięgu · nagroda za 2. miejsce'},
- {id:'evb',n:'Brązowy Aviar',sl:0,c:[205,127,50],v:1.05,t:.5,dec:.98,ev:1,d:'Putter · +5% zasięgu · nagroda za 3. miejsce'});
+const EVPR=[{c:150,d:'evg',dn:'Złoty Borej'},{c:100,d:'evs',dn:'Srebrna Mokosz'},{c:60,d:'evb',dn:'Brązowy Janus'}];
+LTD.push({id:'evg',n:'Złoty Borej',sl:2,c:[255,200,40],v:1.08,t:.85,dec:.985,ev:1,d:'Driver · +8% zasięgu · nagroda za 1. miejsce w evencie'},
+ {id:'evs',n:'Srebrna Mokosz',sl:1,c:[200,210,220],v:1.06,t:.75,dec:.983,ev:1,d:'Mid · +6% zasięgu · nagroda za 2. miejsce'},
+ {id:'evb',n:'Brązowy Janus',sl:0,c:[205,127,50],v:1.05,t:.5,dec:.98,ev:1,d:'Putter · +5% zasięgu · nagroda za 3. miejsce'});
 function evS(){const id=evId();SV.evs=SV.evs||{claimed:{}};if(SV.evs.e!==id){SV.evs.e=id;SV.evs.days={};SV.evs.best=null;SV.evs.tries=0}return SV.evs}
 const evUsedToday=()=>!!evS().days[evDay()];
 async function evTop(id){if(!DB)return null;try{const q=await DB.collection('event').where('e','==',id).limit(500).get();return q.docs.map(d=>Object.assign({},d.data(),{id:d.id})).sort((a,b)=>(a.s-b.s)||(a.at-b.at))}catch(e){return null}}
@@ -2324,7 +2324,7 @@ function renderEvent(){let el=$('evp');const ms=$('modeseg');if(!ms)return;if(!e
  el.innerHTML='<div class="cth"><span class="dv">'+d.i+'</span><div><b>Event #'+(id+1)+' · '+d.n+'</b><small>'+(d.c=='miedzy'?'Międzybłocie':'Złotów')+' · '+hs.length+' dołków · par '+hs.reduce((a,h)=>a+h.par,0)+' · '+SLAB[d.s]+'</small></div></div>'+
  '<div class="evst"><div><b>'+fmtLeft(left)+'</b>do końca</div><div><b>'+(S.best==null?'–':fsc(S.best))+'</b>Twój najlepszy</div><div><b>'+(used?'✔':'1')+'</b>'+(used?'próba wykorzystana':'próba dziś')+'</div></div>'+
  '<div class="cnx">'+(used?'Dzisiejsza próba już zaliczona – kolejne rundy to trening. Nowa próba jutro!':'Masz <b>1 próbę dziennie</b> przez 2 tygodnie. Liczy się Twój najlepszy wynik.')+'</div>'+
- '<div class="evpr">🏆 Nagrody: 🥇 150 🪙 + Złoty Destroyer · 🥈 100 🪙 + Srebrny Roc3 · 🥉 60 🪙 + Brązowy Aviar · miejsca 4–10: 25 🪙 · udział: 10 🪙</div><div class="carol" id="evtop"><small>🌍 Ładowanie…</small></div>';
+ '<div class="evpr">🏆 Nagrody: 🥇 150 🪙 + Złoty Borej · 🥈 100 🪙 + Srebrna Mokosz · 🥉 60 🪙 + Brązowy Janus · miejsca 4–10: 25 🪙 · udział: 10 🪙</div><div class="carol" id="evtop"><small>🌍 Ładowanie…</small></div>';
  evTop(id).then(l=>{const t=$('evtop');if(t)t.innerHTML='<b>🌍 Ranking eventu</b>'+evListHTML(l,10)})}
 (function(){const ms=$('modeseg');if(!ms)return;const b=document.createElement('button');b.dataset.mode='event';b.className='m5';b.innerHTML='🏅 Event';ms.appendChild(b);const g2=ms.querySelector('.mlab.g2');
  b.addEventListener('click',e=>{e.stopImmediatePropagation();EVENT=true;DAILY=false;CAREER=false;UPMODE='round';ms.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));try{renderCareer();renderDaily2()}catch(e){}renderEvent()},true);
@@ -2918,7 +2918,7 @@ function chTxt(c){return c=='ace3'?'3 ACE ('+Math.min(3,aceCount())+'/3)':c=='cl
  document.addEventListener('pointerdown',e=>{if(e.target&&e.target.id==='go'&&layout=='z22'&&((typeof CAREER!='undefined'&&CAREER)||(typeof DAILY!='undefined'&&DAILY)||(typeof M_=='function'&&M_()!='round'))){toast('🧪 Złotów 22 (beta) gra się tylko w trybie Runda');layout='zlotow'}},true);
  /* dyski za wyzwania */
  LTD.push({id:'cha',n:'Ace Luna',sl:0,c:[255,90,160],v:1.04,t:.5,dec:.98,ch:'ace3',d:'Putter · +4% zasięgu · bardzo prosty · wyzwanie: 3 ACE łącznie'},
-  {id:'cht',n:'Turkey Buzzz',sl:1,c:[150,90,255],v:1.05,t:.7,dec:.983,ch:'m10',d:'Mid · +5% zasięgu · stabilny · wyzwanie: runda -10 lub lepiej'},
+  {id:'cht',n:'Turkey Ares',sl:1,c:[150,90,255],v:1.05,t:.7,dec:.983,ch:'m10',d:'Mid · +5% zasięgu · stabilny · wyzwanie: runda -10 lub lepiej'},
   {id:'chc',n:'Clean Zeus',sl:2,c:[40,220,210],v:1.07,t:.8,dec:.985,ch:'clean3',d:'Driver · +7% zasięgu · wyzwanie: 3 rundy bez bogeya'});
  function chkCh(quiet){SV.ltd=SV.ltd||[];let got=[];for(const L of LTD)if(L.ch&&chOk(L.ch)&&!SV.ltd.includes(L.id)){SV.ltd.push(L.id);got.push(L)}if(got.length){persist();if(!quiet)got.forEach((L,k)=>setTimeout(()=>toast('🎁 Odblokowano dysk: '+L.n+'!'),1200+k*1800))}}
  window.chkCh=chkCh;chkCh(true);
@@ -3423,7 +3423,7 @@ function pauseAgain(){if(!playing)return;if(typeof CAREER!='undefined'&&CAREER){
  fix(11,h=>{for(const t of h.trees){if(Math.hypot(t[0]-149,t[1]-289)<3)t[0]=158;else if(Math.hypot(t[0]-159,t[1]-347)<3)t[0]=168}});
  try{BGC.clear()}catch(e){}
  /* ---------- NPC 2: pan w moro z fajką (dołek 1, przy wiacie) ---------- */
- const N2={say:'',until:0,next:9};window.__N2=N2;const L2=['Masz jakiegoś felona na wymianę?','Tylko forehand się liczy!','Backhand? To dla turystów…','Za moich czasów rzucało się talerzem!','Fajka zgasła, putt nie wpadł. Przypadek?','Nowy Felon? Nigdy nie za wiele.','Forhand to nie rzut, to styl życia.','Kto rzuca forhandem, ten nie płacze.','Zone na approach i putt z metra – klasyka.','Zone w torbie, spokój w głowie.'];
+ const N2={say:'',until:0,next:9};window.__N2=N2;const L2=['Masz jakiegoś felona na wymianę?','Tylko forehand się liczy!','Backhand? To dla turystów…','Za moich czasów rzucało się talerzem!','Fajka zgasła, putt nie wpadł. Przypadek?','Nowy Felon? Nigdy nie za wiele.','Forhand to nie rzut, to styl życia.','Kto rzuca forhandem, ten nie płacze.','Putter na approach i putt z metra – klasyka.','Dobry putter w torbie, spokój w głowie.'];
  const camo=['#4b5a32','#6b7442','#3a3324','#8a8456'];
  function draw2(h){if((holes!==ZL&&holes!==Z22)||hi!==0)return;const sh=(h.deco||[]).find(o=>o.k=='shelter');if(!sh)return;const t=performance.now()/1000;
   if(t>N2.next&&t>N2.until&&!(typeof NPC!='undefined'&&t<NPC.until)){N2.say=L2[(Math.random()*L2.length)|0];N2.until=t+3.6;N2.next=t+10+Math.random()*6}
@@ -8482,22 +8482,24 @@ async function loadGolfer(URL='gpt/golfer.glb'){
  IMGS.f.onload=IMGS.m.onload=()=>{try{if(document.getElementById('avsvg')&&document.getElementById('avsvg').offsetParent)paint()}catch(e){}};
  /* --- Bag: animacja „Jak lata dysk” (stabilność i fade) --- */
  function flightDemo(){const bag=document.getElementById('v-bag');if(!bag||document.getElementById('fdemo'))return;const box=bag.querySelector('.bagbox');if(!box)return;
-  box.insertAdjacentHTML('afterend','<div class="glass" id="fdemo" style="margin:12px 0;padding:12px 12px 10px;border-radius:22px"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font:800 16px system-ui;color:#eaf6e4">🎬 Jak lata dysk</b><small style="color:#a9c79f;font:600 11px system-ui">rzut praworęczny z góry</small></div><canvas id="fdc" style="display:block;width:100%;height:auto;margin-top:8px;border-radius:14px"></canvas><div id="fdb" style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"></div><div id="fdt" style="color:#cfe6c8;font:600 12px/1.35 system-ui;margin-top:8px"></div></div>');
+  box.insertAdjacentHTML('afterend','<div class="glass" id="fdemo" style="margin:12px 0;padding:12px 12px 10px;border-radius:22px"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font:800 16px system-ui;color:#eaf6e4">🎬 Jak lata dysk</b><small style="color:#a9c79f;font:600 11px system-ui">backhand, ręka prawa</small></div><canvas id="fdc" style="display:block;width:100%;height:auto;margin-top:8px;border-radius:14px"></canvas><div id="fdb" style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"></div><div id="fdt" style="color:#cfe6c8;font:600 12px/1.35 system-ui;margin-top:8px"></div></div>');
   const cv=document.getElementById('fdc'),x=cv.getContext('2d'),Wc=340,Hc=230;for(const[k,v]of[['width','100%'],['height','auto'],['aspect-ratio','340/230'],['flex','none'],['position','static'],['max-height','none']])cv.style.setProperty(k,v,'important');cv.width=Wc*2;cv.height=Hc*2;x.scale(2,2);
-  const SET=[{n:'Prosty',st:1,c:'#7dd3fc',d:'brak fade – leci tam, gdzie celujesz'},{n:'Normalny',st:.95,c:'#86efac',d:'lekki fade w lewo na końcu'},{n:'Stabilny',st:.85,c:'#fca5a5',d:'mocny fade – na końcu ostro w lewo'}];
-  const LINES=[['Prosto',0],['Hyzer',-1],['Anhyzer',1],['Flex',2]],TX={'0':'Prosto (skręt na boki powiększony): im stabilniejszy dysk, tym mocniej skręca w lewo pod koniec lotu (fade).','-1':'Hyzer: dysk od początku idzie łukiem w lewo, stabilny skręci jeszcze mocniej.','1':'Anhyzer: dysk skręca w prawo; prosty zakręca najmocniej, stabilny słabiej, bo fade ciągnie go w lewo.','2':'Flex: najpierw w prawo, potem fade w lewo. Stabilny wraca najbardziej.'};
-  let cur=0,t0=performance.now(),paths=null;
+  const SET=[{n:'100% stabilności',st:1,c:'#7dd3fc',d:'leci tam, gdzie celujesz, na końcu nie ucieka w bok'},{n:'85% stabilności',st:.85,c:'#fca5a5',d:'pod koniec lotu, gdy zwalnia, mocno ucieka w lewo (to jest „fade”)'}];
+  const LINES=[['Prosto',0],['Hyzer',-1],['Anhyzer',1],['Flex',2]],TX={'0':'Rzut prosto. Ten sam rzut, dwa dyski:','-1':'Hyzer (dysk pochylony w lewo) – oba idą łukiem w lewo, ale 85% kończy dużo bardziej w lewo:','1':'Anhyzer (dysk pochylony w prawo) – 100% skręca w prawo do końca, 85% na końcu wraca w lewo:','2':'Flex – najpierw w prawo, potem w lewo. 85% wraca w lewo dużo mocniej:'};
+  let cur=0,t0=performance.now(),paths=null;const LW=Wc/2;
   function sim(st,cv0){const D={v:10.5,dec:.984,turn:1.4},d={x:0,y:0,a:0,v:D.v*.85,v0:D.v*.85},P=[[0,0]];let n=0;
-   while(d.v>=.5&&n<900){const f=1-d.v/d.v0,m=st>=.95?(1-st)/.05:1+(.95-st)*8;d.a+=D.turn*((cv0==2?(f<.5?1.1:-.45-(f-.5)*1.1):cv0)*0.012*(0.3+f*1.5)-0.004*f*m);d.x+=Math.sin(d.a)*d.v;d.y-=Math.cos(d.a)*d.v;d.v*=D.dec;n++;P.push([d.x,d.y])}return P}
-  function build(){paths=SET.map(s=>sim(s.st,cur));let mx=1,my=1;paths.forEach(P=>P.forEach(([a,b])=>{mx=Math.max(mx,Math.abs(a));my=Math.max(my,-b)}));const ky=(Hc-30)/my,kx=Math.min((Wc/2-22)/mx,cur==0?ky*4:ky*1.2);paths=paths.map(P=>P.map(([a,b])=>[Wc/2+a*kx,Hc-18+b*ky]));t0=performance.now();
-   document.getElementById('fdt').innerHTML=TX[String(cur)]+'<br>'+SET.map(s=>'<span style="color:'+s.c+'">●</span> <b>'+s.n+'</b> – '+s.d).join('<br>')}
+   while(d.v>=.5&&n<900){const f=1-d.v/d.v0,m=st>=.95?(1-st)/.05:1+(.95-st)*8;d.a+=D.turn*((cv0==2?(f<.5?1.1:-.45-(f-.5)*1.1):cv0)*.35*0.012*(0.3+f*1.5)-0.004*f*m);d.x+=Math.sin(d.a)*d.v;d.y-=Math.cos(d.a)*d.v;d.v*=D.dec;n++;P.push([d.x,d.y])}return P}
+  function build(){paths=SET.map(s=>sim(s.st,cur));let mx=1,my=1;paths.forEach(P=>P.forEach(([a,b])=>{mx=Math.max(mx,Math.abs(a));my=Math.max(my,-b)}));const ky=(Hc-60)/my,kx=Math.min((LW/2-16)/mx,cur==0?ky*3:ky*1.2);paths=paths.map((P,i)=>P.map(([a,b])=>[LW*i+LW/2+a*kx,Hc-18+b*ky]));t0=performance.now();
+   document.getElementById('fdt').innerHTML=TX[String(cur)]+'<br>'+SET.map(s=>'<span style="color:'+s.c+'">●</span> <b>'+s.n+'</b> – '+s.d).join('<br>')+'<br><span style="opacity:.75">Im niższa stabilność, tym mocniej dysk ucieka w lewo na końcu. Twoje dyski od kumpla mają ok. 95% – lekko w lewo.</span>'}
   const fb=document.getElementById('fdb');LINES.forEach(([n,v])=>{const b=document.createElement('button');b.textContent=n;b.style.cssText='flex:1;padding:7px 0;border-radius:10px;border:0;font:800 12px system-ui;background:#1d3324;color:#cfe6c8';b.onclick=e=>{e.stopPropagation();cur=v;[...fb.children].forEach(q=>{q.style.background=q===b?'#4ade80':'#1d3324';q.style.color=q===b?'#0b2412':'#cfe6c8'});build()};fb.appendChild(b)});fb.children[0].click();
   (function loop(){if(!document.body.contains(cv))return;requestAnimationFrame(loop);if(!cv.offsetParent)return;const T=((performance.now()-t0)/2600)%1.35,pr=Math.min(1,T);
    x.clearRect(0,0,Wc,Hc);const gr=x.createLinearGradient(0,0,0,Hc);gr.addColorStop(0,'#1f3d27');gr.addColorStop(1,'#2d5a36');x.fillStyle=gr;x.fillRect(0,0,Wc,Hc);
-   x.strokeStyle='rgba(255,255,255,.08)';x.setLineDash([3,5]);x.beginPath();x.moveTo(Wc/2,Hc-18);x.lineTo(Wc/2,8);x.stroke();x.setLineDash([]);
-   x.fillStyle='#8ccf7e';x.fillRect(Wc/2-7,Hc-14,14,10);
-   paths.forEach((P,i)=>{const n=Math.max(2,Math.floor(P.length*pr));x.strokeStyle=SET[i].c;x.lineWidth=2.2;x.globalAlpha=.9;x.beginPath();for(let j=0;j<n;j++){const[a,b]=P[j];j?x.lineTo(a,b):x.moveTo(a,b)}x.stroke();x.globalAlpha=1;
-    const[a,b]=P[n-1];x.fillStyle=SET[i].c;x.beginPath();x.ellipse(a,b,5,3.6,0,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.5)';x.lineWidth=.8;x.stroke()})})()}
+   x.fillStyle='rgba(0,0,0,.18)';x.fillRect(LW-1,0,2,Hc);
+   SET.forEach((s,i)=>{const cx=LW*i+LW/2;x.strokeStyle='rgba(255,255,255,.14)';x.setLineDash([3,5]);x.beginPath();x.moveTo(cx,Hc-18);x.lineTo(cx,34);x.stroke();x.setLineDash([]);
+    x.fillStyle='#8ccf7e';x.fillRect(cx-7,Hc-14,14,10);x.fillStyle=s.c;x.font='900 14px system-ui';x.textAlign='center';x.fillText(s.n.split(' ')[0],cx,16);x.fillStyle='rgba(234,246,228,.75)';x.font='700 9px system-ui';x.fillText('stabilności',cx,27)});
+   paths.forEach((P,i)=>{const n=Math.max(2,Math.floor(P.length*pr));x.strokeStyle=SET[i].c;x.lineWidth=2.6;x.globalAlpha=.95;x.beginPath();for(let j=0;j<n;j++){const[a,b]=P[j];j?x.lineTo(a,b):x.moveTo(a,b)}x.stroke();x.globalAlpha=1;
+    const[a,b]=P[n-1];x.fillStyle=SET[i].c;x.beginPath();x.ellipse(a,b,6,4.3,0,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.5)';x.lineWidth=.8;x.stroke();
+    if(pr>=1){x.font='800 11px system-ui';x.textAlign='left';x.fillStyle='#fff';const t=i?'← fade':cur==0?'prosto ✓':'';if(t)x.fillText(t,Math.min(LW*i+LW-48,a+9),b+4)}})})()}
  setInterval(()=>{try{flightDemo()}catch(e){console.warn('fdemo',e)}},800);
  window.__zaw={paint,frame};
 }catch(e){console.warn('MENU test',e)}})();
@@ -9053,6 +9055,39 @@ const thumb=()=>{try{const i=CARDS.findIndex(c=>c.k=='zlnew'),el=document.queryS
 const _rc=renderCards;renderCards=function(){const r=_rc.apply(this,arguments);thumb();return r};try{renderCards()}catch(e){}setInterval(thumb,1500);
 try{if(layout=='zlotow'&&!localStorage.getItem('dg_zlsw')){localStorage.setItem('dg_zlsw','1');selLayout('zlnew');renderCards()}}catch(e){}
 }catch(e){console.warn('ZLOTOW',e)}})();
+
+</script>
+<script>
+/* BAG: zamiast firm dysków – 3 używane dyski od kumpla (bez licencji). Lot bez zmian, dyski bogów zostają. */
+(function(){try{
+ const N=['Stary Putter','Zjechany Mid','Porysowany Driver'],WEAR=['ślady zębów psa na rancie','obity rant, ale trzyma linię','porysowany jak stara płyta'];
+ const old=SV.brands&&SV.brands.length?SV.brands.filter(k=>k!='kum'):[];
+ for(const k of Object.keys(BR))delete BR[k];
+ BR.kum={n:'Dyski od kumpla',c:[[178,188,198],[214,176,108],[190,104,92]],m:['Stary','Zjechany','Porysowany'],f:[[2,3,0,1],[5,4,-1,1],[9,5,-1,2]]};
+ for(const k of Object.keys(BRS))delete BRS[k];BRS.kum='';
+ const had=old.length>0,back=Math.max(0,old.length-1)*30;
+ if(SV.brand!='kum'||!(SV.brands||[]).includes('kum')){SV.brands=['kum'];SV.brand='kum';if(back)SV.coins=(SV.coins||0)+back;persist()}
+ try{applyBrand()}catch(e){}
+ /* osiągnięcie Kolekcjoner: teraz 3 dyski ze sklepu */
+ try{if(AD.coll){AD.coll.d='Kup 3 dyski w sklepie.'}}catch(e){}
+ setInterval(()=>{try{if((SV.ltd||[]).length>=3&&!SV.ach.coll)unlock('coll')}catch(e){}},3000);
+ /* bag: bez listy firm */
+ const css=document.createElement('style');css.textContent='#brands,#brands+.tip{display:none!important}#v-bag h4.sub.kumh{display:none!important}#dlist .wear{display:block;font:600 11px system-ui;color:#c9b48a;margin-top:1px}';document.head.appendChild(css);
+ document.querySelectorAll('#v-bag h4.sub').forEach(h=>{if(/Firmy dysk/.test(h.textContent))h.classList.add('kumh')});
+ const _rb=renderBag;renderBag=function(){const r=_rb.apply(this,arguments);try{
+  const m=$('bagmsg');if(m)m.textContent='Używane dyski od kumpla – trochę pobite, ale latają jak trzeba';
+  document.querySelectorAll('#dlist .drow').forEach((row,i)=>{const b=row.querySelector(':scope > div > b');if(b&&N[i])b.textContent=N[i];const sm=row.querySelector(':scope > div > small');if(sm)sm.textContent=['Putter','Midrange','Driver'][i];if(sm&&WEAR[i]&&!row.querySelector('.wear'))sm.insertAdjacentHTML('afterend','<span class="wear">'+WEAR[i]+'</span>')})
+ }catch(e){}return r};
+ /* jednorazowe okienko: kumpel daje dyski */
+ if(!localStorage.getItem('dg_kum1')){const kt=setInterval(()=>{try{if(document.getElementById('onb')||document.getElementById('kumov')||typeof playing!='undefined'&&playing)return;const mn=document.getElementById('menu');if(!mn||mn.style.display=='none')return;clearInterval(kt);
+  localStorage.setItem('dg_kum1','1');const o=document.createElement('div');o.id='kumov';
+  o.style.cssText='position:fixed;inset:0;z-index:9990;background:rgba(6,14,9,.8);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)';
+  const b=BR.kum,ds=b.c.map((c,i)=>'<div style="text-align:center;flex:1">'+discSVG(c,'',b.m[i],58)+'<b style="display:block;font:800 13px system-ui;margin-top:4px">'+N[i]+'</b><small style="font:600 11px system-ui;opacity:.7">'+b.f[i].join(' | ')+'</small></div>').join('');
+  o.innerHTML='<div style="max-width:400px;width:100%;background:linear-gradient(180deg,#1d3324,#10241a);border-radius:22px;padding:18px 16px 16px;color:#eaf6ec;font-family:system-ui;box-shadow:0 20px 50px rgba(0,0,0,.5)"><div style="font:900 22px \'Baloo 2\',system-ui">🎒 Kumpel rzucił Ci torbę</div><p style="font:600 14px/1.4 system-ui;margin:6px 0 12px;color:#cfe6c8">„Masz, ja i tak kupiłem nowe. Trochę pobite, ale latają.”</p><div style="display:flex;gap:6px">'+ds+'</div>'+
+   (had?'<p style="font:600 12.5px/1.4 system-ui;margin:12px 0 0;color:#ffd98a">Firmy dysków zniknęły z gry. Twoje dyski latają tak samo, tylko mają nowe nazwy.'+(back?' Za dokupione firmy dostajesz zwrot: +'+back+' 🪙.':'')+'</p>':'')+
+   '<p style="font:600 12px/1.4 system-ui;margin:10px 0 0;opacity:.75">Lepsze dyski (bogów) kupisz w Bagu za monety.</p><button style="margin-top:14px;width:100%;border:0;border-radius:14px;padding:12px;font:900 17px \'Baloo 2\',system-ui;background:linear-gradient(135deg,#7dff9a,#3fd16a);color:#0c2414">Dzięki, ziom!</button></div>';
+  o.querySelector('button').onclick=()=>o.remove();document.body.appendChild(o)}catch(e){console.warn('kumov',e)}},1000)}
+}catch(e){console.warn('BAG kumpel',e)}})();
 
 </script>
 </body>

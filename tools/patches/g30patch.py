@@ -10,6 +10,7 @@ o2="$('cdots').querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',CARD
 if s.count(o2)==1:s=s.replace(o2,"$('cdots').querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',(CARDS[i]||{}).k==k))")
 o3="'<b>👥 Dojedź zioma!</b>"
 s=s.replace('<b>👥 Dojedź zioma!</b>','<b>👥 Graj online</b>')
+s=s.replace('Graj na prawdziwych polach: Złotów i Międzybłocie.','Graj na prawdziwych polach: Złotów, Luboń i Międzybłocie.')
 js="""<script>/* G30: główne pola + kafelek Bonus */
 (function(){try{
  const MAIN=['zlnew','lbnew','mznew'],BON=['z22','wrc','noc','moje'],HID=['zlotow','lubon','miedzy'];
