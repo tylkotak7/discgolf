@@ -12,9 +12,9 @@ o3="'<b>👥 Dojedź zioma!</b>"
 s=s.replace('<b>👥 Dojedź zioma!</b>','<b>👥 Graj online</b>')
 js="""<script>/* G30: główne pola + kafelek Bonus */
 (function(){try{
- const MAIN=['zlnew','lbnew','mznew'],BON=['zlotow','lubon','z22','wrc','noc','moje'];
- const ord=k=>{const i=MAIN.indexOf(k);if(i>=0)return i;const j=BON.indexOf(k);return j>=0?100+j:60};
- CARDS.forEach(c=>{if(BON.includes(c.k))c.bonus=1});
+ const MAIN=['zlnew','lbnew','mznew'],BON=['z22','wrc','noc','moje'],HID=['zlotow','lubon','miedzy'];
+ const ord=k=>{const i=MAIN.indexOf(k);if(i>=0)return i;const j=BON.indexOf(k);return j>=0?100+j:HID.includes(k)?200:60};
+ CARDS.forEach(c=>{if(BON.includes(c.k)||HID.includes(c.k))c.bonus=1});
  const keep=CARDS.slice();CARDS.sort((a,b)=>ord(a.k)-ord(b.k)||keep.indexOf(a)-keep.indexOf(b));
  const css=document.createElement('style');css.textContent=`
 #cards .ccard.bonhide{display:none!important}
@@ -54,7 +54,16 @@ js="""<script>/* G30: główne pola + kafelek Bonus */
  setInterval(()=>{try{const box=$('cards');if(box&&!box.querySelector('.bontile'))fx()}catch(e){}},1500);
  try{if(layout=='zlotow'&&!localStorage.getItem('dg_zlsw')){localStorage.setItem('dg_zlsw','1');selLayout('zlnew');renderCards()}}catch(e){}
  try{if(layout=='lubon'&&!localStorage.getItem('dg_lbsw')){localStorage.setItem('dg_lbsw','1');selLayout('lbnew');renderCards()}}catch(e){}
-/* Twój bag w menu głównym tylko gdy nie wybrano jeszcze firmy */
+
+ /* 07.12: bez Archiwum, bez zimy i jesieni, statystyki: 3 główne pola na górze */
+ const css2=document.createElement('style');css2.textContent='.t5tabs{display:none!important}.wxb,#owx,[data-wx]{display:none!important}#stabs .stsep{flex-basis:100%;height:0;margin:2px 0}#stabs button.stcl{opacity:.75}';document.head.appendChild(css2);
+ try{if(HID.includes(layout))selLayout('zlnew')}catch(e){}
+ try{season='summer'}catch(e){}
+ const _st=start;start=function(){try{season='summer'}catch(e){}return _st.apply(this,arguments)};
+ try{const _rs=renderSta;renderSta=function(){const r=_rs.apply(this,arguments);try{const box=$('stabs');if(box){const B=[...box.querySelectorAll('button[data-sl]')],O=MAIN.concat(BON,HID);
+   B.sort((a,b)=>{const ia=O.indexOf(a.dataset.sl),ib=O.indexOf(b.dataset.sl);return (ia<0?99:ia)-(ib<0?99:ib)});
+   B.forEach(b=>{box.appendChild(b);const k=b.dataset.sl;if(HID.includes(k)){b.classList.add('stcl');const sp=b.lastChild;if(sp&&sp.nodeType==3&&!/klasyczny/.test(sp.nodeValue))sp.nodeValue=sp.nodeValue+' klasyczny'}})}}catch(e){}return r}}catch(e){}
+ /* Twój bag w menu głównym tylko gdy nie wybrano jeszcze firmy */
  setInterval(()=>{try{const b=$('bchip');if(b)b.style.display=(typeof SV!='undefined'&&SV.brand)?'none':''}catch(e){}},700);
 }catch(e){console.warn('G30',e)}})();</script>
 """
