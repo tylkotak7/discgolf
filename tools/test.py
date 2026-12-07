@@ -40,7 +40,7 @@ async def main():
     print('4. Fizyka rzutu');ctx,pg,errs=await page(b)
     await pg.evaluate("()=>{season='summer';selLayout('zlotow');document.getElementById('menu').style.display='none';playing=true;fitScreen();start();hi=0;load()}");await pg.wait_for_timeout(1500)
     await pg.wait_for_function("()=>$('ld').style.display=='none'&&!bgBusy&&!window.__ensBusy",timeout=60000);await pg.wait_for_timeout(1500)
-    await pg.evaluate("()=>{try{wind.s=0;wind.v=0}catch(e){};try{ws=0}catch(e){};const D=discs[di];const v0=1*D.v*KSf()*SLK();throws++;disc={x:lie.x,y:lie.y,a:0,v:v0,v0,D,h:1,trail:[]};window.__L0={x:lie.x,y:lie.y}}")
+    await pg.evaluate("()=>{try{wind.s=0;wind.v=0}catch(e){};try{ws=0}catch(e){};try{holes[hi].g3trees=[]}catch(e){}/* czysta fizyka lotu – drzewa przepuszczają *//* czysta fizyka lotu – bez losowych odbić od drzew */const D=discs[di];const v0=1*D.v*KSf()*SLK();throws++;disc={x:lie.x,y:lie.y,a:0,v:v0,v0,D,h:1,trail:[],pass:new Proxy({},{get:()=>1})};window.__L0={x:lie.x,y:lie.y}}")
     try:
       await pg.wait_for_function("()=>!disc",timeout=30000)
     except Exception: pass
