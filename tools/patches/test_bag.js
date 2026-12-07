@@ -8,6 +8,11 @@
  const had=old.length>0,back=Math.max(0,old.length-1)*30;
  if(SV.brand!='kum'||!(SV.brands||[]).includes('kum')){SV.brands=['kum'];SV.brand='kum';if(back)SV.coins=(SV.coins||0)+back;persist()}
  try{applyBrand()}catch(e){}
+ /* dyski bogów: stabilność zawsze podana, opisy z zasięgu i stabilności */
+ try{const TY=['Putter','Mid','Driver'],OP={100:'prosto',95:'lekki fade',90:'fade na końcu',85:'wyraźny fade',80:'mocny fade'},
+  SRC={evg:'nagroda za 1. miejsce w evencie',evs:'nagroda za 2. miejsce w evencie',evb:'nagroda za 3. miejsce w evencie',cha:'wyzwanie: 3 ACE łącznie',cht:'wyzwanie: runda -10 lub lepiej',chc:'wyzwanie: 3 rundy bez bogeya',aur:'świecąca smuga · nagroda za nocny event',kom:'świecąca smuga · nagroda za top 3 w nocnym evencie',g:'świeci w locie'};
+  LTD.forEach(L=>{if(L.st==null){const me=L.t||1;L.st=Math.min(1,Math.max(.8,Math.round((me<=1?1-.05*me:.95-(me-1)/8)*20)/20))}
+   const S=Math.round(L.st*100),pr=Math.round((L.v-1)*100);L.d=TY[L.sl]+(L.led?' LED':'')+' · +'+pr+'% zasięgu · stabilność '+S+'% ('+(OP[S]||'fade')+')'+(L.al?' · zawsze w sklepie':SRC[L.id]?' · '+SRC[L.id]:'')})}catch(e){console.warn('LTD opis',e)}
  /* osiągnięcie Kolekcjoner: teraz 3 dyski ze sklepu */
  try{if(AD.coll){AD.coll.d='Kup 3 dyski w sklepie.'}}catch(e){}
  setInterval(()=>{try{if((SV.ltd||[]).length>=3&&!SV.ach.coll)unlock('coll')}catch(e){}},3000);
