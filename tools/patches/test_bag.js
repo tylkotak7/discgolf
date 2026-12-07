@@ -16,7 +16,7 @@
  document.querySelectorAll('#v-bag h4.sub').forEach(h=>{if(/Firmy dysk/.test(h.textContent))h.classList.add('kumh')});
  const _rb=renderBag;renderBag=function(){const r=_rb.apply(this,arguments);try{
   const m=$('bagmsg');if(m)m.textContent='Używane dyski od kumpla – trochę pobite, ale latają jak trzeba';
-  document.querySelectorAll('#dlist .drow').forEach((row,i)=>{const b=row.querySelector(':scope > div > b');if(b&&N[i])b.textContent=N[i];const sm=row.querySelector(':scope > div > small');if(sm)sm.textContent=['Putter','Midrange','Driver'][i];if(sm&&WEAR[i]&&!row.querySelector('.wear'))sm.insertAdjacentHTML('afterend','<span class="wear">'+WEAR[i]+'</span>')})
+  document.querySelectorAll('#dlist .drow[data-bid=base]').forEach(row=>{const i=+row.dataset.bs;const b=row.querySelector(':scope > div > b');if(b&&N[i])b.textContent=N[i];const sm=row.querySelector(':scope > div > small');if(sm)sm.textContent=['Putter','Midrange','Driver'][i];if(sm&&WEAR[i]&&!row.querySelector('.wear'))sm.insertAdjacentHTML('afterend','<span class="wear">'+WEAR[i]+'</span>');const fn=row.querySelector('.fn');if(fn&&!fn.dataset.k){fn.dataset.k=1;fn.innerHTML='<span>+0%<small>ZASIĘG</small></span><span>95%<small>STABILNOŚĆ</small></span>'}})
  }catch(e){}return r};
  /* jednorazowe okienko: kumpel daje dyski */
  if(!localStorage.getItem('dg_kum1')){const kt=setInterval(()=>{try{if(document.getElementById('onb')||document.getElementById('kumov')||typeof playing!='undefined'&&playing)return;const mn=document.getElementById('menu');if(!mn||mn.style.display=='none')return;clearInterval(kt);
