@@ -61,9 +61,9 @@ js="""<script>/* G30: główne pola + kafelek Bonus */
  try{if(HID.includes(layout))selLayout('zlnew')}catch(e){}
  try{season='summer'}catch(e){}
  const _st=start;start=function(){try{season='summer'}catch(e){}return _st.apply(this,arguments)};
- try{const _rs=renderSta;renderSta=function(){const r=_rs.apply(this,arguments);try{const box=$('stabs');if(box){const B=[...box.querySelectorAll('button[data-sl]')],O=MAIN.concat(BON,HID);
+ try{const _rs=renderSta;renderSta=function(){try{if(HID.includes(statL))statL='zlnew'}catch(e){}const r=_rs.apply(this,arguments);try{const box=$('stabs');if(box){const B=[...box.querySelectorAll('button[data-sl]')],O=MAIN.concat(BON,HID);
    B.sort((a,b)=>{const ia=O.indexOf(a.dataset.sl),ib=O.indexOf(b.dataset.sl);return (ia<0?99:ia)-(ib<0?99:ib)});
-   B.forEach(b=>{box.appendChild(b);const k=b.dataset.sl;if(HID.includes(k)){b.classList.add('stcl');const sp=b.lastChild;if(sp&&sp.nodeType==3&&!/klasyczny/.test(sp.nodeValue))sp.nodeValue=sp.nodeValue+' klasyczny'}})}}catch(e){}return r}}catch(e){}
+   B.forEach(b=>{box.appendChild(b);const k=b.dataset.sl;if(HID.includes(k)){b.style.display='none'}})}}catch(e){}return r}}catch(e){}
  /* Twój bag w menu głównym tylko gdy nie wybrano jeszcze firmy */
  setInterval(()=>{try{const b=$('bchip');if(b)b.style.display=(typeof SV!='undefined'&&SV.brand)?'none':''}catch(e){}},700);
 }catch(e){console.warn('G30',e)}})();</script>

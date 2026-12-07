@@ -12,7 +12,9 @@ R=[("const CRES=Date.UTC(2026,10,13,3);","let CRES=Date.UTC(2026,11,7,0);"),
    ("layout=='noc'?e=>tOf(e)>=(window.NOC_T0||0):isNew","layout=='noc'?e=>tOf(e)>=(window.NOC_R0||window.NOC_T0||0):isNew"),
    ("const key=(h,wn)=>{const i=idx(h);if(i<0)return null;","const key=(h,wn)=>{const i=idx(h);if(i<0||(h&&h.ed)||layout=='moje')return null;"),
    ("const LS=[['zlotow','⛳ Złotów 12','dg_topz'],['z22','🧪 Złotów 22','dg_topz22'],['miedzy','🌲 Międzybłocie','dg_topm'],['lubon','🌳 Luboń','dg_topl'],['noc','🌙 Świetlista noc','dg_topn'],['wrc','🏙️ WRC Street','dg_topwrc']]",
-    "const LS=[['zlnew','🌲 Złotów','dg_topzn'],['lbnew','🌳 Luboń','dg_toplbn'],['mznew','🌳 Międzybłocie','dg_topmn']]")]
+    "const LS=[['zlnew','🌲 Złotów','dg_topzn'],['lbnew','🌳 Luboń','dg_toplbn'],['mznew','🌳 Międzybłocie','dg_topmn']]"),
+   ("C.medals=C.medals||[];C.medals.push({w:k.w,s:wkNo(k.w),pl,n:N,dv:DIVS[before].n,p:me.p});","C.medals=C.medals||[];if(pl>=1&&pl<=3)C.medals.push({w:k.w,s:wkNo(k.w),pl,n:N,dv:DIVS[before].n,p:me.p});"),
+   ("<br>Medal trafił do gabloty w Pucharach 🏆</div>","<br>'+(pl>=1&&pl<=3?'Medal trafił do gabloty w Pucharach 🏆':'Medal do gabloty dostaje top 3 – powalcz w nowym sezonie!')+'</div>")]
 for a,b in R:
   n=s.count(a);assert n==1,(n,a[:60]);s=s.replace(a,b)
 # helper must exist before first use (career view renders late, but define early to be safe)
@@ -34,11 +36,11 @@ js="""<script>/* G28: koniec eventu Świetlista noc – zwykłe pole na końcu l
   try{if(layout=='noc'&&$('menu').style.display!='none'){}}catch(e){}
  }
  /* kariera: od 03.12 – tydzień 3 Nowe Międzybłocie, potem co tydzień losowe pole */
- try{CRES=Math.max(Date.UTC(2026,11,7,0),WK0+wkNow()*WKMS)}catch(e){}/* 07.12: kariera od zera, potem reset co tydzień */
+ /* 07.12: kariera od zera (CRES), potem co tydzień nowy sezon na innym polu – rating i medale zostają */
  const W=wkNow();if(W>=3){
   const POOL=['zlnew','lbnew','mznew'].filter(k=>CARDS.some(c=>c.k==k));
   const rnd=n=>{let x=(n*2654435761+12345)>>>0;x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296};
-  const pick=w=>{if(w<=4)return 'lbnew';let p=pick.c[w];if(p)return p;const prev=w>3?pick(w-1):null;const L=POOL.filter(k=>k!=prev);p=L[Math.floor(rnd(w*7+1)*L.length)]||'zlotow';pick.c[w]=p;return p};pick.c={};
+  const pick=w=>{if(w<=3)return 'lbnew';let p=pick.c[w];if(p)return p;const prev=w>3?pick(w-1):null;const L=POOL.filter(k=>k!=prev);p=L[Math.floor(rnd(w*7+1)*L.length)]||'zlotow';pick.c[w]=p;return p};pick.c={};
   const c=pick(W),cc=CARDS.find(x=>x.k==c),nm=cc?String(cc.n).replace(/^[^A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]+/,''):'Złotów';
   const SE=true?['summer','summer']:(()=>{const S=['summer','autumn','winter'],a=S[Math.floor(rnd(W*13+5)*3)],b=S[Math.floor(rnd(W*17+3)*3)];return[a,b]})();
   const SN={summer:'Lato',autumn:'Jesień',winter:'Zima'},IC={summer:'☀️',autumn:'🍂',winter:'❄️'};
