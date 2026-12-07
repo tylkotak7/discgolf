@@ -33,6 +33,7 @@ Plik dla Claude'a w nowym oknie. Przeczytaj w całości przed pracą.
   g30patch.py: w menu tylko Złotów, Luboń (lbnew), Nowe Międzybłocie + kafelek „🎁 Bonus” (okno: Luboń klasyczny, Złotów 22, WRC, Świetlista noc, Moje mapki/edytor).
   selLayout poprawiony (karty po data-ci). Kto miał wybrany stary Luboń – przełączany raz na nowy (dg_lbsw).
 - v289/v290 (07.12): Luboń – pień DET na y+min(50,0.9r), filtr hitboxów na trawie; g3body: drzewo z miejsca startu ignorowane (wyrzut), 10% przelot przez koronę.
+- v291 (07.12): Bonus tylko z22/wrc/noc/moje; bez Archiwum Top5; reset rekordów ARCH_T=6.12 23:55 (dg_rst1207b); kariera tygodniowa (let CRES, pula 3 głównych, lato); bez zimy/jesieni; statystyki: główne→bonus→klasyczne.
   **Nowy Złotów** (test_zlotow.js, layout 'zlnew', nazwa „Złotów”, dg_topzn, gpt/zl1–zl12.webp, woda 8/9); stary = „Złotów klasyczny” w Bonusie.
   Menu MAIN=[zlnew,lbnew,mznew], Top 5 tylko te 3; „Graj online”; #bchip ukryty gdy wybrana firma; mznew nazwa „Międzybłocie”.
   Nowy sezon rankingu: ARCH_T=Date.UTC(2026,11,6,23,45), lokalne dg_top* raz kopiowane do *_arch1207 i czyszczone (dg_rst1207).
@@ -121,7 +122,7 @@ Playwright + Chromium; skrypty robiłem w /home/claude/t (sw.py – zrzut dołka
 - Odpowiadaj po polsku, krótko i konkretnie.
 - Zawsze `git pull` przed edycją (użytkownik pracuje w kilku oknach).
 - Każde wypchnięcie: podbij wersję w `sw.js` (`discgolf-vN`) i w
-  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v290**.
+  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v291**.
 - „Co nowego” (`const CHG=[...]`): własne, krótkie zdania, bez procentów. Nie wpisuj tam
   rzeczy, o które użytkownik prosił, by ich nie ogłaszać (np. ukryty panel 6666, teksty NPC).
 - Eksperymenty / duże zmiany grafiki → najpierw plik TESTOWY (np. `discgolf_TEST_x.html`)
