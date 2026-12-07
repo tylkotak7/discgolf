@@ -14,6 +14,9 @@ R=[("const CRES=Date.UTC(2026,10,13,3);","let CRES=Date.UTC(2026,11,7,0);"),
    ("const LS=[['zlotow','⛳ Złotów 12','dg_topz'],['z22','🧪 Złotów 22','dg_topz22'],['miedzy','🌲 Międzybłocie','dg_topm'],['lubon','🌳 Luboń','dg_topl'],['noc','🌙 Świetlista noc','dg_topn'],['wrc','🏙️ WRC Street','dg_topwrc']]",
     "const LS=[['zlnew','🌲 Złotów','dg_topzn'],['lbnew','🌳 Luboń','dg_toplbn'],['mznew','🌳 Międzybłocie','dg_topmn']]"),
    ("C.medals=C.medals||[];C.medals.push({w:k.w,s:wkNo(k.w),pl,n:N,dv:DIVS[before].n,p:me.p});","C.medals=C.medals||[];if(pl>=1&&pl<=3)C.medals.push({w:k.w,s:wkNo(k.w),pl,n:N,dv:DIVS[before].n,p:me.p});"),
+   ("x.p+=Math.round((CPT[pl]||1)*(EVS[e].x||1))","x.p+=Math.round((CPT[pl]||1)*((EVS[e]||{}).x||1))"),
+   ("toast('✅ Wszystkie '+EVS.length+' turnieje tego tygodnia rozegrane – nowy sezon w czwartek')","toast('✅ Turniej tygodnia rozegrany – nowy sezon na innym polu w czwartek')"),
+   ("✅ Rozegrałeś cały tydzień! Tabela zamyka się w niedzielę o północy – w poniedziałek szatnia i nowy sezon.","✅ Turniej tygodnia rozegrany! Tabela zamyka się w czwartek rano – wtedy szatnia, medale dla top 3 i nowy sezon na innym polu."),
    ("<br>Medal trafił do gabloty w Pucharach 🏆</div>","<br>'+(pl>=1&&pl<=3?'Medal trafił do gabloty w Pucharach 🏆':'Medal do gabloty dostaje top 3 – powalcz w nowym sezonie!')+'</div>")]
 for a,b in R:
   n=s.count(a);assert n==1,(n,a[:60]);s=s.replace(a,b)
@@ -44,7 +47,7 @@ js="""<script>/* G28: koniec eventu Świetlista noc – zwykłe pole na końcu l
   const c=pick(W),cc=CARDS.find(x=>x.k==c),nm=cc?String(cc.n).replace(/^[^A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]+/,''):'Złotów';
   const SE=true?['summer','summer']:(()=>{const S=['summer','autumn','winter'],a=S[Math.floor(rnd(W*13+5)*3)],b=S[Math.floor(rnd(W*17+3)*3)];return[a,b]})();
   const SN={summer:'Lato',autumn:'Jesień',winter:'Zima'},IC={summer:'☀️',autumn:'🍂',winter:'❄️'};
-  EVS.length=0;EVS.push({n:nm+' · '+SN[SE[0]],c,s:SE[0],i:IC[SE[0]]},{n:nm+' · '+SN[SE[1]]+' · finał',c,s:SE[1],i:'🏆',x:1.5});
+  EVS.length=0;EVS.push({n:'Turniej tygodnia · '+nm,c,s:SE[0],i:'🏆'});
   try{if(typeof renderCareer=='function')setTimeout(()=>{try{renderCareer()}catch(e){}},50)}catch(e){}
  }
 }catch(e){console.warn('G28',e)}})();</script>
