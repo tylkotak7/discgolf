@@ -4,16 +4,16 @@ const unit=()=>new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);
 function mul(a,b){const c=new Float32Array(16);for(let j=0;j<4;j++)for(let k=0;k<4;k++)for(let i=0;i<4;i++)c[j*4+i]+=a[4*k+i]*b[4*j+k];return c}
 function matrix(t=[0,0,0],q=[0,0,0,1],s=[1,1,1]){const [x,y,z,w]=q;return new Float32Array([(1-2*(y*y+z*z))*s[0],2*(x*y+z*w)*s[0],2*(x*z-y*w)*s[0],0,2*(x*y-z*w)*s[1],(1-2*(x*x+z*z))*s[1],2*(y*z+x*w)*s[1],0,2*(x*z+y*w)*s[2],2*(y*z-x*w)*s[2],(1-2*(x*x+y*y))*s[2],0,...t,1])}
 async function loadGolfer(URL='gpt/golfer.glb'){
- const cn=document.createElement('canvas');cn.width=176;cn.height=176;
+ const cn=document.createElement('canvas');cn.width=320;cn.height=320;
  const gl=cn.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true});if(!gl)throw Error('WebGL2');
  const req=await fetch(URL);if(!req.ok)throw Error('model');const buf=await req.arrayBuffer(),dv=new DataView(buf),jl=dv.getUint32(12,true),g=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,jl))),bin=28+jl;
  const ac=i=>{const a=g.accessors[i],v=g.bufferViews[a.bufferView],T=({5126:Float32Array,5125:Uint32Array,5123:Uint16Array,5121:Uint8Array})[a.componentType];return new T(buf,bin+(v.byteOffset||0)+(a.byteOffset||0),a.count*({VEC2:2,VEC3:3,VEC4:4,MAT4:16,SCALAR:1})[a.type])};
  const vs=`#version 300 es
  precision highp float;layout(location=0) in vec3 p;layout(location=1) in vec3 n;layout(location=2) in vec2 uv;layout(location=3) in vec4 joints;layout(location=4) in vec4 weight;
- uniform mat4 skin[16];uniform float az;out vec2 v;out float shade;
- void main(){mat4 m=skin[int(joints.x)]*weight.x+skin[int(joints.y)]*weight.y+skin[int(joints.z)]*weight.z+skin[int(joints.w)]*weight.w;vec3 pos=(m*vec4(p,1)).xyz;vec3 normal=normalize(mat3(m)*n);float c=cos(az),s=sin(az);mat3 turn=mat3(c,0,-s,0,1,0,s,0,c);pos=turn*pos;normal=turn*normal;float h=pos.y*.91+pos.z*.415;float depth=pos.y*.415-pos.z*.91;gl_Position=vec4(-pos.x*.72,h*.73-.63,-depth*.20,1);shade=.67+.39*max(dot(normal,normalize(vec3(.45,.78,-.48))),0.)+.10*max(dot(normal,vec3(0.,.16,.98)),0.);v=uv;}`;
+ uniform mat4 skin[16];uniform float az;uniform float ol;out vec2 v;out float shade;out vec3 nr;
+ void main(){mat4 m=skin[int(joints.x)]*weight.x+skin[int(joints.y)]*weight.y+skin[int(joints.z)]*weight.z+skin[int(joints.w)]*weight.w;vec3 pos=(m*vec4(p,1)).xyz;vec3 normal=normalize(mat3(m)*n);float c=cos(az),s=sin(az);mat3 turn=mat3(c,0,-s,0,1,0,s,0,c);pos=turn*pos;normal=turn*normal;pos+=normal*ol;nr=normal;float h=pos.y*.91+pos.z*.415;float depth=pos.y*.415-pos.z*.91;gl_Position=vec4(-pos.x*.72,h*.73-.63,-depth*.20,1);shade=.67+.39*max(dot(normal,normalize(vec3(.45,.78,-.48))),0.)+.10*max(dot(normal,vec3(0.,.16,.98)),0.);v=uv;}`;
  const fs=`#version 300 es
- precision highp float;in vec2 v;in float shade;uniform sampler2D tex;out vec4 col;void main(){col=vec4(texture(tex,v).rgb*shade,1);}`;
+ precision highp float;in vec2 v;in float shade;in vec3 nr;uniform sampler2D tex;uniform float ol;out vec4 col;void main(){if(ol>0.){col=vec4(.09,.11,.10,1);return;}vec3 N=normalize(nr),L=normalize(vec3(.45,.78,-.48)),V=normalize(vec3(0.,.415,-.91));float d=dot(N,L)*.5+.5,t=smoothstep(.38,.66,d),rim=pow(1.-clamp(dot(N,V),0.,1.),3.);vec3 c=texture(tex,v).rgb;c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.18);vec3 lit=c*(.60+.50*t)*vec3(1.04,1.0,.95)+vec3(.95,.97,.85)*rim*.22;col=vec4(pow(lit,vec3(.94)),1);}`;
  function shader(t,src){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
  const prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error('shader');gl.useProgram(prog);
  const pr=g.meshes[g.meshes.length-1].primitives[0];['POSITION','NORMAL','TEXCOORD_0','JOINTS_0','WEIGHTS_0'].forEach((key,i)=>{const k=pr.attributes[key],a=g.accessors[k],b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,ac(k),gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,[3,3,2,4,4][i],a.componentType,false,0,0)});
@@ -23,7 +23,7 @@ async function loadGolfer(URL='gpt/golfer.glb'){
  window.__gTint=hex=>{try{const r0=parseInt(hex.slice(1,3),16),g0=parseInt(hex.slice(3,5),16),b0=parseInt(hex.slice(5,7),16),D=new ImageData(new Uint8ClampedArray(ORG.data),ORG.width,ORG.height),a=D.data;
   for(let i=0;i<a.length;i+=4){const r=a[i],G=a[i+1],b=a[i+2];if(r>60&&r>G*1.7&&r>b*1.25&&b>G*.8){const L=(r+G+b)/3/ 95;a[i]=Math.min(255,r0*L);a[i+1]=Math.min(255,g0*L);a[i+2]=Math.min(255,b0*L)}}
   gl.bindTexture(gl.TEXTURE_2D,TEX);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,D);gl.generateMipmap(gl.TEXTURE_2D)}catch(e){console.warn('tint',e)}};gl.enable(gl.DEPTH_TEST);
- const sk=g.skins[g.skins.length-1],ib=ac(sk.inverseBindMatrices),uniform=gl.getUniformLocation(prog,'skin[0]'),az=gl.getUniformLocation(prog,'az'),mats=new Float32Array(16*16),anims={};
+ const sk=g.skins[g.skins.length-1],ib=ac(sk.inverseBindMatrices),uniform=gl.getUniformLocation(prog,'skin[0]'),az=gl.getUniformLocation(prog,'az'),OL=gl.getUniformLocation(prog,'ol'),mats=new Float32Array(16*16),anims={};
  for(const a of g.animations)anims[a.name]=a.channels.map(c=>{const s=a.samplers[c.sampler];return {i:c.target.node,k:c.target.path,t:ac(s.input),v:ac(s.output)}});
  function lerpChannel(a,b,u,rotation){
    if(!rotation)return a.map((value,i)=>value*(1-u)+b[i]*u);
@@ -84,7 +84,7 @@ async function loadGolfer(URL='gpt/golfer.glb'){
      if(ex.up>0){const U={ArmR:[-.32,.94,.08],ForearmR:[-.12,.99,.05],ArmL:[.32,.94,.08],ForearmL:[.12,.99,.05]}[n.name];
        if(U){const a=[m[4],m[5],m[6]],w=Math.min(1,ex.up),d=a.map((v,k)=>v*(1-w)+U[k]*w);m=aimBone(m,d)}}
    }if(j>=0)mats.set(mul(m,ib.subarray(j*16,j*16+16)),j*16);for(const child of n.children||[])visit(child,m)}
- for(const root of g.scenes[0].nodes)visit(root,unit());gl.uniformMatrix4fv(uniform,false,mats);gl.uniform1f(az,yaw);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawElements(gl.TRIANGLES,g.accessors[pr.indices].count,g.accessors[pr.indices].componentType,0);return cn}
+ for(const root of g.scenes[0].nodes)visit(root,unit());gl.uniformMatrix4fv(uniform,false,mats);gl.uniform1f(az,yaw);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const N=g.accessors[pr.indices].count,CT=g.accessors[pr.indices].componentType;if(window.__noOutline){gl.uniform1f(OL,0);gl.disable(gl.CULL_FACE);gl.drawElements(gl.TRIANGLES,N,CT,0);return cn}gl.enable(gl.CULL_FACE);gl.cullFace(gl.FRONT);gl.uniform1f(OL,.016);gl.drawElements(gl.TRIANGLES,N,CT,0);gl.cullFace(gl.BACK);gl.uniform1f(OL,0);gl.disable(gl.CULL_FACE);gl.drawElements(gl.TRIANGLES,N,CT,0);return cn}
 }
 
 /* --- TEST: model 3D zawodnika (golfer.glb od GPT) w grze --- */
@@ -109,9 +109,9 @@ async function loadGolfer(URL='gpt/golfer.glb'){
   if(P.cel){ex.up=P.cel=='up'?1:P.cel=='fist'?.55:0;T=.042;yaw=Math.PI}
   if(window.__avlog){(window.__avl=window.__avl||[]).push([+P.A.toFixed(2),P.walk==null?null:+P.walk.toFixed(1),P.cel||null,P.idle,anim,+T.toFixed(2),+yaw.toFixed(2),ex.up]);if(window.__avl.length>20000)window.__avl.shift()}
   if(ex.br)ex.br=Math.round((ex.br%12.566)/12.566*16)/16*12.566;
-  const qT=anim=='Walk'?.05:.04,qY=P.idle?.09:.12;
+  const LIVE=!P.idle&&!window.__avQuant,qT=LIVE?.004:(anim=='Walk'?.05:.04),qY=LIVE?.01:(P.idle?.09:.12);
   const S=56,k=GK+anim+style+(Math.round(T/qT)*qT).toFixed(3)+(Math.round(yaw/qY)*qY).toFixed(2)+ex.up+(ex.br?ex.br.toFixed(2):'');
-  if(k!==lastK){const hit=FR.get(k);if(hit){cv=hit;lastK=k}else if(now-lastT>45){const src=RUN(anim,T,yaw,style,blend,ex);let c2=FR.size<160?document.createElement('canvas'):null;
+  if(k!==lastK){const hit=FR.get(k);if(hit){cv=hit;lastK=k}else if(LIVE||now-lastT>45){const src=RUN(anim,T,yaw,style,blend,ex);let c2=!LIVE&&FR.size<60?document.createElement('canvas'):null;
     if(c2){c2.width=src.width;c2.height=src.height;c2.getContext('2d').drawImage(src,0,0);FR.set(k,c2);cv=c2}else cv=src;lastK=k;lastT=now}}
   if(cv)x.drawImage(cv,-S*.54,-S*.88,S*1.08,S*1.08);else return old.apply(this,arguments)};
 })();
