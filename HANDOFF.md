@@ -124,7 +124,7 @@ Playwright + Chromium; skrypty robiłem w /home/claude/t (sw.py – zrzut dołka
 - Odpowiadaj po polsku, krótko i konkretnie.
 - Zawsze `git pull` przed edycją (użytkownik pracuje w kilku oknach).
 - Każde wypchnięcie: podbij wersję w `sw.js` (`discgolf-vN`) i w
-  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v296**.
+  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v297**.
 - „Co nowego” (`const CHG=[...]`): własne, krótkie zdania, bez procentów. Nie wpisuj tam
   rzeczy, o które użytkownik prosił, by ich nie ogłaszać (np. ukryty panel 6666, teksty NPC).
 - Eksperymenty / duże zmiany grafiki → najpierw plik TESTOWY (np. `discgolf_TEST_x.html`)
@@ -216,3 +216,4 @@ W build3_ (g2patch.py, nakładany po p90patch): źdźbła trawy po h.urb (wykryc
 - p213: usunięte budowanie po trafieniu (zamulało animację ACE); zostaje __b3a i __prebuild.
 - v295 (08.12): Kariera bez karty nocy (.kcc.nocc ukryte); putt: rant = zewnętrzna połowa zielonego (err>.5), 50% odbicia: łańcuchy 0,8–2,6 m / czapka 7–11 m (hook w hole + step putta); zw ×0.9 (>15 m) / ×0.8 (≤15 m); 6 postaci gpt/postac_{f,m}{0-2}.webp + maska koszulki _m.png (SV.char.v), numer na piersi, avatarSVG nadpisany (głowa z grafiki); okienko kumpla tylko w menu; test.py fizyka bez losowych drzew.
 - v296 (08.12): test_gpt_avatar.js – canvas 320, kontur (cull FRONT + ol=.016), toon/rim światło w fragment shaderze, animacja na żywo poza idle (LIVE), cache 60 klatek.
+- v297 (08.12): putt – czerwony słupek (RW=zw*.24 na środku) gdy przeszkoda (blocked) albo wiatr ≥4 m/s → pudło (gałęzie/zawiało), info pod paskiem; test_ptr.js – Trening putta (layout ptr, 10 stacji na grafikach Złotowa, drzewo dorysowane na 5 m, naturalne na 10/18 m, BON); monety za cudzą mapkę (dg_mcoin, raz dziennie, max 30); CARDS bez zlotow/lubon/miedzy; test.py fizyka na z22 (wzorzec 433).
