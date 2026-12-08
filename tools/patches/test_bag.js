@@ -17,7 +17,7 @@
  try{if(AD.coll){AD.coll.d='Kup 3 dyski w sklepie.'}}catch(e){}
  setInterval(()=>{try{if((SV.ltd||[]).length>=3&&!SV.ach.coll)unlock('coll')}catch(e){}},3000);
  /* bag: bez listy firm */
- const css=document.createElement('style');css.textContent='#brands,#brands+.tip,.kcc.nocc{display:none!important}#v-bag h4.sub.kumh{display:none!important}#dlist .wear{display:block;font:600 11px system-ui;color:#c9b48a;margin-top:1px}';document.head.appendChild(css);
+ const css=document.createElement('style');css.textContent='#brands,#brands+.tip,.kcc.nocc,#spcap{display:none!important}#v-bag h4.sub.kumh{display:none!important}#dlist .wear{display:block;font:600 11px system-ui;color:#c9b48a;margin-top:1px}';document.head.appendChild(css);
  document.querySelectorAll('#v-bag h4.sub').forEach(h=>{if(/Firmy dysk/.test(h.textContent))h.classList.add('kumh')});
  const _rb=renderBag;renderBag=function(){const r=_rb.apply(this,arguments);try{
   const m=$('bagmsg');if(m)m.textContent='Używane dyski od kumpla – trochę pobite, ale latają jak trzeba';
