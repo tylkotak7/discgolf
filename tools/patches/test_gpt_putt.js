@@ -5,7 +5,7 @@
  st.textContent='#ptm{position:fixed;left:50%;transform:translate(-50%,-50%);top:50%;margin-top:-20px;width:min(86vw,360px);z-index:40;display:none;background:rgba(10,24,14,.86);border:1px solid rgba(160,220,140,.35);border-radius:16px;padding:9px 12px 10px;box-shadow:0 8px 26px rgba(0,0,0,.45);animation:ptin .35s ease-out;font-family:system-ui,sans-serif;color:#eaf6e4;backdrop-filter:blur(6px)}'+
  '#ptm .pth{display:flex;justify-content:space-between;align-items:baseline;font:800 14px system-ui;margin-bottom:6px}#ptm .pth small{font:600 11px system-ui;opacity:.75}'+
  '#ptm .ptt{position:relative;height:18px;border-radius:9px;background:#13241a;border:1px solid #4d6b4a;overflow:hidden}'+
- '#ptz{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#2fbf5a,#7dff9a,#2fbf5a);box-shadow:0 0 10px rgba(125,255,154,.6)}'+
+ '#ptz{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#c9a227 0 15%,#2fbf5a 15%,#7dff9a 50%,#2fbf5a 85%,#c9a227 85%);box-shadow:0 0 10px rgba(125,255,154,.6)}'+
  '#ptc{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(255,255,255,.75)}'+
  '#ptn{position:absolute;left:0;top:-3px;bottom:-3px;width:4px;margin-left:-2px;will-change:transform;border-radius:2px;background:#fff;box-shadow:0 0 6px #fff}'+
  '#ptb{position:fixed;left:50%;top:66%;transform:translate(-50%,-50%);z-index:41;display:none;width:min(72vw,300px);height:56px;box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 0 3px rgba(10,24,14,.55);border:0;border-radius:12px;background:linear-gradient(#9ff0a8,#3fcf62);color:#0b2412;font:900 16px system-ui;letter-spacing:.12em}#ptb:active{transform:translate(-50%,-50%) scale(.96)}#ptb:not(.arm){background:linear-gradient(#fff3c4,#f0c24a)!important;color:#3a2a05!important}#ptb{font-size:19px!important}';
@@ -39,7 +39,17 @@
   const k=hi+':'+Math.round(lie.x)+':'+Math.round(lie.y);if(k!==key){key=k;setup(d)}
   if(el.style.display!='block'){el.style.display='block';btn.style.display='block'}}
  loop();
- function launch(d,made,err,v){const h=holes[hi],D=discs[0];busy=1;if(made){document.body.classList.add('notap');clearTimeout(window.__ntT);window.__ntT=setTimeout(()=>document.body.classList.remove('notap'),5500)}el.style.display='none';btn.style.display='none';
+ /* 08.12: rant – dysk dolatuje do kosza, ale łańcuchy go wypluwają (1–3 m) albo czapka odrzuca (ok. 10 m) */
+ try{const _ho=hole;hole=function(){const d=disc;try{
+  if(d&&d.rim&&!d.rimDone){const h=holes[hi],MM=h.M||M,K=KSf(),dir=Math.atan2(h.b[0]-(window.__L0p||lie).x,-(h.b[1]-(window.__L0p||lie).y)),cz=d.rim==2;
+   const dist=cz?7+Math.random()*4:.8+Math.random()*1.8,ang=dir+(cz?(Math.random()-.5)*1.4:(Math.random()<.5?-1:1)*(.7+Math.random()*1.3));
+   d.rimDone=1;d.pm=0;d.pt=null;d.x=h.b[0];d.y=h.b[1];d.a=ang;d.v=(dist/MM)*(1-d.D.dec)+.5*K;d.v0=Math.max(d.v0||0,d.v);d.trail=[[d.x,d.y,0]];
+   document.body.classList.remove('notap');try{navigator.vibrate&&navigator.vibrate([40,30,60])}catch(e){}
+   if(cz){try{snd('trunk')}catch(e){}pill('🧢 Czapka! Dysk odbił się od daszka kosza')}else{try{chains()}catch(e){}try{CS={t0:performance.now(),b:h.b}}catch(e){}pill('⛓️ Wypluło z łańcuchów!')}
+   return}
+  if(d&&d.rimDone){if(d.v<.5*KSf()){const h=holes[hi];d.x=Math.max(6,Math.min(W-6,d.x));d.y=Math.max(6,Math.min(H-6,d.y));try{addMark(d)}catch(e){}lie={x:d.x,y:d.y};disc=null;try{hud()}catch(e){}}return}
+ }catch(e){console.warn('rim',e)}return _ho.apply(this,arguments)}}catch(e){console.warn('rim hook',e)}
+ function launch(d,made,err,v,rim){const h=holes[hi],D=discs[0];busy=1;if(made){document.body.classList.add('notap');clearTimeout(window.__ntT);window.__ntT=setTimeout(()=>document.body.classList.remove('notap'),5500)}el.style.display='none';btn.style.display='none';
   let tgt=d,lat=0,why='';
   if(!made){const e=cl(err-1,0,3),s=v<zc?-1:1;   /* lewo od zielonego = za słabo, prawo = za mocno */
    tgt=d+s*(1.2+1.6*e+Math.random()*.8);lat=(Math.random()<.5?-1:1)*(Math.max(1.7,16*M*Math.max(1,tgt/Math.max(1,d)))+1.0*e*Math.random());why=s<0?'za krótko':'za mocno'}
@@ -48,9 +58,10 @@
   const a0=Math.atan2(h.b[0]-lie.x,-(h.b[1]-lie.y)),a=a0+Math.atan2(lat,Math.max(1,d));
   const pw=.09+tgt*.91/48,v0=pw*D.v*KSf()*SLK();
   try{wind.s=wind.s}catch(e){}
-  throws++;window.__pa=performance.now();
+  throws++;window.__pa=performance.now();window.__L0p={x:lie.x,y:lie.y};
   const ux=Math.sin(a0),uy=-Math.cos(a0),pt=made?null:{x:lie.x+(ux*tgt-uy*lat)/M,y:lie.y+(uy*tgt+ux*lat)/M};
   disc={x:lie.x,y:lie.y,a,v:v0,v0,D,h:1,trail:[],pm:made?1:0,pt,g3drop:1,pd:d,perf:err<.25};
+  if(rim&&disc)disc.rim=rim;
   if(!made)setTimeout(()=>{try{pill('😬 Pudło – '+why)}catch(e){}},150);
   setTimeout(()=>{busy=0},900)}
  $$('ptb').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!can())return;const d=dist();if(!(d>MIN&&d<=MAX))return;
@@ -59,13 +70,14 @@
    if(an&&an.currentTime!=null){const ct=(an.currentTime-lag)/1000/per,c=((ct%2)+2)%2;v=cl(1-Math.abs(1-c),0,1)}
    else{const m=new DOMMatrix(getComputedStyle(n).transform),tw=n.parentNode.clientWidth;if(tw)v=cl(m.m41/tw,0,1)}window.__puttLag=lag}catch(x){}
   const twp=TW||($$('ptn').parentNode.clientWidth)||300,err=Math.abs(v-zc)*twp/(zw*twp/2+(d>=15?1:3)),made=err<=1;/* 06.12: +4 px tolerancji – igła z poświatą wizualnie wchodzi w zielone wcześniej niż jej środek */try{navigator.vibrate&&navigator.vibrate(made?[20,40,20]:30)}catch(x){}
-  const n=$$('ptn');n.style.animation='none';setN(v);launch(d,made,err,v)},true);
+  let rim=0;if(made&&err>.7&&Math.random()<.5)rim=Math.random()<.25?2:1;/* 08.12: brzeg zielonego (złoty pasek) = 50% szans na odbicie */
+  const n=$$('ptn');n.style.animation='none';setN(v);launch(d,made,err,v,rim)},true);
  el.addEventListener('pointerdown',e=>e.stopPropagation());btn.addEventListener('click',e=>e.stopPropagation());
  /* udany putt: dysk naprowadzany na kosz, zaliczenie przy koszu */
  const _sp=step;step=function(){const d=disc;if(d&&d.pt){d.a=Math.atan2(d.pt.x-d.x,-(d.pt.y-d.y));if(Math.hypot(d.pt.x-d.x,d.pt.y-d.y)*M<.4)d.v=Math.min(d.v,.5*KSf()*1.01)}
   if(!d||!d.pm)return _sp.apply(this,arguments);const h=holes[hi];
   d.a=Math.atan2(h.b[0]-d.x,-(h.b[1]-d.y));
-  if(Math.hypot(d.x-h.b[0],d.y-h.b[1])<=Math.max(14,d.v*1.6)||Math.hypot(d.x-h.b[0],d.y-h.b[1])*M<=1.1||d.v<.6*KSf()){document.body.classList.add('notap');setTimeout(()=>document.body.classList.remove('notap'),4500);disc=null;lie={x:h.b[0],y:h.b[1]};try{sfx.chains()}catch(e){}
+  if(Math.hypot(d.x-h.b[0],d.y-h.b[1])<=Math.max(14,d.v*1.6)||Math.hypot(d.x-h.b[0],d.y-h.b[1])*M<=1.1||d.v<.6*KSf()){if(d.rim&&!d.rimDone){try{hole()}catch(e){console.warn('rim',e)}return}document.body.classList.add('notap');setTimeout(()=>document.body.classList.remove('notap'),4500);disc=null;lie={x:h.b[0],y:h.b[1]};try{sfx.chains()}catch(e){}
    try{pill((d.perf?'💯 Idealny putt':'🎯 Putt')+' z '+Math.round(d.pd)+' m!')}catch(e){}try{hole()}catch(e){console.warn('putt hole',e)}return}
   return _sp.apply(this,arguments)};
  window.__puttTest={vis:()=>{const n=$$('ptn'),m=new DOMMatrix(getComputedStyle(n).transform);return m.m41/n.parentNode.clientWidth},val,get zc(){return zc},get zw(){return zw},get per(){return per},launch,can};
