@@ -124,7 +124,7 @@ Playwright + Chromium; skrypty robiłem w /home/claude/t (sw.py – zrzut dołka
 - Odpowiadaj po polsku, krótko i konkretnie.
 - Zawsze `git pull` przed edycją (użytkownik pracuje w kilku oknach).
 - Każde wypchnięcie: podbij wersję w `sw.js` (`discgolf-vN`) i w
-  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v299**.
+  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v300**.
 - „Co nowego” (`const CHG=[...]`): własne, krótkie zdania, bez procentów. Nie wpisuj tam
   rzeczy, o które użytkownik prosił, by ich nie ogłaszać (np. ukryty panel 6666, teksty NPC).
 - Eksperymenty / duże zmiany grafiki → najpierw plik TESTOWY (np. `discgolf_TEST_x.html`)
@@ -221,3 +221,4 @@ W build3_ (g2patch.py, nakładany po p90patch): źdźbła trawy po h.urb (wykryc
 - v299 (08.12): test_gpt_life.js – auta/NPC po nazwie dołka tylko gdy layout=='mznew' (Złotów 2 też ma nazwę „Przy drodze”).
 - v299 (08.12, c.d.): gpt/life/car_*.webp (auta przemalowane multiply), ROAD/WALK kluczowane 'pole|nazwa', Złotów 12 droga za koszem + teksty kierowcy (CLINES), przechodnie npc_*.webp na ścieżkach; medale gpt/res/medal_*.webp (gablota+szatnia, g31); #end tło round_bg.webp; THB.ptr thumb_ptr.webp; c_week działa z 1 turniejem.
 - v299: czerwone słupki putta po bokach (zc±zw/4, szer. zw*.09).
+- v300 (09.12): test_tur.js – turnieje w kalendarzu (pokoje/T-KOD lub kariera/pk-T-KOD, kind:'sched', st, L, rd, ppl ≤8), lobby #tsbox, okienko #tspop od st-2min do st+15min, window.__TSch (NIE __TS – zajęte przez drzewa), wiele rund, tabela .tsend, nagrody 100/60/30 (dg_tspaid); g31 – window.__ONf/__onEnter/__onSend/__onSh/__onRS, pokój max 8 (ON.max), ts w send().
