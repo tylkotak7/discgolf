@@ -2,13 +2,15 @@
 (function(){try{
  const SX=x=>x*W/1024,SY=y=>y*H/1536;
  const ROAD={
-  'Przy drodze':{pts:[[176,-90],[176,1630]],lane:15,len:58,wid:23,kmh:[45,70]},
-  'Pod szosą':{pts:[[400,-60],[430,-12],[1024,240],[1120,282]],lane:13,len:46,wid:19,kmh:[50,80]},
-  'Przy szosie':{pts:[[118,-90],[118,0],[172,300],[225,500],[265,650],[325,900],[365,1000],[400,1250],[410,1536],[412,1640]],lane:14,len:46,wid:19,kmh:[45,75]},
-  'Nad potokiem':{pts:[[85,-90],[86,0],[88,600],[110,800],[160,960],[225,1120],[270,1280],[315,1440],[338,1560],[350,1640]],lane:14,len:46,wid:19,kmh:[35,55]}
+  'mznew|Przy drodze':{pts:[[176,-90],[176,1630]],lane:15,len:58,wid:23,kmh:[45,70]},
+  'mznew|Pod szosą':{pts:[[400,-60],[430,-12],[1024,240],[1120,282]],lane:13,len:46,wid:19,kmh:[50,80]},
+  'mznew|Przy szosie':{pts:[[118,-90],[118,0],[172,300],[225,500],[265,650],[325,900],[365,1000],[400,1250],[410,1536],[412,1640]],lane:14,len:46,wid:19,kmh:[45,75]},
+  'mznew|Nad potokiem':{pts:[[85,-90],[86,0],[88,600],[110,800],[160,960],[225,1120],[270,1280],[315,1440],[338,1560],[350,1640]],lane:14,len:46,wid:19,kmh:[35,55]}
+,
+  'zlnew|Na rozstaju':{pts:[[-90,444],[1120,444]],lane:3,len:78,wid:32,kmh:[22,38],talk:1}
  };
  const COLS=['#c8322b','#f2f2ee','#1f2a36','#2f6fd0','#9aa3ab','#e0b020','#2e7d4f','#6b2a2a'];
- const hn=()=>{try{return layout=='mznew'&&holes&&holes[hi]&&holes[hi].g3?holes[hi].name:null}catch(e){return null}};/* 08.12: tylko Międzybłocie – Złotów ma dołek o tej samej nazwie */
+ const hn=()=>{try{return (layout=='mznew'||layout=='zlnew')&&holes&&holes[hi]&&holes[hi].g3?layout+'|'+holes[hi].name:null}catch(e){return null}};/* 08.12: klucz = pole|nazwa dołka */
  /* --- geometria drogi --- */
  function prep(R){if(R.L)return R;R.P=R.pts.map(([x,y])=>[SX(x),SY(y)]);R.cum=[0];for(let i=1;i<R.P.length;i++)R.cum.push(R.cum[i-1]+Math.hypot(R.P[i][0]-R.P[i-1][0],R.P[i][1]-R.P[i-1][1]));R.L=R.cum[R.cum.length-1];return R}
  function at(R,s,side){s=Math.max(0,Math.min(R.L,s));let i=1;while(i<R.cum.length-1&&R.cum[i]<s)i++;const a=R.P[i-1],b=R.P[i],f=(s-R.cum[i-1])/((R.cum[i]-R.cum[i-1])||1),dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1,ux=dx/n,uy=dy/n,o=SX(R.lane)*side;
@@ -18,18 +20,27 @@
   CARS.push({R,dir,s:dir>0?0:R.L,v:k/3.6/M0,col:COLS[(Math.random()*COLS.length)|0],t:now,van:Math.random()<.2})}
  function honk(){try{if(typeof SND!='undefined'&&!SND.on)return;const c=aud();if(!c)return;const t=c.currentTime,out=(typeof SND!='undefined'&&SND.m)||c.destination;
   for(const [f,d] of [[420,0],[530,0]]){const o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.02);g.gain.setValueAtTime(.12,t+.32);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(g);g.connect(out);o.start(t+d);o.stop(t+.42)}}catch(e){}}
- function drawCar(c,now){const R=c.R,p=at(R,c.s,c.dir),L=SX(R.len)*(c.van?1.15:1),Wd=SX(R.wid),a=p.ang+(c.dir<0?Math.PI:0);
+ /* 08.12: auta z grafiki GPT (białe, przemalowane na kolor) */
+ const CIMG=['hatch','wagon','van'].map(n=>{const im=new Image();im.src='gpt/life/car_'+n+'.webp';return im}),CT=new Map();
+ function tinted(t,col){const k=t+col;if(CT.has(k))return CT.get(k);const im=CIMG[t];if(!im.complete||!im.naturalWidth)return null;const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='multiply';x.fillStyle=col;x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation='destination-in';x.drawImage(im,0,0);CT.set(k,c);return c}
+ const CLINES=['Spadam na Międzybłocie – Złotów jest dla amatorów!','Uważaj na lakier, mistrzu!','Ej, kosz jest tam, nie tu!','Ładny rzut… jak na Złotów.','Co tak wolno? Rzucaj wreszcie!','Na Międzybłociu by poszło birdie!'];
+ function drawCar(c,now){const R=c.R,p=at(R,c.s,c.dir),t=c.type==null?(c.type=c.van?2:Math.random()<.5?0:1):c.type,L=SX(R.len)*(t==2?1.12:t==1?1.06:1),Wd=SX(R.wid),a=p.ang+(c.dir<0?Math.PI:0);
   g.save();g.translate(p.x,p.y);
-  g.save();g.translate(L*.12,Wd*.32);g.rotate(a);g.fillStyle='rgba(8,18,10,.35)';g.beginPath();g.roundRect(-L/2,-Wd/2,L,Wd,Wd*.35);g.fill();g.restore();
-  g.rotate(a);
-  g.fillStyle=c.col;g.beginPath();g.roundRect(-L/2,-Wd/2,L,Wd,Wd*.32);g.fill();
-  g.fillStyle='rgba(0,0,0,.25)';g.fillRect(-L/2+1,-Wd/2,L-2,Wd*.12);g.fillRect(-L/2+1,Wd/2-Wd*.12,L-2,Wd*.12);
-  if(c.van){g.fillStyle='rgba(255,255,255,.18)';g.fillRect(-L*.42,-Wd*.38,L*.62,Wd*.76)}
-  else{g.fillStyle='rgba(20,30,40,.85)';g.beginPath();g.roundRect(-L*.2,-Wd*.38,L*.42,Wd*.76,Wd*.2);g.fill();g.fillStyle=c.col;g.fillRect(-L*.1,-Wd*.32,L*.22,Wd*.64)}
-  g.fillStyle='rgba(150,200,230,.9)';g.beginPath();g.roundRect(L*.2,-Wd*.36,L*.1,Wd*.72,2);g.fill();g.fillStyle='rgba(150,200,230,.7)';g.fillRect(-L*.36,-Wd*.32,L*.07,Wd*.64);
-  g.fillStyle='#fff6c8';g.fillRect(L/2-1.6,-Wd*.4,1.6,Wd*.18);g.fillRect(L/2-1.6,Wd*.22,1.6,Wd*.18);
-  g.fillStyle='#d42020';g.fillRect(-L/2,-Wd*.4,1.4,Wd*.16);g.fillRect(-L/2,Wd*.24,1.4,Wd*.16);
-  g.restore()}
+  g.save();g.translate(L*.1,Wd*.3);g.rotate(a);g.fillStyle='rgba(8,18,10,.32)';g.beginPath();g.roundRect(-L/2,-Wd/2,L,Wd,Wd*.35);g.fill();g.restore();
+  g.rotate(a);const sp=tinted(t,c.col);
+  if(sp){g.rotate(Math.PI/2);g.drawImage(sp,-Wd/2,-L/2,Wd,L)}else{g.fillStyle=c.col;g.beginPath();g.roundRect(-L/2,-Wd/2,L,Wd,Wd*.32);g.fill()}
+  g.restore();
+  if(R.talk){const f=c.s/R.L,mid=c.dir>0?f>.18&&f<.62:f<.82&&f>.38;if(mid&&!c.said){c.said=1;c.say=CLINES[(Math.random()*CLINES.length)|0];c.sayT=now+2600}
+   if(c.say&&now<c.sayT){g.save();g.font='800 7.5px "Baloo 2",system-ui';const w=g.measureText(c.say).width+10,bx=Math.max(4,Math.min(W-w-4,p.x-w/2)),by=p.y-Wd-16;g.fillStyle='rgba(255,255,255,.94)';g.beginPath();g.roundRect(bx,by,w,13,6);g.fill();g.beginPath();g.moveTo(p.x-3,by+13);g.lineTo(p.x+3,by+13);g.lineTo(p.x,by+18);g.fill();g.fillStyle='#1b2a1f';g.textAlign='center';g.textBaseline='middle';g.fillText(c.say,bx+w/2,by+6.8);g.restore()}}}
+ /* 08.12: przechodnie (biegacz, pan z psem, mama z wózkiem, dyskgolfista) na ścieżkach */
+ const WIMG=['jogger','dog','stroller','golfer'].map(n=>{const im=new Image();im.src='gpt/life/npc_'+n+'.webp';return im});
+ const WALK={'zlnew|Na rozstaju':{pts:[[333,1600],[333,447],[1120,447]],lane:0},'mznew|Przy drodze':{pts:[[176,-90],[176,1630]],lane:30},'mznew|Nad potokiem':{pts:[[85,-90],[86,0],[88,600],[110,800],[160,960],[225,1120],[270,1280],[315,1440],[338,1560],[350,1640]],lane:26}};
+ let WK=[],nextW=0,wHole=null;
+ function drawWalkers(n,now){if(n!==wHole){WK=[];wHole=n;nextW=now+3000+Math.random()*5000}const P=WALK[n];if(!P)return;const R=prep(P);
+  if(now>nextW&&WK.length<2){const t=(Math.random()*4)|0,dir=Math.random()<.5?1:-1;WK.push({t,dir,s:dir>0?0:R.L,v:(t==0?2.8:1.3)/holes[hi].M,t0:now,side:Math.random()<.5?1:-1});nextW=now+12000+Math.random()*14000}
+  for(let i=WK.length-1;i>=0;i--){const w=WK[i],dt=Math.min(.1,(now-w.t0)/1000);w.t0=now;w.s+=w.v*dt*w.dir;if(w.s<-20||w.s>R.L+20){WK.splice(i,1);continue}
+   const p=at(R,w.s,w.side),im=WIMG[w.t];if(!im.complete||!im.naturalWidth)continue;const hH=SX(w.t==1?48:54),wW=hH*im.naturalWidth/im.naturalHeight,a=p.ang+(w.dir<0?Math.PI:0)+Math.PI/2,bob=Math.sin(now/(w.t==0?90:160))*.6;
+   g.save();g.translate(p.x,p.y+bob);g.rotate(a);g.globalAlpha=.25;g.fillStyle='#08120a';g.beginPath();g.ellipse(2,3,wW*.35,hH*.3,0,0,7);g.fill();g.globalAlpha=1;g.drawImage(im,-wW/2,-hH/2,wW,hH);g.restore()}}
  /* --- NPC Zbychu --- */
  const NPC={name:'Zbychu',px:[242,1150],c:{skin:1,g:'m',shirt:2,pants:1,cap:2,hc:2,hair:1},say:null,until:0,next:0,i:0,swing:0};
  const LINES=['Forhend to nie wstyd, młody. Forhend to styl życia.','Nadgarstek luźny, łokieć przy ciele… i fruuu!','Ja tylko forhendem. Bekhend jest dla ludzi z czasem.','Raz forhendem przerzuciłem kombajn. Serio.',
@@ -82,11 +93,12 @@
   const R=n&&ROAD[n]?prep(ROAD[n]):null;
   if(R){if(now>nextCar){spawn(R,now);nextCar=now+5000+Math.random()*7000}
    for(let i=CARS.length-1;i>=0;i--){const c=CARS[i],dt=Math.min(.1,(now-c.t)/1000);c.t=now;if(!c.stop||now>c.stop)c.s+=c.v*dt*c.dir;if(c.s<-30||c.s>c.R.L+30){CARS.splice(i,1);continue}drawCar(c,now)}}
-  if(n==='Na miedzy')drawNPC(now)}catch(e){}try{drawFlag(performance.now())}catch(e){}try{drawHit()}catch(e){}return _dp.apply(this,arguments)};
+  try{drawWalkers(n,now)}catch(e){}
+  if(n==='mznew|Na miedzy')drawNPC(now)}catch(e){}try{drawFlag(performance.now())}catch(e){}try{drawHit()}catch(e){}return _dp.apply(this,arguments)};
  /* --- dysk vs auto + reakcje NPC --- */
  let lastDisc=null;
  const _st=step;step=function(){const d=disc;
-  if(d&&d!==lastDisc){lastDisc=d;window.__cause=null;if(hn()==='Na miedzy'&&!d.pm&&!d.pt){setTimeout(()=>{bubble((typeof hand!='undefined'&&hand<0?R_FH:R_BH)[(Math.random()*3)|0])},700)}}
+  if(d&&d!==lastDisc){lastDisc=d;window.__cause=null;if(hn()==='mznew|Na miedzy'&&!d.pm&&!d.pt){setTimeout(()=>{bubble((typeof hand!='undefined'&&hand<0?R_FH:R_BH)[(Math.random()*3)|0])},700)}}
   const r=_st.apply(this,arguments);
   try{if(disc&&disc===d&&CARS.length&&!d.carHit){const zm=altNow(d)*.19;if(zm<1.6){for(const c of CARS){const p=at(c.R,c.s,c.dir),L=SX(c.R.len),Wd=SX(c.R.wid),a=p.ang,dx=d.x-p.x,dy=d.y-p.y,u=dx*Math.cos(a)+dy*Math.sin(a),v=-dx*Math.sin(a)+dy*Math.cos(a);
    if(Math.abs(u)<L/2+1.5&&Math.abs(v)<Wd/2+1.5){d.carHit=1;d.a+=Math.PI*(.6+Math.random()*.5);d.v*=.35;c.stop=performance.now()+1600;honk();window.__cause='🚗 trafił w auto';pill('🚗 Trafiłeś w auto! Kierowca trąbi…');break}}}}}catch(e){}

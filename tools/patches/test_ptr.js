@@ -16,7 +16,8 @@
  const _b3=build3;build3=function(h,wn){const c=_b3.apply(this,arguments);try{if(h&&h.ptr&&h._tr&&c&&c.getContext)paintTree(h,c)}catch(e){console.warn('ptr tree',e)}return c};
  const _s=start;start=function(){if(layout=='ptr')holes=PTRH;return _s.apply(this,arguments)};
  const _ld=load;load=function(){const r=_ld.apply(this,arguments);try{if(layout=='ptr'){const h=holes[hi];setTimeout(()=>{try{pill('🎯 '+h.name+(h._tr||hi==2||hi==5?' · 🌳 drzewo na linii':''))}catch(e){}},900)}}catch(e){}return r};
- try{window.THB=window.THB||{};window.THB.ptr='gpt/zl3.webp'}catch(e){}
+ try{window.THB=window.THB||{};window.THB.ptr='gpt/res/thumb_ptr.webp'}catch(e){}
+ try{const st=document.createElement('style');st.textContent='#end{background:linear-gradient(rgba(8,20,12,.50),rgba(8,20,12,.78)),url(gpt/res/round_bg.webp) center/cover no-repeat!important}';document.head.appendChild(st)}catch(e){}
  for(const k of ['zlotow','lubon','miedzy']){const i=CARDS.findIndex(c=>c.k==k);if(i>=0)CARDS.splice(i,1)}
  if(!CARDS.some(c=>c.k=='ptr'))CARDS.push({k:'ptr',n:'🎯 Trening putta',d:'10 stacji · 5–25 m · drzewa na 5, 10 i 18 m',hl:()=>PTRH,bp:'50% 30%'});
  try{if(['zlotow','lubon','miedzy'].includes(layout))selLayout('zlnew')}catch(e){}
