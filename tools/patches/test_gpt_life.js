@@ -8,7 +8,7 @@
   'Nad potokiem':{pts:[[85,-90],[86,0],[88,600],[110,800],[160,960],[225,1120],[270,1280],[315,1440],[338,1560],[350,1640]],lane:14,len:46,wid:19,kmh:[35,55]}
  };
  const COLS=['#c8322b','#f2f2ee','#1f2a36','#2f6fd0','#9aa3ab','#e0b020','#2e7d4f','#6b2a2a'];
- const hn=()=>{try{return holes&&holes[hi]&&holes[hi].g3?holes[hi].name:null}catch(e){return null}};
+ const hn=()=>{try{return layout=='mznew'&&holes&&holes[hi]&&holes[hi].g3?holes[hi].name:null}catch(e){return null}};/* 08.12: tylko Międzybłocie – Złotów ma dołek o tej samej nazwie */
  /* --- geometria drogi --- */
  function prep(R){if(R.L)return R;R.P=R.pts.map(([x,y])=>[SX(x),SY(y)]);R.cum=[0];for(let i=1;i<R.P.length;i++)R.cum.push(R.cum[i-1]+Math.hypot(R.P[i][0]-R.P[i-1][0],R.P[i][1]-R.P[i-1][1]));R.L=R.cum[R.cum.length-1];return R}
  function at(R,s,side){s=Math.max(0,Math.min(R.L,s));let i=1;while(i<R.cum.length-1&&R.cum[i]<s)i++;const a=R.P[i-1],b=R.P[i],f=(s-R.cum[i-1])/((R.cum[i]-R.cum[i-1])||1),dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1,ux=dx/n,uy=dy/n,o=SX(R.lane)*side;

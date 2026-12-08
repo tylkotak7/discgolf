@@ -124,7 +124,7 @@ Playwright + Chromium; skrypty robiłem w /home/claude/t (sw.py – zrzut dołka
 - Odpowiadaj po polsku, krótko i konkretnie.
 - Zawsze `git pull` przed edycją (użytkownik pracuje w kilku oknach).
 - Każde wypchnięcie: podbij wersję w `sw.js` (`discgolf-vN`) i w
-  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v298**.
+  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v299**.
 - „Co nowego” (`const CHG=[...]`): własne, krótkie zdania, bez procentów. Nie wpisuj tam
   rzeczy, o które użytkownik prosił, by ich nie ogłaszać (np. ukryty panel 6666, teksty NPC).
 - Eksperymenty / duże zmiany grafiki → najpierw plik TESTOWY (np. `discgolf_TEST_x.html`)
@@ -218,3 +218,4 @@ W build3_ (g2patch.py, nakładany po p90patch): źdźbła trawy po h.urb (wykryc
 - v296 (08.12): test_gpt_avatar.js – canvas 320, kontur (cull FRONT + ol=.016), toon/rim światło w fragment shaderze, animacja na żywo poza idle (LIVE), cache 60 klatek.
 - v297 (08.12): putt – czerwony słupek (RW=zw*.24 na środku) gdy przeszkoda (blocked) albo wiatr ≥4 m/s → pudło (gałęzie/zawiało), info pod paskiem; test_ptr.js – Trening putta (layout ptr, 10 stacji na grafikach Złotowa, drzewo dorysowane na 5 m, naturalne na 10/18 m, BON); monety za cudzą mapkę (dg_mcoin, raz dziennie, max 30); CARDS bez zlotow/lubon/miedzy; test.py fizyka na z22 (wzorzec 433).
 - v298 (08.12): 8 postaci gpt/postac_{f,m}{0-3} (zip od usera), BB zaktualizowane, Wygląd 4 przyciski; czapki eventowe wyłączone (#spcap ukryte, grupa Czapki usunięta z gabloty – g31).
+- v299 (08.12): test_gpt_life.js – auta/NPC po nazwie dołka tylko gdy layout=='mznew' (Złotów 2 też ma nazwę „Przy drodze”).
