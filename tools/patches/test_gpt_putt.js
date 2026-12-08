@@ -5,7 +5,7 @@
  st.textContent='#ptm{position:fixed;left:50%;transform:translate(-50%,-50%);top:50%;margin-top:-20px;width:min(86vw,360px);z-index:40;display:none;background:rgba(10,24,14,.86);border:1px solid rgba(160,220,140,.35);border-radius:16px;padding:9px 12px 10px;box-shadow:0 8px 26px rgba(0,0,0,.45);animation:ptin .35s ease-out;font-family:system-ui,sans-serif;color:#eaf6e4;backdrop-filter:blur(6px)}'+
  '#ptm .pth{display:flex;justify-content:space-between;align-items:baseline;font:800 14px system-ui;margin-bottom:6px}#ptm .pth small{font:600 11px system-ui;opacity:.75}'+
  '#ptm .ptt{position:relative;height:18px;border-radius:9px;background:#13241a;border:1px solid #4d6b4a;overflow:hidden}'+
- '#ptz{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#c9a227 0 15%,#2fbf5a 15%,#7dff9a 50%,#2fbf5a 85%,#c9a227 85%);box-shadow:0 0 10px rgba(125,255,154,.6)}'+
+ '#ptz{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#c9a227 0 25%,#2fbf5a 25%,#7dff9a 50%,#2fbf5a 75%,#c9a227 75%);box-shadow:0 0 10px rgba(125,255,154,.6)}'+
  '#ptc{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(255,255,255,.75)}'+
  '#ptn{position:absolute;left:0;top:-3px;bottom:-3px;width:4px;margin-left:-2px;will-change:transform;border-radius:2px;background:#fff;box-shadow:0 0 6px #fff}'+
  '#ptb{position:fixed;left:50%;top:66%;transform:translate(-50%,-50%);z-index:41;display:none;width:min(72vw,300px);height:56px;box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 0 3px rgba(10,24,14,.55);border:0;border-radius:12px;background:linear-gradient(#9ff0a8,#3fcf62);color:#0b2412;font:900 16px system-ui;letter-spacing:.12em}#ptb:active{transform:translate(-50%,-50%) scale(.96)}#ptb:not(.arm){background:linear-gradient(#fff3c4,#f0c24a)!important;color:#3a2a05!important}#ptb{font-size:19px!important}';
@@ -70,7 +70,7 @@
    if(an&&an.currentTime!=null){const ct=(an.currentTime-lag)/1000/per,c=((ct%2)+2)%2;v=cl(1-Math.abs(1-c),0,1)}
    else{const m=new DOMMatrix(getComputedStyle(n).transform),tw=n.parentNode.clientWidth;if(tw)v=cl(m.m41/tw,0,1)}window.__puttLag=lag}catch(x){}
   const twp=TW||($$('ptn').parentNode.clientWidth)||300,err=Math.abs(v-zc)*twp/(zw*twp/2+(d>=15?1:3)),made=err<=1;/* 06.12: +4 px tolerancji – igła z poświatą wizualnie wchodzi w zielone wcześniej niż jej środek */try{navigator.vibrate&&navigator.vibrate(made?[20,40,20]:30)}catch(x){}
-  let rim=0;if(made&&err>.7&&Math.random()<.5)rim=Math.random()<.25?2:1;/* 08.12: brzeg zielonego (złoty pasek) = 50% szans na odbicie */
+  let rim=0;if(made&&err>.5&&Math.random()<.5)rim=Math.random()<.25?2:1;/* 08.12: brzeg zielonego (złoty pasek) = 50% szans na odbicie */
   const n=$$('ptn');n.style.animation='none';setN(v);launch(d,made,err,v,rim)},true);
  el.addEventListener('pointerdown',e=>e.stopPropagation());btn.addEventListener('click',e=>e.stopPropagation());
  /* udany putt: dysk naprowadzany na kosz, zaliczenie przy koszu */
