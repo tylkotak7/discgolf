@@ -220,3 +220,4 @@ W build3_ (g2patch.py, nakładany po p90patch): źdźbła trawy po h.urb (wykryc
 - v298 (08.12): 8 postaci gpt/postac_{f,m}{0-3} (zip od usera), BB zaktualizowane, Wygląd 4 przyciski; czapki eventowe wyłączone (#spcap ukryte, grupa Czapki usunięta z gabloty – g31).
 - v299 (08.12): test_gpt_life.js – auta/NPC po nazwie dołka tylko gdy layout=='mznew' (Złotów 2 też ma nazwę „Przy drodze”).
 - v299 (08.12, c.d.): gpt/life/car_*.webp (auta przemalowane multiply), ROAD/WALK kluczowane 'pole|nazwa', Złotów 12 droga za koszem + teksty kierowcy (CLINES), przechodnie npc_*.webp na ścieżkach; medale gpt/res/medal_*.webp (gablota+szatnia, g31); #end tło round_bg.webp; THB.ptr thumb_ptr.webp; c_week działa z 1 turniejem.
+- v299: czerwone słupki putta po bokach (zc±zw/4, szer. zw*.09).
