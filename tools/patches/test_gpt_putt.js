@@ -25,7 +25,7 @@
    for(const[x,y,rt,rc]of T){const f=((x-ax)*vx+(y-ay)*vy)/l2;if(f<.12||f>.9)continue;const dd=Math.hypot(ax+vx*f-x,ay+vy*f-y);if(dd<Math.max(rt+1.2,rc*.55))return true}return false}catch(e){return false}}
  function setup(d){const f=cl((d-MIN)/(MAX-MIN),0,1),wv=windNow(),ob=blocked();
   const wf=cl(1-Math.max(0,wv-.8)*.075,.62,1),of=ob?.72:1;
-  zw=Math.min(.17,.30-.24*f)*.95*.9*wf*of;per=(1.5-.9*f)/1.05/1.1;
+  zw=Math.min(.17,.30-.24*f)*.95*.9*wf*of*(d>15?.9:.8);/* 08.12: -10% (15–25 m), -20% (5–15 m) */per=(1.5-.9*f)/1.05/1.1;
   PMOD=(wf<.97?' · 💨 wiatr':'')+(ob?' · 🌳 przeszkoda':'');zc=zw/2+.05+Math.random()*(.9-zw);t0=performance.now();
   armed=0;armT=0;{const n=$$('ptn');n.style.animation='none';setN(0)}btn.textContent='PRZYGOTUJ';btn.classList.remove('arm');
   $$('ptz').style.left=((zc-zw/2)*100)+'%';$$('ptz').style.width=(zw*100)+'%';$$('ptc').style.left=(zc*100)+'%';$$('ptd').textContent=d.toFixed(1).replace('.',',')+' m'+PMOD}
