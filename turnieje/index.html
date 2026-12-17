@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turnieje disc golf 2027</title>
+<meta name="description" content="Terminy turniejów disc golfa w Polsce w sezonie 2027, ułożone po dacie.">
+<meta name="theme-color" content="#173d2b">
+<link rel="icon" href="../icon-192.png">
+<style>
+:root{--bg:#f3f5ef;--card:#fff;--ink:#16231b;--mut:#5a685f;--line:#d5dcd2;--green:#173d2b;--on:#fff;--acc:#c8401a}
+@media(prefers-color-scheme:dark){:root{--bg:#101813;--card:#19241d;--ink:#eaf0ea;--mut:#a3b1a7;--line:#2d3b32;--green:#bfe3c9;--on:#10231a;--acc:#ff8d66}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Roboto,sans-serif}
+main{max-width:680px;margin:auto;padding:28px 16px 48px}
+h1{font-size:clamp(30px,9vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 20px}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+label{font-size:14px;color:var(--mut);display:block;min-width:0}
+select,input{display:block;width:100%;min-width:0;height:46px;margin-top:4px;padding:0 10px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;color-scheme:light dark}
+.bar{display:flex;justify-content:space-between;align-items:center;min-height:44px;color:var(--mut);font-size:14px}
+button{font:inherit;color:var(--green);background:none;border:0;padding:10px 0;font-weight:600;text-decoration:underline;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:84px 1fr;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.d{background:var(--green);color:var(--on);text-align:center;padding:14px 4px;font-variant-numeric:tabular-nums}
+.d b{display:block;font-size:25px;line-height:1.1;letter-spacing:-.03em;white-space:nowrap}
+.d span{display:block;font-size:14px}
+.b{padding:12px 14px;min-width:0}
+h2{font-size:18px;line-height:1.25;margin:0 0 2px;overflow-wrap:anywhere}
+.b p{margin:0;color:var(--mut);font-size:15px}
+.b .n{color:var(--acc);margin-top:4px}
+.l{display:flex;flex-wrap:wrap;gap:0 18px}
+.l a{color:var(--green);font-weight:600;font-size:15px;padding:10px 0 4px}
+.past{opacity:.6}
+.tba{border-top:1px solid var(--line);margin-top:24px;padding-top:16px}
+.tba h2{margin-bottom:6px}.tba p,footer{color:var(--mut);margin:0}
+footer{margin-top:20px;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Turnieje disc golf 2027</h1>
+<p class="sub" id="next"></p>
+<div class="ctl">
+<label>Miesiąc<select id="m"></select></label>
+<label>Kolejność<select id="s"><option value="1">Od najbliższych</option><option value="-1">Od najdalszych</option></select></label>
+<label>Od dnia<input type="date" id="f"></label>
+<label>Do dnia<input type="date" id="t"></label>
+</div>
+<div class="bar"><span id="c" aria-live="polite"></span><button id="r" hidden>Wyczyść filtry</button></div>
+<ul id="list"></ul>
+<section class="tba"><h2>Bez terminu</h2><p>Mistrzostwa Olsztyna: data zostanie podana później.</p></section>
+<footer>Terminy podali organizatorzy na Facebooku. Stan na 17 grudnia 2026. Przed wyjazdem sprawdź, czy data się nie zmieniła.</footer>
+</main>
+<script>
+/* Nowy turniej = nowa linia: od, do (RRRR-MM-DD), nazwa, miejsce ('' gdy nieznane), uwaga (opcjonalnie) */
+const T=[
+['2027-04-02','2027-04-04','AmTour Wrocław','Wrocław'],
+['2027-04-16','2027-04-18','Disc Golf Safari',''],
+['2027-05-15','2027-05-16','Warmia UWM Open','Olsztyn','Warmia & Mazury Disc Golf Series'],
+['2027-05-15','2027-05-16','Ożarowianka Open + WGE','Kręczki k. Ożarowa Mazowieckiego'],
+['2027-05-28','2027-05-30','Zieleniec Open','Zieleniec, Duszniki-Zdrój','Możliwa kolizja z PDGA Europa Cup (Konopiště, Czechy)'],
+['2027-08-20','2027-08-22','Bitwa o gole',''],
+['2027-08-28','2027-08-29','Chain Reaction Challenge',''],
+['2027-09-18','2027-09-19','Bociany Białystok Open','Białystok'],
+['2027-09-25','2027-09-26','Natura Mazur Open','Warchały','Warmia & Mazury Disc Golf Series'],
+['2027-10-09','2027-10-10','IX Twierdza Cup o Puchar Burmistrza Miasta Kłodzka','Kłodzko']
+];
+const $=i=>document.getElementById(i),M=['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'],
+G=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'],W=['nd.','pon.','wt.','śr.','czw.','pt.','sob.'],
+U=s=>Date.parse(s+'T00:00Z'),wd=s=>W[new Date(U(s)).getUTCDay()],
+n=new Date(),today=[n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-'),
+left=x=>{if(x[1]<today)return'zakończony';if(x[0]<=today)return'trwa teraz';const d=Math.round((U(x[0])-U(today))/864e5);return d==1?'jutro':'za '+d+' dni'},
+pl=c=>c==1?'turniej':(c%10>1&&c%10<5&&(c%100<10||c%100>20)?'turnieje':'turniejów'),
+esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+$('m').innerHTML='<option value="">Wszystkie</option>'+[...new Set(T.map(x=>x[0].slice(0,7)))].sort().map(k=>`<option value="${k}">${M[+k.slice(5)-1]} (${T.filter(x=>x[0].slice(0,7)==k).length})</option>`).join('');
+function draw(){
+ const m=$('m').value,f=$('f').value,t=$('t').value,s=+$('s').value;
+ const L=T.filter(x=>(!m||x[0].startsWith(m))&&(!f||x[1]>=f)&&(!t||x[0]<=t)).sort((a,b)=>s*(a[0]<b[0]?-1:a[0]>b[0]?1:0));
+ $('c').textContent=L.length?L.length+' '+pl(L.length):'Brak turniejów w tym terminie';
+ $('r').hidden=!(m||f||t);
+ $('list').innerHTML=L.map(x=>{
+  const [a,b,nm,pc,no]=x,end=new Date(U(b)+864e5).toISOString().slice(0,10),z=q=>q.replace(/-/g,''),
+  cal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(nm+' 2027')+'&dates='+z(a)+'/'+z(end)+(pc?'&location='+encodeURIComponent(pc):'');
+  return `<li class="${b<today?'past':''}"><div class="d"><b>${+a.slice(8)}–${+b.slice(8)}</b><span>${G[+a.slice(5,7)-1]}</span><span>${wd(a)}–${wd(b)}</span></div><div class="b"><h2>${esc(nm)}</h2><p>${pc?esc(pc):'Miejsce niepodane'}, ${left(x)}</p>${no?`<p${no.startsWith('Możliwa')?' class="n"':''}>${esc(no)}</p>`:''}<div class="l"><a href="${esc(cal)}" target="_blank" rel="noopener">Dodaj do kalendarza</a>${pc?`<a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(pc)}" target="_blank" rel="noopener">Mapa</a>`:''}</div></div></li>`}).join('');
+}
+const nx=T.filter(x=>x[1]>=today).sort((a,b)=>a[0]<b[0]?-1:1)[0];
+$('next').textContent=nx?`Najbliższy: ${nx[2]}, ${left(nx)}.`:'Sezon 2027 zakończony.';
+['m','s','f','t'].forEach(i=>$(i).addEventListener('change',draw));
+$('r').onclick=()=>{$('m').value=$('f').value=$('t').value='';draw()};
+draw();
+</script>
+</body>
+</html>
