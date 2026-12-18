@@ -5,7 +5,7 @@
  st.textContent='#ptm{position:fixed;left:50%;transform:translate(-50%,-50%);top:50%;margin-top:-20px;width:min(86vw,360px);z-index:40;display:none;background:rgba(10,24,14,.86);border:1px solid rgba(160,220,140,.35);border-radius:16px;padding:9px 12px 10px;box-shadow:0 8px 26px rgba(0,0,0,.45);animation:ptin .35s ease-out;font-family:system-ui,sans-serif;color:#eaf6e4;backdrop-filter:blur(6px)}'+
  '#ptm .pth{display:flex;justify-content:space-between;align-items:baseline;font:800 14px system-ui;margin-bottom:6px}#ptm .pth small{font:600 11px system-ui;opacity:.75}'+
  '#ptm .ptt{position:relative;height:18px;border-radius:9px;background:#13241a;border:1px solid #4d6b4a;overflow:hidden}'+
- '#ptz{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#1b7a3e 0 25%,#2fbf5a 25%,#7dff9a 50%,#2fbf5a 75%,#1b7a3e 75%);box-shadow:0 0 10px rgba(125,255,154,.6)}'+
+ '#ptz{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#1b7a3e 0 15%,#2fbf5a 15%,#7dff9a 50%,#2fbf5a 85%,#1b7a3e 85%);box-shadow:0 0 10px rgba(125,255,154,.6)}'+
  '#ptr2{position:absolute;top:-2px;bottom:-2px;display:none;background:repeating-linear-gradient(45deg,#e5352b 0 4px,#b51f17 4px 8px);border-radius:2px;box-shadow:0 0 6px rgba(229,53,43,.8)}#ptr{position:absolute;top:-2px;bottom:-2px;display:none;background:repeating-linear-gradient(45deg,#e5352b 0 4px,#b51f17 4px 8px);border-radius:2px;box-shadow:0 0 6px rgba(229,53,43,.8)}#ptm .pti{display:none;margin-top:6px;font:700 11.5px system-ui;color:#ffb3ad;text-align:center}'+
  '#ptc{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(255,255,255,.75)}'+
  '#ptn{position:absolute;left:0;top:-3px;bottom:-3px;width:4px;margin-left:-2px;will-change:transform;border-radius:2px;background:#fff;box-shadow:0 0 6px #fff}'+
@@ -26,12 +26,12 @@
    for(const[x,y,rt,rc]of T){const f=((x-ax)*vx+(y-ay)*vy)/l2;if(f<.12||f>.9)continue;const dd=Math.hypot(ax+vx*f-x,ay+vy*f-y);if(dd<Math.max(rt+1.2,rc*.55))return true}return false}catch(e){return false}}
  function setup(d){const f=cl((d-MIN)/(MAX-MIN),0,1),wv=windNow(),ob=blocked();
   const wf=cl(1-Math.max(0,wv-.8)*.075,.62,1),of=ob?.72:1;
-  zw=Math.min(.17,.30-.24*f)*.95*.9*wf*of*(d>15?.9:.8);/* 08.12: -10% (15–25 m), -20% (5–15 m) */per=(1.5-.9*f)/1.05/1.1;
+  zw=Math.min(.17,.30-.24*f)*.95*.9*wf*of*(d>15?.9:.8);/* 08.12: -10% (15–25 m), -20% (5–15 m) */per=(1.5-.9*f)/1.05/1.1*1.3;/* 18.12: igła o 30% wolniej – okno trafienia było za krótkie (33–70 ms) */
   PMOD=(wf<.97?' · 💨 wiatr':'')+(ob?' · 🌳 przeszkoda':'');zc=zw/2+.05+Math.random()*(.9-zw);t0=performance.now();
   armed=0;armT=0;{const n=$$('ptn');n.style.animation='none';setN(0)}btn.textContent='PRZYGOTUJ';btn.classList.remove('arm');
   $$('ptz').style.left=((zc-zw/2)*100)+'%';$$('ptz').style.width=(zw*100)+'%';$$('ptc').style.left=(zc*100)+'%';$$('ptd').textContent=d.toFixed(1).replace('.',',')+' m'+PMOD;
   /* 08.12: przeszkoda albo silny wiatr – czerwony słupek na środku zielonego (trafienie = pudło) */
-  RK=ob?'ob':wv>=4?'wind':'';RW=RK?zw*.09:0;const pr=$$('ptr'),p2=$$('ptr2'),pi=$$('pti');/* 08.12: dwa czerwone słupki na granicy jasnej i ciemnej zieleni */if(RK){[[pr,zc-zw/4],[p2,zc+zw/4]].forEach(([e,c])=>{e.style.display='block';e.style.left=((c-RW/2)*100)+'%';e.style.width=(RW*100)+'%'});pi.style.display='block';pi.textContent=RK=='ob'?'🔴 Omijaj czerwone – na linii są gałęzie':'🔴 Omijaj czerwone – wiatr zwiewa dysk z linii'}else{pr.style.display='none';p2.style.display='none';pi.style.display='none'}}
+  RK=ob?'ob':wv>=4?'wind':'';RW=RK?zw*.09:0;const pr=$$('ptr'),p2=$$('ptr2'),pi=$$('pti');/* 08.12: dwa czerwone słupki na granicy jasnej i ciemnej zieleni */if(RK){[[pr,zc-zw*.35],[p2,zc+zw*.35]].forEach(([e,c])=>{e.style.display='block';e.style.left=((c-RW/2)*100)+'%';e.style.width=(RW*100)+'%'});pi.style.display='block';pi.textContent=RK=='ob'?'🔴 Omijaj czerwone – na linii są gałęzie':'🔴 Omijaj czerwone – wiatr zwiewa dysk z linii'}else{pr.style.display='none';p2.style.display='none';pi.style.display='none'}}
  function arm(){const n=$$('ptn'),tr=n.parentNode;TW=tr.clientWidth||TW;n.style.setProperty('--tw',TW+'px');n.style.animation='none';void n.offsetWidth;n.style.animation='ptmv '+per+'s linear infinite alternate';t0=performance.now();armed=1;armT=t0;btn.textContent='PUTT';btn.classList.add('arm')}
  let TW=0;const setN=v=>{const tr=$$('ptn').parentNode;TW=tr.clientWidth||TW;$$('ptn').style.transform='translate3d('+(v*TW)+'px,0,0)'};
  const val=now=>{if(!armed)return 0;const c=((now-t0)/1000/per)%2;return 1-Math.abs(1-c)};
@@ -74,7 +74,8 @@
    if(an&&an.currentTime!=null){const ct=(an.currentTime-lag)/1000/per,c=((ct%2)+2)%2;v=cl(1-Math.abs(1-c),0,1)}
    else{const m=new DOMMatrix(getComputedStyle(n).transform),tw=n.parentNode.clientWidth;if(tw)v=cl(m.m41/tw,0,1)}window.__puttLag=lag}catch(x){}
   const twp=TW||($$('ptn').parentNode.clientWidth)||300,err=Math.abs(v-zc)*twp/(zw*twp/2+(d>=15?1:3)),made=err<=1;/* 06.12: +4 px tolerancji – igła z poświatą wizualnie wchodzi w zielone wcześniej niż jej środek */try{navigator.vibrate&&navigator.vibrate(made?[20,40,20]:30)}catch(x){}
-  let rim=0,red=0;if(made&&RW&&Math.abs(Math.abs(v-zc)-zw/4)<RW/2+2/twp)red=RK=='ob'?1:2;else if(made&&err>.5&&Math.random()<.5)rim=Math.random()<.25?2:1;/* 08.12: brzeg zielonego (złoty pasek) = 50% szans na odbicie */
+  let rim=0,red=0;if(made&&RW&&Math.abs(Math.abs(v-zc)-zw*.35)<RW/2+2/twp)red=RK=='ob'?1:2;else if(made&&err>.72&&Math.random()<.5)rim=Math.random()<.25?2:1;/* 08.12: brzeg zielonego (złoty pasek) = 50% szans na odbicie */
+  window.__puttLast={v,zc,zw,err,made,red,rim,lag:window.__puttLag,RK};
   const n=$$('ptn');n.style.animation='none';setN(v);launch(d,red?false:made,red?1.6:err,v,rim,red)},true);
  el.addEventListener('pointerdown',e=>e.stopPropagation());btn.addEventListener('click',e=>e.stopPropagation());
  /* udany putt: dysk naprowadzany na kosz, zaliczenie przy koszu */
