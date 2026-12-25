@@ -124,7 +124,7 @@ Playwright + Chromium; skrypty robiłem w /home/claude/t (sw.py – zrzut dołka
 - Odpowiadaj po polsku, krótko i konkretnie.
 - Zawsze `git pull` przed edycją (użytkownik pracuje w kilku oknach).
 - Każde wypchnięcie: podbij wersję w `sw.js` (`discgolf-vN`) i w
-  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v300**.
+  `<meta name="dgv" content="N · dd.mm.yyyy">`. Ostatnia: **v301**.
 - „Co nowego” (`const CHG=[...]`): własne, krótkie zdania, bez procentów. Nie wpisuj tam
   rzeczy, o które użytkownik prosił, by ich nie ogłaszać (np. ukryty panel 6666, teksty NPC).
 - Eksperymenty / duże zmiany grafiki → najpierw plik TESTOWY (np. `discgolf_TEST_x.html`)
@@ -223,3 +223,4 @@ W build3_ (g2patch.py, nakładany po p90patch): źdźbła trawy po h.urb (wykryc
 - v299: czerwone słupki putta po bokach (zc±zw/4, szer. zw*.09).
 - v300 (09.12): test_tur.js – turnieje w kalendarzu (pokoje/T-KOD lub kariera/pk-T-KOD, kind:'sched', st, L, rd, ppl ≤8), lobby #tsbox, okienko #tspop od st-2min do st+15min, window.__TSch (NIE __TS – zajęte przez drzewa), wiele rund, tabela .tsend, nagrody 100/60/30 (dg_tspaid); g31 – window.__ONf/__onEnter/__onSend/__onSh/__onRS, pokój max 8 (ON.max), ts w send().
 - 18.12 (test v300): putt – igła ×1.3 wolniej (okna trafienia były 33–70 ms), rant tylko zewn. 15% (err>.72), czerwone słupki na zc±.35zw; window.__puttLast do diagnostyki.
+- v301 (25.12): g32patch.py + test_hud.js (musi być ostatnim skryptem). HUD: #thr/#thrp = wybór rzutu (klika ukryte przyciski #sh), #hudtop; camUpdate/fitScreen: przesunięcie hs i skala ks (min .84), żeby kosz i tee mieściły się między paskami; hole(): pudło z d.pt nie zalicza; showView: layout sprawdzany w CARDS zamiast ORD (menu odpalało stary Złotów); putt: lie ustawiane na kosz dopiero po hole().
