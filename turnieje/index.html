@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#173d2b">
 <link rel="icon" href="../icon-192.png">
 <style>
-:root{--bg:#f3f5ef;--card:#fff;--ink:#16231b;--mut:#5a685f;--line:#d5dcd2;--green:#173d2b;--on:#fff;--acc:#c8401a}
-@media(prefers-color-scheme:dark){:root{--bg:#101813;--card:#19241d;--ink:#eaf0ea;--mut:#a3b1a7;--line:#2d3b32;--green:#bfe3c9;--on:#10231a;--acc:#ff8d66}}
+:root{--bg:#f3f5ef;--card:#fff;--ink:#16231b;--mut:#5a685f;--line:#d5dcd2;--green:#173d2b;--on:#fff;--acc:#c8401a;--rail:#9db8a6}
+@media(prefers-color-scheme:dark){:root{--bg:#101813;--card:#19241d;--ink:#eaf0ea;--mut:#a3b1a7;--line:#2d3b32;--green:#bfe3c9;--on:#10231a;--acc:#ff8d66;--rail:#3f5a48}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Roboto,sans-serif}
 main{max-width:680px;margin:auto;padding:28px 16px 48px}
@@ -21,18 +21,25 @@ select,input{display:block;width:100%;min-width:0;height:46px;margin-top:4px;pad
 .bar{display:flex;justify-content:space-between;align-items:center;min-height:44px;color:var(--mut);font-size:14px}
 button{font:inherit;color:var(--green);background:none;border:0;padding:10px 0;font-weight:600;text-decoration:underline;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-ul{list-style:none;margin:0;padding:0}
-li{display:grid;grid-template-columns:84px 1fr;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px}
-.d{background:var(--green);color:var(--on);text-align:center;padding:14px 4px;font-variant-numeric:tabular-nums}
-.d b{display:block;font-size:25px;line-height:1.1;letter-spacing:-.03em;white-space:nowrap}
-.d span{display:block;font-size:14px}
-.b{padding:12px 14px;min-width:0}
-h2{font-size:18px;line-height:1.25;margin:0 0 2px;overflow-wrap:anywhere}
-.b p{margin:0;color:var(--mut);font-size:15px}
-.b .n{color:var(--acc);margin-top:4px}
+.tl{list-style:none;margin:8px 0 0;padding:0 0 0 28px;position:relative}
+.tl:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;border-radius:2px;background:var(--rail)}
+.mo{position:relative;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin:22px 0 10px}
+.mo:first-child{margin-top:0}
+.mo:before{content:"";position:absolute;left:-28px;top:50%;width:21px;height:3px;background:var(--rail)}
+.gap{position:relative;color:var(--mut);font-size:13px;font-style:italic;margin:-2px 0 10px}
+.now{position:relative;color:var(--acc);font-weight:700;font-size:14px;margin:0 0 12px}
+.now:before{content:"";position:absolute;left:-25px;top:3px;width:13px;height:13px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--bg)}
+.ev{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.ev:before{content:"";position:absolute;left:-26px;top:17px;width:15px;height:15px;border-radius:50%;background:var(--card);border:3px solid var(--green);box-shadow:0 0 0 3px var(--bg)}
+.ev.soon:before{background:var(--acc);border-color:var(--acc)}
+.dt{font-weight:700;font-variant-numeric:tabular-nums;color:var(--green);font-size:15px}
+.dt span{font-weight:400;color:var(--mut)}
+h2{font-size:18px;line-height:1.25;margin:2px 0;overflow-wrap:anywhere}
+.ev p{margin:0;color:var(--mut);font-size:15px}
+.ev .n{color:var(--acc);margin-top:4px}
 .l{display:flex;flex-wrap:wrap;gap:0 18px}
 .l a{color:var(--green);font-weight:600;font-size:15px;padding:10px 0 4px}
-.past{opacity:.6}
+.past{opacity:.55}
 .tba{border-top:1px solid var(--line);margin-top:24px;padding-top:16px}
 .tba h2{margin-bottom:6px}.tba p,footer{color:var(--mut);margin:0}
 footer{margin-top:20px;font-size:14px}
@@ -44,14 +51,14 @@ footer{margin-top:20px;font-size:14px}
 <p class="sub" id="next"></p>
 <div class="ctl">
 <label>Miesiąc<select id="m"></select></label>
-<label>Kolejność<select id="s"><option value="1">Od najbliższych</option><option value="-1">Od najdalszych</option></select></label>
+<label>Kolejność<select id="s"><option value="1">Od kwietnia</option><option value="-1">Od października</option></select></label>
 <label>Od dnia<input type="date" id="f"></label>
 <label>Do dnia<input type="date" id="t"></label>
 </div>
 <div class="bar"><span id="c" aria-live="polite"></span><button id="r" hidden>Wyczyść filtry</button></div>
-<ul id="list"></ul>
+<ul class="tl" id="list"></ul>
 <section class="tba"><h2>Bez terminu</h2><p>Mistrzostwa Olsztyna: data zostanie podana później.</p></section>
-<footer>Terminy podali organizatorzy na Facebooku. Stan na 17 grudnia 2026. Przed wyjazdem sprawdź, czy data się nie zmieniła.</footer>
+<footer>Terminy podali organizatorzy na Facebooku. Stan na 29 grudnia 2026. Przed wyjazdem sprawdź, czy data się nie zmieniła.</footer>
 </main>
 <script>
 /* Nowy turniej = nowa linia: od, do (RRRR-MM-DD), nazwa, miejsce ('' gdy nieznane), uwaga (opcjonalnie) */
@@ -61,6 +68,8 @@ const T=[
 ['2027-05-15','2027-05-16','Warmia UWM Open','Olsztyn','Warmia & Mazury Disc Golf Series'],
 ['2027-05-15','2027-05-16','Ożarowianka Open + WGE','Kręczki k. Ożarowa Mazowieckiego'],
 ['2027-05-28','2027-05-30','Zieleniec Open','Zieleniec, Duszniki-Zdrój','Możliwa kolizja z PDGA Europa Cup (Konopiště, Czechy)'],
+['2027-06-05','2027-06-06','Żywiec Open','Żywiec'],
+['2027-06-17','2027-06-27','Świerklaniec Disc Golf Festival','Świerklaniec','Festiwal: 11 dni'],
 ['2027-08-20','2027-08-22','Bitwa o gole',''],
 ['2027-08-28','2027-08-29','Chain Reaction Challenge',''],
 ['2027-09-18','2027-09-19','Bociany Białystok Open','Białystok'],
@@ -80,10 +89,16 @@ function draw(){
  const L=T.filter(x=>(!m||x[0].startsWith(m))&&(!f||x[1]>=f)&&(!t||x[0]<=t)).sort((a,b)=>s*(a[0]<b[0]?-1:a[0]>b[0]?1:0));
  $('c').textContent=L.length?L.length+' '+pl(L.length):'Brak turniejów w tym terminie';
  $('r').hidden=!(m||f||t);
- $('list').innerHTML=L.map(x=>{
-  const [a,b,nm,pc,no]=x,end=new Date(U(b)+864e5).toISOString().slice(0,10),z=q=>q.replace(/-/g,''),
+ let h='',pm='',pe=null,nowDone=s<0;const soon=L.find(x=>x[1]>=today);
+ L.forEach(x=>{
+  const [a,b,nm,pc,no]=x,end=new Date(U(b)+864e5).toISOString().slice(0,10),z=q=>q.replace(/-/g,''),mk=a.slice(0,7),
   cal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(nm+' 2027')+'&dates='+z(a)+'/'+z(end)+(pc?'&location='+encodeURIComponent(pc):'');
-  return `<li class="${b<today?'past':''}"><div class="d"><b>${+a.slice(8)}–${+b.slice(8)}</b><span>${G[+a.slice(5,7)-1]}</span><span>${wd(a)}–${wd(b)}</span></div><div class="b"><h2>${esc(nm)}</h2><p>${pc?esc(pc):'Miejsce niepodane'}, ${left(x)}</p>${no?`<p${no.startsWith('Możliwa')?' class="n"':''}>${esc(no)}</p>`:''}<div class="l"><a href="${esc(cal)}" target="_blank" rel="noopener">Dodaj do kalendarza</a>${pc?`<a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(pc)}" target="_blank" rel="noopener">Mapa</a>`:''}</div></div></li>`}).join('');
+  if(!nowDone&&a>today){h+='<li class="now">Dziś, '+(+today.slice(8))+' '+G[+today.slice(5,7)-1]+'</li>';nowDone=1}
+  if(mk!=pm){h+=`<li class="mo">${M[+mk.slice(5)-1]} ${mk.slice(0,4)}</li>`;pm=mk}
+  else if(pe&&s>0){const d=Math.round((U(a)-U(pe[1]))/864e5);if(d>13)h+=`<li class="gap">${Math.floor(d/7)} tyg. przerwy</li>`}
+  const dd=a==b?`${+a.slice(8)} ${G[+a.slice(5,7)-1]}`:(a.slice(5,7)==b.slice(5,7)?`${+a.slice(8)}–${+b.slice(8)} ${G[+a.slice(5,7)-1]}`:`${+a.slice(8)} ${G[+a.slice(5,7)-1]} – ${+b.slice(8)} ${G[+b.slice(5,7)-1]}`);
+  h+=`<li class="ev${b<today?' past':''}${x===soon?' soon':''}"><div class="dt">${dd} <span>· ${wd(a)}–${wd(b)} · ${left(x)}</span></div><h2>${esc(nm)}</h2><p>${pc?esc(pc):'Miejsce niepodane'}</p>${no?`<p${no.startsWith('Możliwa')?' class="n"':''}>${esc(no)}</p>`:''}<div class="l"><a href="${esc(cal)}" target="_blank" rel="noopener">Dodaj do kalendarza</a>${pc?`<a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(pc)}" target="_blank" rel="noopener">Mapa</a>`:''}</div></li>`;pe=x});
+ $('list').innerHTML=h;
 }
 const nx=T.filter(x=>x[1]>=today).sort((a,b)=>a[0]<b[0]?-1:1)[0];
 $('next').textContent=nx?`Najbliższy: ${nx[2]}, ${left(nx)}.`:'Sezon 2027 zakończony.';
